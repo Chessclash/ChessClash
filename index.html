@@ -652,6 +652,54 @@ body.feed-replay #floorTurnBar,body.feed-replay #betTurnBar,body.feed-replay #sw
 #tacticsBoard .tactics-grabbable{cursor:grab;touch-action:none}
 #tacticsBoard .tactics-drag-source>.piece{opacity:.3}
 .tactics-drag-piece{position:fixed;z-index:2147483645;pointer-events:none;transform:translate(-50%,-50%);line-height:1;font-family:"DejaVu Sans","Segoe UI Symbol",serif;user-select:none}
+.arena-game-header{position:sticky;top:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:8px 16px;margin:0 auto 10px;background:#111f39;border-radius:0 0 12px 12px}
+.arena-header-nav{justify-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.arena-header-brand{text-align:center;white-space:nowrap}
+.arena-game-header .arena-header-brand{font-size:1.25rem;line-height:1.15}
+.arena-header-brand small{display:block;margin-top:3px;font:600 .75rem/1.2 system-ui,sans-serif;color:#c1d5f1;text-shadow:none;letter-spacing:0}
+.arena-header-actions{justify-self:end;display:flex;align-items:center;gap:6px}
+.arena-game-header .btn{min-height:38px;padding:7px 10px;font-size:.82rem;white-space:nowrap}
+.match-disclosure{cursor:pointer;font-weight:800}
+#matchActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid #6b8bb54d}
+#matchActions .btn{min-height:38px;padding:5px 7px;font-size:.78rem;white-space:normal}
+#matchActions .resign-btn{margin:0}
+
+.match-disclosure{display:list-item;padding:9px 10px;border-radius:9px;background:#0e203c;color:#edf5ff}
+#matchStats{margin-top:9px;padding-top:9px}
+#matchStats .statsgrid{margin-top:10px}
+.match-rematch:has(button.hidden),#previewActions.hidden{display:none}
+.match-rematch .btn{margin:4px 0 0}
+.arena-game-layout>.panel{padding:12px}
+.arena-game-panel>.top{padding:7px 10px;min-height:34px}
+.arena-game-panel .clocks{margin:7px 0;gap:8px}
+.arena-game-panel .clock{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 9px;text-align:left}
+.arena-game-panel .clock strong{font-size:clamp(1.1rem,2.2vw,1.7rem)}
+.arena-game-panel #capturedChess{margin:7px 0;gap:6px}
+#capturedChess .captured-side{padding:4px 7px;gap:3px}
+#capturedChess .captured-side strong{width:auto;margin-right:3px}
+.arena-board-rim{padding:4px;box-shadow:0 5px 14px #0007}
+@media(min-width:821px){
+  .arena-game-layout{--match-board-size:min(742px,max(320px,calc(100dvh - 225px)));justify-content:center;grid-template-columns:minmax(0,calc(var(--match-board-size) + 34px)) minmax(245px,340px);gap:14px}
+  .arena-game-panel #mainBoardRim{max-width:calc(var(--match-board-size) + 12px);margin-inline:auto}
+  .arena-game-layout .arena-side-panel .chat{height:clamp(130px,32dvh,360px)}
+}
+@media(max-width:820px){
+ .arena-game-header{margin-bottom:6px;padding:6px 10px}
+ .arena-game-layout{gap:10px}
+ .arena-game-layout>.panel{padding:9px}
+ .arena-game-panel .clocks,.arena-game-panel #capturedChess{margin-block:5px}
+}
+@media(max-width:540px){
+ .arena-game-header{grid-template-columns:minmax(0,1fr) auto;gap:5px 7px}
+ .arena-header-brand{grid-column:1/-1;grid-row:1;text-align:left}
+ .arena-game-header .arena-header-brand{display:flex;gap:6px;align-items:baseline;font-size:.94rem;white-space:normal}
+ .arena-header-brand small{margin:0;font-size:.68rem}
+ .arena-header-nav,.arena-header-actions{grid-row:2}
+ .arena-game-header .btn{min-height:36px;font-size:.76rem;padding:5px 7px}
+ .arena-game-panel .clock{white-space:nowrap;padding:5px 7px}
+ .arena-game-panel .clock small{font-size:.64rem}
+ .arena-game-panel #capturedChess{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -835,21 +883,29 @@ body.feed-replay #floorTurnBar,body.feed-replay #betTurnBar,body.feed-replay #sw
     </div>
   </section>
 </div></div>
-<header class="arena-game-header"><div class="brand">♛ CHESS CLASH <span style="color:var(--cyan);font-size:.75rem">BLITZ</span></div><button id="soundBtn" class="btn">🔊 Sound an</button></header>
-<main class="arena-game-layout"><section class="panel arena-game-panel"><div class="arena-game-headline"><span class="game-lobby-tag">⚔️ LIVE MATCH</span><span class="game-arena-title">THE ROYAL BOARD</span><span class="game-live-indicator"><i></i> GAME ON</span></div><div class="top"><strong id="turn">⚪ Weiß ist dran</strong><span id="status" class="status">GAME ON</span></div><section id="floorTurnBar" class="hidden" aria-label="Münzen"><p id="floorTurnStatus" role="status"></p><div id="floorControls" class="hidden"><button id="floorPlace" class="btn primary" type="button">Münze legen</button> <button id="floorSkip" class="btn" type="button">Ohne Münze weiter</button></div></section><p id="fogRole" class="hidden" role="status"></p><div id="fogHandoff" class="hidden"><button class="btn primary" id="fogReveal" type="button">Brett aufdecken</button></div><section id="betTurnBar" class="hidden" aria-label="Wette vor dem Zug">
+<header class="arena-game-header">
+ <div class="arena-header-nav"><button type="button" id="menuBtn" class="btn cyan">← Hauptmenü</button><button type="button" id="switchMatchBtn" class="btn">Spiel wechseln</button></div>
+ <div class="brand arena-header-brand"><span>♛ CHESS CLASH</span><small id="gameVariantTitle">Klassisches Schach</small></div>
+ <div class="arena-header-actions">
+  <button id="soundBtn" class="btn" type="button" aria-pressed="true">🔊 Sound an</button>
+ </div>
+</header>
+<main class="arena-game-layout"><section class="panel arena-game-panel"><div class="top"><strong id="turn">⚪ Weiß ist dran</strong><span id="status" class="status">GAME ON</span></div><section id="floorTurnBar" class="hidden" aria-label="Münzen"><p id="floorTurnStatus" role="status"></p><div id="floorControls" class="hidden"><button id="floorPlace" class="btn primary" type="button">Münze legen</button> <button id="floorSkip" class="btn" type="button">Ohne Münze weiter</button></div></section><p id="fogRole" class="hidden" role="status"></p><div id="fogHandoff" class="hidden"><button class="btn primary" id="fogReveal" type="button">Brett aufdecken</button></div><section id="betTurnBar" class="hidden" aria-label="Wette vor dem Zug">
   <p id="betTurnStatus" role="status" aria-atomic="true"></p>
   <button id="betClear" class="btn hidden" type="button">Tipp löschen</button>
   <div id="betBonusControls" class="hidden">
     <div id="betBonusMoves" aria-label="Legale Bauernschritte"></div>
     <button id="betSkip" class="btn" type="button">Bonus auslassen</button>
   </div>
-</section><div id="swapTurnBar" class="hidden"><button class="btn primary" id="swapTurnButton" type="button">🔄 Figuren tauschen</button><span id="swapTurnStatus" role="status" aria-atomic="true"></span></div><div id="teamTurnBar" class="hidden" role="status" aria-atomic="true"></div><div id="diceTurnBar" class="hidden"><button id="rollDice" class="btn primary" type="button">🎲 Würfeln</button><span id="diceTurnStatus" role="status" aria-atomic="true"></span></div><div class="clocks"><div id="whiteClockBox" class="clock"><small>⚪ WEISS</small><strong id="whiteClock">10:00</strong></div><div id="blackClockBox" class="clock"><small>⚫ SCHWARZ</small><strong id="blackClock">10:00</strong></div></div><div id="previewBanner" class="banner hidden">🔮 TESTMODUS · <span id="previewCount">0</span>/5 Halbzüge — echte Uhr läuft weiter!</div><section class="captured-panel" id="capturedChess" aria-label="Geschlagene Figuren"></section><div id="feedReplayBar" class="hidden"><span id="feedReplayStatus" role="status"></span><button class="btn cyan" id="feedResume" type="button">Zur Live-Partie</button></div><div class="arena-board-rim" id="mainBoardRim"><div class="arena-board-crest"><span>♛</span> CHESS CLASH <span>♛</span></div><div aria-label="Schachbrett" class="board" id="board" role="group"></div><div class="arena-board-footer"><span>⚔️ PLAY SMART</span><span>✦ RULE THE BOARD ✦</span><span>🏆 WIN GLORY</span></div></div><div class="arrow-tools"><span>🖍️ Rechts ziehen: Pfeil · Rechtsklick: Feld markieren · Shift: Rot · Strg: Blau · Alt: Grün</span><button type="button" class="btn" id="clearArrows">✕ Zeichnungen</button></div>
+</section><div id="swapTurnBar" class="hidden"><button class="btn primary" id="swapTurnButton" type="button">🔄 Figuren tauschen</button><span id="swapTurnStatus" role="status" aria-atomic="true"></span></div><div id="teamTurnBar" class="hidden" role="status" aria-atomic="true"></div><div id="diceTurnBar" class="hidden"><button id="rollDice" class="btn primary" type="button">🎲 Würfeln</button><span id="diceTurnStatus" role="status" aria-atomic="true"></span></div><div class="clocks"><div id="whiteClockBox" class="clock"><small>⚪ WEISS</small><strong id="whiteClock">10:00</strong></div><div id="blackClockBox" class="clock"><small>⚫ SCHWARZ</small><strong id="blackClock">10:00</strong></div></div><div id="previewBanner" class="banner hidden">🔮 TESTMODUS · <span id="previewCount">0</span>/5 Halbzüge — echte Uhr läuft weiter!</div><div class="match-rematch"><button type="button" id="rematchBtn" class="btn primary hidden">🔁 Revanche · Farben tauschen</button></div><div id="previewActions" class="actions hidden"><button id="confirmBtn" class="btn primary">✓ Ersten Zug spielen</button><button id="previewUndoBtn" class="btn cyan">↶ Testzug zurück</button><button id="discardBtn" class="btn">✕ Verwerfen</button></div><section class="captured-panel" id="capturedChess" aria-label="Geschlagene Figuren"></section><div id="feedReplayBar" class="hidden"><span id="feedReplayStatus" role="status"></span><button class="btn cyan" id="feedResume" type="button">Zur Live-Partie</button></div><div class="arena-board-rim" id="mainBoardRim"><div aria-label="Schachbrett" class="board" id="board" role="group"></div></div><div class="arrow-tools"><span>🖍️ Rechts ziehen: Pfeil · Rechtsklick: Feld markieren · Shift: Rot · Strg: Blau · Alt: Grün</span><button type="button" class="btn" id="clearArrows">✕ Zeichnungen</button></div>
 <div id="onlineGameBar" class="online-game-bar hidden"><span id="onlineGameStatus">🌐 Online verbunden</span><button type="button" id="onlineReviewBtn" class="btn primary hidden">🔍 Online-Partie analysieren</button><span id="onlineReviewTip" class="online-review-tip hidden">Die Analyse bleibt privat und beeinflusst weder deine Elo noch die Revanche.</span></div>
-<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · bis zu 5 pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">POST-GAME REVIEW</span><h3>♟️ Deine Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div id="reviewSummary" class="review-summary"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="review-eval-track"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div></div><div class="review-detail"><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div></div></div><p class="analysis-note review-disclaimer">⚠️ Offline-Analyse mit einer begrenzten lokalen Suche (kein Stockfish). Bewertungen, Varianten und Genauigkeit sind Schätzwerte, keine verlässliche Großmeister-Analyse. Bei taktisch komplizierten Stellungen kann die Einschätzung falsch sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="actions"><button id="previewBtn" class="btn purple">🔮 Testzüge</button><button id="backBtn" class="btn">↩ Zurück</button><button id="resetBtn" class="btn">⟳ Neustart</button></div><div id="previewActions" class="actions hidden"><button id="confirmBtn" class="btn primary">✓ Ersten Zug spielen</button><button id="previewUndoBtn" class="btn cyan">↶ Testzug zurück</button><button id="discardBtn" class="btn">✕ Verwerfen</button></div><div class="actions"><button id="drawBtn" class="btn hidden">🤝 Remis reklamieren</button></div><div class="game-exit-actions"><button type="button" id="rematchBtn" class="btn primary hidden">🔁 Revanche · Farben tauschen</button><button type="button" id="resignBtn" class="btn resign-btn">🏳️ Aufgeben</button><button type="button" id="menuBtn" class="btn cyan">🏠 Hauptmenü</button></div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
-<aside class="panel arena-side-panel" id="gameMoveFeed"><div class="arena-side-topline">♛ ARENA CONTROL CENTER</div><div class="top"><h2>⚔️ MOVE FEED</h2><span>LIVE 🔥</span></div><div id="chat" class="chat"></div><div class="stats"><h3>🏆 CLASH STATS</h3><div class="statsgrid"><div class="stat"><strong id="totalFire">0</strong><small>🔥 Gesamt</small></div><div class="stat"><strong id="whiteScore">0</strong><small>⚪ Weiß</small></div><div class="stat"><strong id="blackScore">0</strong><small>⚫ Schwarz</small></div></div><p id="bestMove">⭐ Bester Zug: Noch keiner</p></div></aside></main>
+<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · bis zu 5 pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">POST-GAME REVIEW</span><h3>♟️ Deine Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div id="reviewSummary" class="review-summary"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="review-eval-track"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div></div><div class="review-detail"><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div></div></div><p class="analysis-note review-disclaimer">⚠️ Offline-Analyse mit einer begrenzten lokalen Suche (kein Stockfish). Bewertungen, Varianten und Genauigkeit sind Schätzwerte, keine verlässliche Großmeister-Analyse. Bei taktisch komplizierten Stellungen kann die Einschätzung falsch sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
+<aside class="panel arena-side-panel"><div id="gameMoveFeed"><details id="matchFeedDetails" open><summary class="match-disclosure">Move Feed</summary><div id="chat" class="chat"></div></details></div>
+ <nav id="matchActions" aria-label="Spielaktionen"><button id="previewBtn" class="btn purple">🔮 Testzüge</button><button id="backBtn" class="btn">↩ Zug zurücknehmen</button><button id="resetBtn" class="btn">⟳ Neustart</button><button id="drawBtn" class="btn hidden">🤝 Remis reklamieren</button><button type="button" id="resignBtn" class="btn resign-btn">🏳️ Aufgeben</button></nav>
+<details class="stats" id="matchStats"><summary class="match-disclosure">Statistik</summary><div class="statsgrid"><div class="stat"><strong id="totalFire">0</strong><small>🔥 Gesamt</small></div><div class="stat"><strong id="whiteScore">0</strong><small>⚪ Weiß</small></div><div class="stat"><strong id="blackScore">0</strong><small>⚫ Schwarz</small></div></div><p id="bestMove">⭐ Bester Zug: Noch keiner</p></details></aside></main>
 
 <section class="uno-stage" id="unoStage" aria-label="UNO-Schach-Arena">
-  <div class="uno-navbar"><div class="uno-identity"><span class="uno-mark">🃏</span><div><span class="uno-kicker">CHESS CLASH · EXTRA-MODUS</span><h1>UNO <em>×</em> CHESS</h1><span class="uno-version">FIX 3 · STARTET DIREKT</span></div></div><div class="uno-topbuttons"><button class="btn" id="unoRulesBtn">📖 Regeln</button><button class="btn" id="unoMenuBtn">🏠 Hauptmenü</button></div></div>
+  <div class="uno-navbar"><div class="uno-identity"><span class="uno-mark">🃏</span><div><span class="uno-kicker">CHESS CLASH · EXTRA-MODUS</span><h1>UNO <em>×</em> CHESS</h1><span class="uno-version">FIX 3 · STARTET DIREKT</span></div></div><div class="uno-topbuttons"><button class="btn" id="unoRulesBtn">📖 Regeln</button><button class="btn" id="unoMenuBtn">🏠 Hauptmenü</button><button id="unoSwitchMatchBtn" class="btn" type="button">Spiel wechseln</button></div></div>
   <div class="uno-layout">
     <div class="uno-board-panel">
       <div class="uno-match-tag"><span>⚔️ KARTEN-ARENA</span><strong id="unoGameStatus">WEISS BEGINNT</strong></div>
@@ -1013,7 +1069,9 @@ function fogBotMove(state,moves){
 function renderFogRole(state){
  const box=$("fogRole"),covered=state.fog&&mode==="hotseat"&&fogHandoff&&!claimed&&!statusOf(history).over;
  box.classList.toggle("hidden",!state.fog);
- $("gameMoveFeed").classList.toggle("hidden",!!state.fog&&(mode!=="online"||onlineSeat!==0));
+ const hideMoveHistory=!!state.fog&&(mode!=="online"||onlineSeat!==0);
+ $("gameMoveFeed").classList.toggle("hidden",hideMoveHistory);
+ $("matchStats").classList.toggle("hidden",hideMoveHistory);
  $("fogHandoff").classList.toggle("hidden",!covered);
  $("mainBoardRim").classList.toggle("fog-handoff",covered);
  if(!state.fog)return;
@@ -2471,7 +2529,17 @@ $('onlineLeaveRoom').onclick=leaveOnline;
 $('onlineJoinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinOnlineRoom();});
 $('onlineCopyLink').onclick=async()=>{const text=$('onlineInviteLink').value;try{await navigator.clipboard.writeText(text);onlineStatus('📋 Einladung kopiert!');}catch(e){const input=$('onlineInviteLink');input.select();onlineStatus('Code markiert – bitte Strg+C drücken.');}};
 
-function render(){renderFeedStatus();renderCaptured("capturedChess",history.at(-1).fogView?history.at(-1).captured:capturedThrough(feedPly??records.length));const done=!!claimed||statusOf(history).over;$('menuBtn').textContent=mode==='online'&&onlineGameId&&(onlineHost||done&&onlineConn?.open)?'🌐 Zum Raum':'🏠 Hauptmenü';renderDiceTurn(history.at(-1),done);renderTeamTurn(history.at(-1),done);renderSwapTurn(history.at(-1),done);renderWagerTurn(history.at(-1),done);renderFogRole(history.at(-1));renderFloorTurn(history.at(-1),done);const onlineReview=onlineReviewAvailable();$('onlineReviewBtn').classList.toggle('hidden',!onlineReview);$('onlineReviewTip').classList.toggle('hidden',!onlineReview);$('reviewScope').textContent=mode==='online'?'🌐 Online-Partie gegen '+onlineRemoteName+' · Auf jedem Gerät separat auswertbar, ohne Änderungen an der gespielten Partie.':'Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.';$('rematchBtn').classList.toggle('hidden',!matchRecorded);$('previewBtn').disabled=mode==='online';$('resetBtn').disabled=mode==='online';$('backBtn').disabled=mode==='online';$('onlineGameBar').classList.toggle('hidden',mode!=='online'||(!onlineConn?.open&&!onlineReview));if(mode==='online')$('onlineGameStatus').textContent='🌐 '+(onlineHost?'Gast: ':'Gastgeber: ')+onlineRemoteName+(onlineAwaitingMove?' · Zug wird übertragen …':'')+(done?(onlineConn?.open?' · Revanche möglich':' · Partie lokal gespeichert, Analyse möglich'):'');const botTurn=isBotTurn()&&!floorChoice&&!wagerBonus&&!preview&&!claimed&&!statusOf(history).over;$('botPauseBar').classList.toggle('hidden',!botTurn);$('botPauseBtn').textContent=botPaused?'▶ Bot fortsetzen':'⏸ Bot pausieren';$('botPauseInfo').textContent=botPaused?'Beide Schachuhren pausiert. Du kannst Premoves vorbereiten.':'Bot-Reaktionszeit: '+(botDelayMs/1000)+' s · Bei Pause stehen beide Uhren still.';renderBoard();renderChat();renderStats();renderClocks();showEloChange();const s=current(),turnColor=gameTurnColor(),result=statusOf(history);$('turn').textContent=(turnColor===1?'⚪ '+shownName(1):'⚫ '+shownName(-1))+' ist dran';$('status').textContent=claimed||(preview?(check(s)?'TEST: SCHACH':'TESTMODUS'):result.text);const queued=Object.entries(premoves).filter(([,q])=>q.length);$('premoveStrip').classList.toggle('hidden',!queued.length);$('premoveText').textContent=queued.map(([color,m])=>'🔴 '+(Number(color)===1?'Weiß':'Schwarz')+' ('+m.length+'/5): '+m.map((x,j)=>(j+1)+'. '+sq(x.f)+'→'+sq(x.t)).join(' · ')).join(' · ');$('message').textContent=preview&&testMoves.length>=5?'🔮 Fünf Halbzüge getestet. Bestätigen oder zurücknehmen.':notice;$('previewBanner').classList.toggle('hidden',!preview);$('previewActions').classList.toggle('hidden',!preview);$('previewCount').textContent=testMoves.length;$('previewBtn').disabled=mode==='online'||history.at(-1).dice||history.at(-1).team||history.at(-1).swapRights!==undefined||!!history.at(-1).bets||!!s.fog||!!s.floor||preview||result.over||!!claimed||botBusy;$('confirmBtn').disabled=!testMoves.length;$('previewUndoBtn').disabled=!testMoves.length;$('backBtn').disabled=mode==='online'||!!s.fog||botBusy||!!claimed||(preview?!testMoves.length:history.length<=1);$('drawBtn').classList.toggle('hidden',preview||!!floorChoice||!!wagerBonus||result.over||!!claimed||!result.claim);$('resignBtn').disabled=!!claimed||result.over||s.fog&&onlineSeat===0;$('analysisPanel').classList.toggle('hidden',s.fog||!(claimed||result.over));}
+function updateMatchHeader(){
+ const state=history.at(-1);
+ const variant=mode==="online"&&onlineGameId?onlineVariant:state.floor?"floor":state.fog?"fog":state.bets?"bet":state.swapRights!==undefined?"swap":state.team?"team":state.dice?"dice":state.atomic?"atomic":"classic";
+ $("gameVariantTitle").textContent=ONLINE_VARIANTS[variant];
+}
+const matchNarrow=window.matchMedia?.("(max-width: 820px)");
+if(matchNarrow){
+ const setFeedOpen=()=>{$("matchFeedDetails").open=!matchNarrow.matches;};
+ setFeedOpen();matchNarrow.addEventListener?.("change",setFeedOpen);
+}
+function render(){updateMatchHeader();renderFeedStatus();renderCaptured("capturedChess",history.at(-1).fogView?history.at(-1).captured:capturedThrough(feedPly??records.length));const done=!!claimed||statusOf(history).over;$('menuBtn').textContent=mode==='online'&&onlineGameId&&(onlineHost||done&&onlineConn?.open)?'← Zum Raum':'← Hauptmenü';renderDiceTurn(history.at(-1),done);renderTeamTurn(history.at(-1),done);renderSwapTurn(history.at(-1),done);renderWagerTurn(history.at(-1),done);renderFogRole(history.at(-1));renderFloorTurn(history.at(-1),done);const onlineReview=onlineReviewAvailable();$('onlineReviewBtn').classList.toggle('hidden',!onlineReview);$('onlineReviewTip').classList.toggle('hidden',!onlineReview);$('reviewScope').textContent=mode==='online'?'🌐 Online-Partie gegen '+onlineRemoteName+' · Auf jedem Gerät separat auswertbar, ohne Änderungen an der gespielten Partie.':'Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.';$('rematchBtn').classList.toggle('hidden',!matchRecorded);$('previewBtn').disabled=mode==='online';$('resetBtn').disabled=mode==='online';$('backBtn').disabled=mode==='online';$('onlineGameBar').classList.toggle('hidden',mode!=='online'||(!onlineConn?.open&&!onlineReview));if(mode==='online')$('onlineGameStatus').textContent='🌐 '+(onlineHost?'Gast: ':'Gastgeber: ')+onlineRemoteName+(onlineAwaitingMove?' · Zug wird übertragen …':'')+(done?(onlineConn?.open?' · Revanche möglich':' · Partie lokal gespeichert, Analyse möglich'):'');const botTurn=isBotTurn()&&!floorChoice&&!wagerBonus&&!preview&&!claimed&&!statusOf(history).over;$('botPauseBar').classList.toggle('hidden',!botTurn);$('botPauseBtn').textContent=botPaused?'▶ Bot fortsetzen':'⏸ Bot pausieren';$('botPauseInfo').textContent=botPaused?'Beide Schachuhren pausiert. Du kannst Premoves vorbereiten.':'Bot-Reaktionszeit: '+(botDelayMs/1000)+' s · Bei Pause stehen beide Uhren still.';renderBoard();renderChat();renderStats();renderClocks();showEloChange();const s=current(),turnColor=gameTurnColor(),result=statusOf(history);$('turn').textContent=(turnColor===1?'⚪ '+shownName(1):'⚫ '+shownName(-1))+' ist dran';$('status').textContent=claimed||(preview?(check(s)?'TEST: SCHACH':'TESTMODUS'):result.text);const queued=Object.entries(premoves).filter(([,q])=>q.length);$('premoveStrip').classList.toggle('hidden',!queued.length);$('premoveText').textContent=queued.map(([color,m])=>'🔴 '+(Number(color)===1?'Weiß':'Schwarz')+' ('+m.length+'/5): '+m.map((x,j)=>(j+1)+'. '+sq(x.f)+'→'+sq(x.t)).join(' · ')).join(' · ');$('message').textContent=preview&&testMoves.length>=5?'🔮 Fünf Halbzüge getestet. Bestätigen oder zurücknehmen.':notice;$('previewBanner').classList.toggle('hidden',!preview);$('previewActions').classList.toggle('hidden',!preview);$('previewCount').textContent=testMoves.length;$('previewBtn').disabled=mode==='online'||history.at(-1).dice||history.at(-1).team||history.at(-1).swapRights!==undefined||!!history.at(-1).bets||!!s.fog||!!s.floor||preview||result.over||!!claimed||botBusy;$('confirmBtn').disabled=!testMoves.length;$('previewUndoBtn').disabled=!testMoves.length;$('backBtn').disabled=mode==='online'||!!s.fog||botBusy||!!claimed||(preview?!testMoves.length:history.length<=1);$('drawBtn').classList.toggle('hidden',preview||!!floorChoice||!!wagerBonus||result.over||!!claimed||!result.claim);$('resignBtn').disabled=!!claimed||result.over||s.fog&&onlineSeat===0;$('analysisPanel').classList.toggle('hidden',s.fog||!(claimed||result.over));}
 const TACTICS_PUZZLES = [
  {"fen":"8/8/8/8/4P1p1/1K3R2/8/1k6 w - - 0 1","move":"f3f1","length":1},
  {"fen":"K1k5/7q/8/8/P2p4/8/8/8 b - - 0 1","move":"h7b7","length":1},
@@ -3017,14 +3085,14 @@ function startWithProfile(){if(mode==='online'){createOnlineRoom();return;}if(mo
 $('undoPremove').onclick=()=>{const color=premoveColor||(-history.at(-1).t);if(premoves[color].length)premoves[color].pop();else if(premoves[-color].length)premoves[-color].pop();premoveSelected=-1;premoveColor=0;notice='Letzten Vorauszug entfernt.';render();};$('cancelPremove').onclick=()=>{clearPremove();notice='Vorauszüge gelöscht.';render();};$('startBtn').onclick=startWithProfile;$('previewBtn').onclick=startPreview;$('discardBtn').onclick=discard;$('previewUndoBtn').onclick=undoTest;$('confirmBtn').onclick=confirmTest;$('backBtn').onclick=undoReal;$('resetBtn').onclick=()=>{if(mode==='online')return;syncClock();if(confirm('Neues Match starten?'))reset();};// Eigener Dialog statt window.confirm: funktioniert auch in eingebetteten Browsern.
 let exitAction=null;
 function askExit(action){
- const isResign=action==='resign';
+ const isResign=action==='resign',switchGame=action==='switch';
  if(isResign&&(claimed||statusOf(history).over))return;
  exitAction=action;
- $('exitTitle').textContent=isResign?'🏳️ Partie aufgeben?':(mode==='online'&&onlineGameId?'🌐 Zurück zum Raum?':'🏠 Zurück zum Hauptmenü?');
+ $('exitTitle').textContent=isResign?'🏳️ Partie aufgeben?':switchGame?'Spiel wechseln?':(mode==='online'&&onlineGameId?'🌐 Zurück zum Raum?':'🏠 Zurück zum Hauptmenü?');
  $('exitDescription').textContent=isResign?
   'Du verlierst die Partie. Die Niederlage wird in deiner Spielstatistik gespeichert.':
-  mode==='online'&&onlineHost&&onlineGameId?'Alle bleiben mit demselben Code im Raum. Eine laufende Partie wird beendet.':'Die aktuelle Partie wird beendet. Eine laufende Partie wird nicht als Niederlage gespeichert.';
- $('exitConfirm').textContent=isResign?'Ja, aufgeben':mode==='online'&&onlineGameId?'Bestätigen':'Zum Hauptmenü';
+  mode==='online'&&onlineHost&&onlineGameId?'Alle bleiben mit demselben Code im Raum. Eine laufende Partie wird beendet.':switchGame&&mode==='online'&&onlineGameId&&!matchRecorded&&!claimed&&!statusOf(history).over?'Für den Wechsel verlässt du diese laufende Online-Partie.':'Die aktuelle Partie wird beendet. Eine laufende Partie wird nicht als Niederlage gespeichert.';
+ $('exitConfirm').textContent=isResign?'Ja, aufgeben':switchGame?'Zur Spielauswahl':mode==='online'&&onlineGameId?'Bestätigen':'Zum Hauptmenü';
  $('exitConfirm').className=isResign?'btn resign-btn':'btn primary';
  $('exitDialog').classList.remove('hidden');
 }
@@ -3046,7 +3114,7 @@ function performExit(){
   $('promotionModal').classList.add('hidden');
   claimed='🏳️ '+(loser===1?'Weiß':'Schwarz')+' gibt auf – '+(winner===1?'Weiß':'Schwarz')+' gewinnt!';
   notice=claimed;finishMatch(claimed,winner);render();
- }else if(action==='menu'){
+ }else if(action==='menu'||action==='switch'){
   if(mode==='online'&&onlineGameId&&(onlineHost||onlineConn?.open&&(matchRecorded||claimed||statusOf(history).over))){
    if(onlineHost)returnToOnlineLobby();else requestOnlineAction('lobby');
    return;
@@ -3055,11 +3123,12 @@ function performExit(){
   if(mode==='online')leaveOnline();resetAnalysis();botToken++;botBusy=false;botPaused=false;botClockWasActive=false;stopClock();
   preview=false;testHistory=[];testMoves=[];pending=null;
   $('promotionModal').classList.add('hidden');
-  $('start').classList.remove('hidden');showMenuPage('home',true);renderMatches();render();
+  $('start').classList.remove('hidden');showMenuPage(action==='switch'?'play':'home',true);renderMatches();render();
  }
 }
 $('resignBtn').addEventListener('click',()=>askExit('resign'));
 $('menuBtn').addEventListener('click',()=>askExit('menu'));
+$('switchMatchBtn').addEventListener('click',()=>askExit('switch'));
 $('exitCancel').addEventListener('click',closeExit);
 $('exitConfirm').addEventListener('click',performExit);
 $('exitDialog').addEventListener('click',e=>{if(e.target===$('exitDialog'))closeExit();});
@@ -3285,14 +3354,14 @@ function unoMaybeBot(){
  };
  setTimeout(step,850);
 }
-function unoReturnMenu(){
- if(unoGame&&!unoGame.finished&&!confirm('UNO-Schach verlassen? Die laufende Partie wird nicht gespeichert.'))return;
+function unoReturnMenu(switchGame=false){
+ if(unoGame&&!unoGame.finished&&!confirm(switchGame?'Spiel wechseln? Die laufende UNO-Partie wird beendet.':'UNO-Schach verlassen? Die laufende Partie wird nicht gespeichert.'))return;
  if(unoGame?.network){
   if(onlineHost&&onlineGameId){returnToOnlineLobby();return;}
   if(unoGame.finished&&onlineGameId&&onlineConn?.open){requestOnlineAction('lobby');return;}
   leaveOnline();
  }
- ++unoBotTimer;unoBotBusy=false;document.body.classList.remove('uno-active');$('start').classList.remove('hidden');showMenuPage('home',true);renderMatches();
+ ++unoBotTimer;unoBotBusy=false;document.body.classList.remove('uno-active');$('start').classList.remove('hidden');showMenuPage(switchGame?'play':'home',true);renderMatches();
 }
 function unoRematch(){const g=unoGame;if(!g||!g.finished)return;
  if(g.network){requestOnlineAction('rematch',{ratings:myOnlineRatings()});return;}
@@ -3309,7 +3378,8 @@ $('unoEndTurnBtn').onclick=()=>{const g=unoGame;if(!g||g.finished||g.phase!=='mo
 $('unoRestartBtn').onclick=()=>{const g=unoGame;if(!g||g.network)return;if(confirm('UNO-Schach wirklich neu starten?'))unoStartGame({human:g.human,vsBot:g.vsBot,bot:g.bot,whiteId:g.whiteId,blackId:g.blackId});};
 $('unoRematchBtn').onclick=unoRematch;
 $('unoRulesBtn').onclick=()=>$('unoRules').classList.toggle('hidden');
-$('unoMenuBtn').onclick=unoReturnMenu;
+$('unoMenuBtn').onclick=()=>unoReturnMenu();
+$('unoSwitchMatchBtn').onclick=()=>unoReturnMenu(true);
 
 refreshProfiles();setPlayerColor((()=>{try{return localStorage.getItem('chess-clash-preferred-color-v1')==='-1'?-1:1;}catch(e){return 1;}})());try{const room=new URL(location.href).searchParams.get('room');if(room&&/^[A-Z0-9]{6,10}$/i.test(room)){selectOpponent('online');showMenuPage('play');$('onlineJoinCode').value=room.toUpperCase();$('onlineStatus').textContent='Einladung erkannt: Klicke auf „Beitreten“.';}}catch(e){}render();
 // Sichtbare Selbstdiagnose: Bleibt die Warnung stehen, wird JS nicht ausgeführt
