@@ -1,5 +1,5 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v1-2026-11-29';
+const VERSION='chess-clash-shell-v2-profile-delete-2026-11-29';
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./firebase-config.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));

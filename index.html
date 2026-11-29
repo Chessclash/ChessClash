@@ -1283,6 +1283,26 @@ body.match-fullscreen .fullscreen-status{z-index:2147483645;bottom:env(safe-area
 .cc-online-recovery .btn{width:auto}
 .cc-install-button{white-space:nowrap}
 @media(max-width:540px){.cc-online-notice{bottom:8px;align-items:flex-start;font-size:.8rem;flex-direction:column}.cc-online-notice button{width:100%}.cc-install-button{padding:9px 10px!important}}
+
+/* Profile sicher löschen: klare rote Aktion, selbst gezeichnete Bestätigung. */
+.cc-danger-button{background:linear-gradient(180deg,#922f49,#651a2d)!important;border:1px solid #f0989f!important;color:#fff4f3!important;font-weight:800}
+.cc-danger-button:not(:disabled):hover{background:linear-gradient(180deg,#aa3953,#7b2336)!important}
+.cc-danger-button:disabled{opacity:.48;cursor:not-allowed}
+.cc-mini-profile-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cc-mini-profile-wrap .cc-mini-player{flex:1}
+.cc-mini-delete{align-self:flex-end;font-size:.73rem!important;padding:6px 11px!important;min-height:34px!important}
+#ccDeleteProfileDialog[hidden]{display:none!important}
+.cc-delete-overlay{position:fixed;inset:0;z-index:2147483645;background:#07112de3;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.cc-delete-dialog{width:min(100%,500px);border:2px solid #eb9b9d;border-radius:20px;padding:clamp(17px,3vw,26px);background:linear-gradient(145deg,#293a67,#121f40);box-shadow:0 20px 60px #000b;color:#f6f7ff}
+.cc-delete-dialog h3{margin:0 0 12px;color:#ffd9c6;font-size:1.35rem}
+.cc-delete-dialog p{font-size:.87rem;line-height:1.55;color:#dbe5f6}
+.cc-delete-warning{background:#71334455;border:1px solid #d87c85;border-radius:10px;padding:10px 12px}
+.cc-delete-dialog label{display:block;color:#ffdea3;font-weight:800;margin:15px 0 7px;font-size:.86rem}
+.cc-delete-dialog input{width:100%;min-height:44px;background:#0d1d39;border:1px solid #aebfe8;border-radius:10px;color:white;padding:10px}
+#ccDeleteError{color:#ffb6b8;min-height:1.25em;margin:8px 0;font-weight:700}
+.cc-delete-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cc-delete-actions .btn{min-height:43px}
+@media(max-width:500px){.cc-delete-actions .btn{flex:1 1 135px}.cc-mini-delete{align-self:stretch}}
 </style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -1439,11 +1459,22 @@ body.match-fullscreen .fullscreen-status{z-index:2147483645;bottom:env(safe-area
       <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div></div>
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
-      <div class="cc-player-card-actions"><button class="btn primary" type="button" data-menu-link="play">♟️ Jetzt spielen</button><button class="btn" type="button" data-menu-link="scores">📊 Alle Statistiken</button><button class="btn" type="button" data-menu-link="home">← Hauptmenü</button></div>
+      <div class="cc-player-card-actions"><button class="btn primary" type="button" data-menu-link="play">♟️ Jetzt spielen</button><button class="btn" type="button" data-menu-link="scores">📊 Alle Statistiken</button><button class="btn" type="button" data-menu-link="home">← Hauptmenü</button><button class="btn cc-danger-button" id="ccDeleteCurrentProfile" type="button">🗑️ Profil löschen</button></div>
     </section>
     <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
     <section class="cc-profile-surface" aria-label="Gespeicherte Spielerkarten"><div class="cc-profile-subhead"><h3>👥 Profile auf diesem Gerät</h3><span id="ccProfileCount">0 Profile</span></div><div id="ccProfileGallery" class="cc-profile-gallery"></div><p class="profile-tip">Klicke auf eine Spielerkarte, um das Profil zu wechseln. Die lokale Freundesliste, Elo-Punkte und Partien bleiben jeweils dem richtigen Spieler zugeordnet.</p></section>
     <section id="ccNewProfileForm" class="cc-profile-surface cc-new-profile" hidden><h3>✨ Neues Spielerprofil</h3><label for="profileName">Wie möchtest du heißen?</label><div class="profile-row"><input autocomplete="off" id="profileName" maxlength="24" placeholder="Dein Spielername"/><button class="btn primary" id="createProfile" type="button">Profil erstellen</button></div><h4>Dein Avatar</h4><div id="ccNewAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar für neues Profil"></div><p id="profileError" aria-live="polite"></p></section>
+    <section id="ccDeleteProfileDialog" class="cc-delete-overlay" role="dialog" aria-modal="true" aria-labelledby="ccDeleteTitle" hidden>
+      <div class="cc-delete-dialog">
+        <h3 id="ccDeleteTitle">🗑️ Profil endgültig löschen?</h3>
+        <p>Du möchtest <strong id="ccDeleteProfileName">dieses Profil</strong> von diesem Gerät entfernen. Seine Elo-Werte, persönliche Statistik und Freundesliste werden gelöscht. Andere Spielerprofile bleiben erhalten.</p>
+        <p class="cc-delete-warning">⚠️ Das kann nicht rückgängig gemacht werden. Ein verbundenes Online-Konto bei Firebase wird hierdurch <strong>nicht</strong> gelöscht.</p>
+        <label for="ccDeleteTypeName">Gib zur Bestätigung den Spielernamen ein:</label>
+        <input id="ccDeleteTypeName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Spielername eingeben" maxlength="24">
+        <p id="ccDeleteError" role="status" aria-live="polite"></p>
+        <div class="cc-delete-actions"><button class="btn" type="button" id="ccDeleteCancel">Abbrechen</button><button class="btn cc-danger-button" type="button" id="ccDeleteConfirm" disabled>Endgültig löschen</button></div>
+      </div>
+    </section>
     <div class="cc-hidden-select"><label for="profileSelect">Aktives Profil</label><select aria-label="Spielerprofil auswählen" id="profileSelect"></select></div>
     <div class="cc-device-profiles"><p id="ccProfileSaveStatus" role="status" aria-live="polite">🔄 Lade gespeicherte Spielerprofile …</p><div class="cc-device-profile-actions" hidden><button type="button" class="btn" id="ccProfileExport">⬇️ Profile sichern</button><button type="button" class="btn" id="ccProfileImport">⬆️ Sicherung laden</button><input type="file" id="ccProfileImportFile" accept=".json,application/json" class="hidden" aria-label="Profilsicherung auswählen" /></div></div>
   </section>
@@ -2638,6 +2669,8 @@ let matchRecorded=false,gameWinner=null;
 let ccLastSavedMatchId=null;
 let activeWhiteId=null,activeBlackId=null;
 const PROFILE_KEY="chess-clash-profiles-v1",PROFILE_SELECTED_KEY="chess-clash-selected-profile-v1",MATCH_PROFILE_KEY="chess-clash-profile-matches-v1";
+const CC_DELETED_PROFILE_IDS_KEY='chess-clash-locally-deleted-profile-ids-v1';
+let ccProfileDeletionInProgress=false,ccDeleteTargetId='',ccDeleteBusy=false;
 // Lokales Profil ist an Browser + Website-Adresse gebunden. Zusätzlich gibt es
 // eine IndexedDB-Sicherung (falls verfügbar) und einen manuellen JSON-Export.
 let ccProfilesInMemory=null,ccSelectedInMemory='',ccProfileRevision=0,ccProfileDbPromise=null;
@@ -2720,7 +2753,7 @@ function refreshProfiles(preferred){
  const profiles=getProfiles(),sel=$("profileSelect"),other=$("secondPlayer"),old=preferred||sel.value||ccSelectedInMemory||ccStorageRead(PROFILE_SELECTED_KEY)||"";
  sel.replaceChildren();other.replaceChildren();const guest=document.createElement('option');guest.value='';guest.textContent='Gast';other.append(guest);other.value='';
  for(const p of profiles)for(const target of [sel,other]){const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name;target.append(opt);}
- if(profiles.some(p=>p.id===old))sel.value=old;else if(profiles.length)sel.value=profiles[0].id;
+ if(profiles.some(p=>p.id===old))sel.value=old;else if(profiles.length)sel.value=profiles[0].id;else sel.value='';
  const second=profiles.find(p=>p.id!==sel.value);if(second)other.value=second.id;
  renderPlaySelection();renderMenuProfile();renderMatches();
 }
@@ -2745,13 +2778,14 @@ async function ccRememberProfileSelection(id){
 async function ccRestoreDeviceProfiles(){
  const token=ccProfileRevision;
  const local=ccProfilesLocal();
+ const localWasExplicitlySaved=ccStorageRead(PROFILE_KEY)!==null;
  const saved=await ccProfileBackupRead();
  if(token!==ccProfileRevision)return;
  const backup=ccValidatedProfiles(saved?.profiles);
- if(local.length){
+ if(local.length||localWasExplicitlySaved){
   ccProfilesInMemory=local;
   const select=ccStorageRead(PROFILE_SELECTED_KEY)||saved?.selected||'';
-  ccSelectedInMemory=local.some(p=>p.id===select)?select:local[0].id;
+  ccSelectedInMemory=local.some(p=>p.id===select)?select:(local[0]?.id||'');
   refreshProfiles(ccSelectedInMemory);
   if(!backup.length||JSON.stringify(backup)!==JSON.stringify(local)||saved?.selected!==ccSelectedInMemory)await ccProfileBackupWrite(local,ccSelectedInMemory);
   ccProfileStatus('✅ '+local.length+' gespeicherte'+(local.length===1?'s Profil':' Profile')+' auf diesem Gerät geladen.');
@@ -2784,6 +2818,90 @@ async function createProfile(){
   if(typeof ccTournamentPicker==='function')ccTournamentPicker();
  }finally{$('createProfile').disabled=false;}
 }
+
+// Player deletion is LOCAL ONLY. Cloud account documents are deliberately left untouched.
+// A tombstone prevents automatic sign-in from silently reimporting a removed local profile.
+function ccDeletedProfileIds(){try{const ids=JSON.parse(ccStorageRead(CC_DELETED_PROFILE_IDS_KEY)||'[]');return Array.isArray(ids)?ids.filter(x=>typeof x==='string'):[];}catch{return [];}}
+function ccOpenDeleteProfile(id){
+ const player=getProfiles().find(p=>p.id===id);if(!player||ccDeleteBusy)return;
+ ccDeleteTargetId=id;
+ $('ccDeleteProfileName').textContent=player.name;
+ $('ccDeleteTypeName').value='';$('ccDeleteError').textContent='';$('ccDeleteConfirm').disabled=true;
+ $('ccDeleteProfileDialog').hidden=false;
+ $('ccDeleteTypeName').focus();
+}
+function ccCloseDeleteProfile(){if(ccDeleteBusy)return;ccDeleteTargetId='';$('ccDeleteProfileDialog').hidden=true;}
+function ccDeleteNameMatches(){
+ const current=getProfiles().find(p=>p.id===ccDeleteTargetId);
+ return !!current&&$('ccDeleteTypeName').value.trim().replace(/\s+/g,' ').toLocaleLowerCase('de')===current.name.toLocaleLowerCase('de');
+}
+function ccAnonymizedMatches(source,id){
+ return source.flatMap(entry=>{
+  if(!entry||typeof entry!=='object')return [];
+  if(entry.whiteId!==id&&entry.blackId!==id)return [entry];
+  // Other players must retain their own win/loss and Elo history.
+  const game={...entry};
+  if(game.whiteId===id){game.whiteId=null;game.white='Gelöschtes Profil';game.accuracyWhite=null;}
+  if(game.blackId===id){game.blackId=null;game.black='Gelöschtes Profil';game.accuracyBlack=null;}
+  return game.whiteId||game.blackId?[game]:[];
+ });
+}
+function ccAnonymizedTournaments(source,id){
+ const clone=typeof structuredClone==='function'?structuredClone(source):JSON.parse(JSON.stringify(source));
+ const mask=player=>{
+  if(!player||typeof player!=='object')return;
+  if(player.id===id||player.key==='profile:'+id){player.id=null;player.name='Gelöschtes Profil';player.key='deleted:'+id;}
+ };
+ for(const tour of clone){mask(tour.champion);for(const round of tour.rounds||[])for(const match of round){mask(match.a);mask(match.b);mask(match.winner);}}
+ return clone;
+}
+async function ccConfirmDeleteProfile(){
+ const id=ccDeleteTargetId,player=getProfiles().find(p=>p.id===id);
+ if(ccDeleteBusy||!player)return;
+ if(!ccDeleteNameMatches()){$('ccDeleteError').textContent='Bitte den Namen genau eingeben.';return;}
+ if($('start').classList.contains('hidden')){$('ccDeleteError').textContent='Beende zuerst die laufende Partie.';return;}
+ const remaining=getProfiles().filter(p=>p.id!==id),oldActive=$('profileSelect').value;
+ const next=oldActive===id?(remaining[0]?.id||''):oldActive;
+ ccDeleteBusy=true;ccProfileDeletionInProgress=true;
+ $('ccDeleteConfirm').disabled=true;$('ccDeleteCancel').disabled=true;
+ $('ccDeleteError').textContent='Entferne Profil und gespeicherte Statistiken …';
+ try{
+  // Prevent a queued automatic upload from undoing the intended local-only deletion.
+  if(typeof ccCloudTimer!=='undefined'&&ccCloudTimer){clearTimeout(ccCloudTimer);ccCloudTimer=null;}
+  ccProfileRevision++;
+  if(!await ccCommitProfileList(remaining,next))throw Error('Das Profil konnte nicht gespeichert werden. Die Daten bleiben erhalten.');
+  const elo=loadElo();delete elo[id];
+  const friends=ccFriendList();delete friends[id];
+  for(const key of Object.keys(friends)){if(Array.isArray(friends[key]))friends[key]=friends[key].filter(f=>f?.id!==id);}
+  const updatedMatches=ccAnonymizedMatches(getProfileMatches(),id);
+  const updatedTournaments=ccAnonymizedTournaments(ccTournaments(),id);
+  const tombstone=[...new Set([...ccDeletedProfileIds(),id])];
+  const statuses=[
+   ccStorageWrite(ELO_STORAGE_KEY,JSON.stringify(elo)),
+   ccStorageWrite(MATCH_PROFILE_KEY,JSON.stringify(updatedMatches)),
+   ccStorageWrite(CC_FRIEND_STORAGE,JSON.stringify(friends)),
+   ccStorageWrite(CC_TOURNAMENT_STORAGE,JSON.stringify(updatedTournaments)),
+   ccStorageWrite(CC_DELETED_PROFILE_IDS_KEY,JSON.stringify(tombstone))
+  ];
+  ccSelectedInMemory=next;
+  $('ccDeleteProfileDialog').hidden=true;ccDeleteTargetId='';
+  $('ccAvatarEditor').hidden=true;
+  refreshProfiles(next);
+  if(typeof ccRenderFriends==='function')ccRenderFriends();
+  if(typeof ccRenderTournaments==='function')ccRenderTournaments();
+  ccProfileStatus((statuses.every(Boolean)?'✅ ':'⚠️ ')+'Profil „'+player.name+'“ auf diesem Gerät gelöscht.'+(statuses.every(Boolean)?'':' Einige zugehörige Daten konnten nicht bereinigt werden.'),!statuses.every(Boolean));
+  // Cloud data is separate. A manual Cloud-Download remains possible.
+  if(typeof ccCloudUser!=='undefined'&&ccCloudUser)ccCloudStatus('Das lokale Profil wurde gelöscht. Dein angemeldetes Online-Konto bleibt bestehen. Über „Cloud-Profil laden“ kannst du es bewusst wiederherstellen.');
+ }catch(error){$('ccDeleteError').textContent='⚠️ '+(error.message||'Löschen nicht möglich.');}
+ finally{ccDeleteBusy=false;ccProfileDeletionInProgress=false;$('ccDeleteCancel').disabled=false;}
+}
+$('ccDeleteCurrentProfile').onclick=()=>ccOpenDeleteProfile($('profileSelect').value);
+$('ccDeleteCancel').onclick=ccCloseDeleteProfile;
+$('ccDeleteTypeName').addEventListener('input',()=>{$('ccDeleteConfirm').disabled=!ccDeleteNameMatches();$('ccDeleteError').textContent='';});
+$('ccDeleteTypeName').addEventListener('keydown',e=>{if(e.key==='Enter'&&ccDeleteNameMatches())void ccConfirmDeleteProfile();if(e.key==='Escape')ccCloseDeleteProfile();});
+$('ccDeleteConfirm').onclick=()=>void ccConfirmDeleteProfile();
+$('ccDeleteProfileDialog').addEventListener('click',e=>{if(e.target===$('ccDeleteProfileDialog'))ccCloseDeleteProfile();});
+
 const CC_PROFILE_EXPORT_KEYS=[PROFILE_KEY,PROFILE_SELECTED_KEY,MATCH_PROFILE_KEY,MATCH_STORAGE_KEY,'chess-clash-elo-v1','chess-clash-friends-v1','chess-clash-tournaments-v1'];
 function ccDownloadProfileBackup(){
  const files={};for(const key of CC_PROFILE_EXPORT_KEYS){const value=ccStorageRead(key);if(value!==null)files[key]=value;}
@@ -7489,6 +7607,7 @@ function ccRenderProfileHub(){
  $('ccPlayerProgressText').textContent=player?(next?highest.toLocaleString('de-DE')+' / '+next.toLocaleString('de-DE')+' Elo':'Diamant'):'1.000 Start-Elo';
  $('ccPlayerProgressFill').style.width=(player?progress*100:0).toFixed(1)+'%';
  $('ccChangeAvatar').disabled=!player;
+ $('ccDeleteCurrentProfile').disabled=!player;
  // Dieselben gespeicherten Profile sind auch ÜBER der Statistik anklickbar.
  // Beide Ansichten wählen exakt dasselbe Profil (keine doppelten Profildaten).
  for(const gallery of [$('ccProfileGallery'),$('ccScoresProfileGallery')]){
@@ -7500,7 +7619,12 @@ function ccRenderProfileHub(){
    const name=document.createElement('strong');name.textContent=p.name;const info=document.createElement('small');info.textContent=s.league+' · '+s.blitz.toLocaleString('de-DE')+' Blitz-Elo';meta.append(name,info);card.append(meta);
    const status=document.createElement('span');status.className='cc-mini-selected';status.textContent=selected?'✓ Aktiv':'Wählen';card.append(status);
    card.onclick=()=>{if(p.id===id)return;$('profileSelect').value=p.id;$('profileSelect').dispatchEvent(new Event('change',{bubbles:true}));};
-   gallery.append(card);
+   if(gallery.id==='ccProfileGallery'){
+    const wrap=document.createElement('div');wrap.className='cc-mini-profile-wrap';wrap.append(card);
+    const remove=document.createElement('button');remove.type='button';remove.className='btn cc-danger-button cc-mini-delete';remove.textContent='🗑️ Löschen';
+    remove.setAttribute('aria-label','Profil '+p.name+' löschen');remove.onclick=()=>ccOpenDeleteProfile(p.id);
+    wrap.append(remove);gallery.append(wrap);
+   }else gallery.append(card);
   }
   if(!getProfiles().length){
    const note=document.createElement('p');note.className='profile-tip';note.textContent='Noch kein Profil erstellt. Öffne „Profile verwalten“, um dein erstes Profil anzulegen.';gallery.append(note);
@@ -9552,6 +9676,9 @@ async function ccCloudLoad(silent=false){
   }
   const data=snap.data();
   if(!data||data.schema!==1||!data.profile){throw Error('Cloud-Profil hat ein unbekanntes Format.');}
+  if(silent&&ccDeletedProfileIds().includes(data.profile.id)){
+   ccCloudStatus('Das Cloud-Profil wurde auf diesem Gerät gelöscht und wird nicht automatisch wiederhergestellt. Über „Cloud-Profil laden“ kannst du es bei Bedarf bewusst zurückholen.');return;
+  }
   const profile=ccValidatedProfiles([data.profile])[0];if(!profile)throw Error('Cloud-Profil ungültig.');
   let profiles=getProfiles().filter(p=>p.id!==profile.id);
   const collides=profiles.some(p=>p.name.toLocaleLowerCase('de')===profile.name.toLocaleLowerCase('de'));
@@ -9562,6 +9689,7 @@ async function ccCloudLoad(silent=false){
   const ids=new Set(remote.map(m=>m.id));const merged=[...remote,...current.filter(m=>!ids.has(m.id))].slice(0,500);
   const localFriends=ccFriendList();localFriends[profile.id]=Array.isArray(data.friends)?data.friends.slice(0,80):[];
   const stored=await ccCommitProfileList(profiles,profile.id);if(!stored)throw Error('Browser kann Profildaten nicht speichern.');
+  ccStorageWrite(CC_DELETED_PROFILE_IDS_KEY,JSON.stringify(ccDeletedProfileIds().filter(id=>id!==profile.id)));
   ccStorageWrite(ELO_STORAGE_KEY,JSON.stringify(dataElo));ccStorageWrite(MATCH_PROFILE_KEY,JSON.stringify(merged));ccStorageWrite(CC_FRIEND_STORAGE,JSON.stringify(localFriends));
   $('profileSelect').value=profile.id;ccSelectedInMemory=profile.id;
   refreshProfiles(profile.id);renderMenuProfile();renderElo();ccRenderProfileHub();ccRenderFriends();
@@ -9570,7 +9698,7 @@ async function ccCloudLoad(silent=false){
  }finally{ccCloudBusy=false;}
 }
 function ccCloudQueueSave(){
- if(!ccCloudUser||!ccCloud||!$('ccCloudAuto').checked)return;
+ if(ccProfileDeletionInProgress||!ccCloudUser||!ccCloud||!$('ccCloudAuto').checked)return;
  if(ccCloudTimer)clearTimeout(ccCloudTimer);
  ccCloudTimer=setTimeout(()=>{ccCloudTimer=null;ccCloudSave(true).catch(e=>ccCloudStatus('Cloud-Speichern fehlgeschlagen: '+e.message,true));},2200);
 }
