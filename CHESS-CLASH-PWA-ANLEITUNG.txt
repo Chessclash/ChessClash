@@ -1,0 +1,37 @@
+CHESS CLASH – STABILE ONLINE-VERBINDUNG + INSTALLIERBARE APP
+
+SO VERÖFFENTLICHST DU DIE NEUE VERSION
+1. Entpacke die ZIP-Datei.
+2. Lade die folgenden Dateien und Ordner INS SELBE VERZEICHNIS deiner GitHub-Pages-Website:
+   index.html, manifest.webmanifest, service-worker.js, firebase-config.js, icons/ (beide PNGs).
+   firestore.rules ist nur für die Einrichtung der Firebase-Datenbank nötig.
+3. GitHub Pages muss über HTTPS verfügbar sein. Nach Veröffentlichung einmal neu laden.
+4. Installieren: Android/Chrome oder Desktop/Chrome/Edge über das Browser-Menü „App installieren“;
+   auf iPhone/iPad in Safari über „Teilen“ → „Zum Home-Bildschirm“.
+5. Neu: oben „📲 App installieren“ – falls kein automatischer Browserdialog verfügbar ist,
+   erscheint dort eine Anleitung.
+
+ONLINE-ZUVERLÄSSIGKEIT
+- Verbindungsstatus mit Hinweis und „Wieder verbinden“.
+- Heartbeats erkennen stille Verbindungsabbrüche; automatische Wiederverbindung mit wachsendem Abstand.
+- Laufende Online-Partien werden bei Abbruch PAUSIERT, nicht als Niederlage gewertet.
+- Der Gastgeber behält die Spielerplätze, prüft den Wiederverbindungscode und überträgt den Spielstand neu.
+- Lokale Wiederherstellung: Unter „Online spielen“ erscheint „Gespeicherter Online-Raum“.
+  Damit können Gastgeber im selben Browser das Spiel nach einem Neuladen wiederherstellen;
+  Gäste treten mit dem gespeicherten Code/Token wieder bei. Die Wiederherstellung bleibt maximal 4 Stunden gespeichert.
+- Die Partie läuft nur wieder weiter, wenn alle benötigten Mitspieler verbunden sind.
+- Chat, Zuschauer, Turniere, Profile, die bestehenden Spielmodi und Online-Konten sind im ursprünglichen HTML enthalten.
+
+WICHTIGE GRENZEN
+- Für den PeerJS-Online-Modus muss der Gastgeber online sein und den Raum aktiv halten.
+  Ohne eigenen Server gibt es keine 24/7-Persistenz, keine hundertprozentige Wiederherstellung und
+  keine Garantie bei Browser-Speicherlöschung oder Verbindungsproblemen in bestimmten Netzwerken.
+- Profile bleiben lokal; Online-Konten erfordern weiterhin dein eigenes Firebase-Projekt.
+- Die PWA-Oberfläche kann nach dem ersten Besuch teilweise OFFLINE starten. Online-Partien, Cloud-Konten
+  und Stockfish-Downloads benötigen Internet; die Stockfish-Engine ist nicht im ZIP eingebettet.
+- Der Service Worker aktualisiert die App über das Netz; bei Updates kann ein erneutes Laden nötig sein.
+- HTML-Dateien direkt aus dem Dateimanager (file://) sind keine installierbare PWA.
+
+EINRICHTUNG FIREBASE (OPTIONAL)
+Ergänze in firebase-config.js die öffentliche Firebase-Webkonfiguration. In Firebase Authentication
+E-Mail/Passwort aktivieren; in Firestore die Regeln aus firestore.rules einsetzen. Keine Admin-Schlüssel.
