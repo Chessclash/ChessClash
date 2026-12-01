@@ -1,0 +1,15 @@
+CHESS CLASH · ELO-VERLAUF & PARTIEN-LINKS
+
+1. Dateien aus der ZIP auf GitHub Pages veröffentlichen.
+2. Falls bereits vorhanden, die eigene konfigurierte firebase-config.js behalten.
+3. Unter Elo & Ergebnisse → Meine Schachstatistik: Modi Bullet, Blitz, Standard oder alle auswählen; Zeitraum 10/30/100/alle gewerteten Partien wählen.
+4. Nach einer abgeschlossenen Partie: Partien-Kino öffnen → „Partie teilen“. Alternativ bei der gespeicherten Partie in der Ergebnisliste „🔗 Teilen“.
+5. Den Link an andere Personen weitergeben. Diese können die aufgezeichnete Partie ansehen, ohne Konto oder Firebase.
+
+WICHTIG
+- Geteilte Links enthalten Spielernamen, Züge und Brettstellungen direkt in der URL. Teile nur Partien, die weitergegeben werden dürfen.
+- Das Teilen setzt eine veröffentlichte Website (HTTPS) voraus, damit ein gültiger Link zu GitHub Pages entstehen kann.
+- Nur Partien mit vollständig gespeicherter Kino-Aufzeichnung können geteilt werden; die App behält regulär nur die jüngsten 30 Aufzeichnungen.
+- Extrem lange Partien können zu lang für einen verlässlichen Link sein; in diesem Fall wird eine Meldung angezeigt.
+- Die Historie zeigt nur vorhandene Elo-Daten, zurückliegende Partien ohne Elo-Daten können nicht rückwirkend rekonstruiert werden.
+- Ein vollständiger externer Zwei-Geräte-Test ist noch ausstehend; der Encoder/Decoder und die Anzeige wurden lokal im Browser geprüft.
