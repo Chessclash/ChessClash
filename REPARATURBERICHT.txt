@@ -1,0 +1,37 @@
+CHESS CLASH – PRÜF- UND REPARATURBERICHT
+Datum: 01.12.2026
+Version: v23-safety-fixes-20261201
+
+A. BEHOBENE, KONKRETE PROBLEME
+1) Cloud-Speichern und Cloud-Laden ließen die Bullet-Elo-Kategorie aus.
+   Status: BEHOBEN. Neues Snapshot-Feld bullet; Abwärtskompatibilität mit älteren Snapshots getestet.
+2) Der Service Worker cached firebase-config.js und konnte dadurch eine alte/leere Konfiguration ausliefern.
+   Status: BEHOBEN. Netzwerk-zuerst ohne Cache für firebase-config.js; Offline-Fallback für das lokale Spiel.
+3) Fernschach erlaubte das Ersetzen/Reordnen älterer Züge in einer Firestore-Updateanfrage.
+   Status: REGELN GEHÄRTET. Neue Liste muss alte Liste plus exakt einen strukturell geprüften Zug sein.
+4) Die FEN-Verarbeitung akzeptierte fehlerhafte Brettdaten und konnte auf beschädigte Cloud-Stellungen undefiniert reagieren.
+   Status: BEHOBEN. FEN-Struktur, Zeichen, Könige, Zugrecht, Felder und Zähler werden validiert.
+5) Nach einer Abmeldung konnten zuvor registrierte Push-Token und Präsenz länger gültig bleiben.
+   Status: VERBESSERT. Best-effort-Löschung und Offline-Status vor dem Abmelden, begrenzte Wartezeit.
+
+B. AUTOMATISIERTE PRÜFUNGEN (LOKALE BROWSER-UMGEBUNG)
+- 24 von 24 Browser-Checks erfolgreich: Desktop (1440px), Tablet (820px), Handy (390px), schmales Handy (320px).
+- Alle 22 geprüften Navigationsziele öffnen ohne JavaScript-Ausnahme auf Desktop und Handy.
+- Zurück-Funktion von Puzzle Rush zu Training auf beiden Größen erfolgreich.
+- Keine horizontalen Seitenüberläufe und keine JavaScript-Laufzeitfehler bei den geprüften Abläufen.
+- Schach-Perft in der Standardstartstellung: 20 / 400 / 8902 mögliche Knoten bei 1/2/3 Halbzügen (Referenzwerte).
+- Rochade, En passant, vier Bauernumwandlungen und Mattprüfung erfolgreich.
+- Cloud-Snapshot: Bullet-Elo wird gespeichert; ältere Snapshots behalten lokale Bullet-Elo; neue Snapshots stellen Bullet-Elo wieder her (Mock-Test ohne echte Firebase-Cloud).
+- Geteilte Partien: Codierung, Dekodierung und Fehlerbehandlung fehlerhafter Links erfolgreich.
+- Alle 199 vorhandenen Übungs-FENs gültig; 52 verwendbare Puzzle-Rush-Rätsel; korrekter Lösungszug erhöht die Punktzahl.
+- Abmeldung: Tokenlöschung und Offline-Status mit simuliertem Firestore erfolgreich.
+- JavaScript-Syntax aller Inline-Skripte, Service Worker und Cloud Function: erfolgreich.
+- Firestore-Regeln: strukturelle Klammerprüfung und dokumentierte List.concat-Funktion; KEIN Live-Emulatortest.
+
+C. EINSCHRÄNKUNGEN
+- Die Browserprüfungen nutzten einen lokalen, isolierten Testkontext; sie ersetzen keine echten Firebase-/PeerJS-Zwei-Geräte-Tests.
+- Firebase-Konfiguration in der ZIP ist absichtlich leer (null); das ist keine Zugangsdaten-Reparatur.
+- Globale Elo bleibt ohne Backend-Verifikation nicht fälschungssicher.
+- Fernschachzüge werden serverseitig nicht vollständig auf Schachlegalität geprüft.
+- Push und Stockfish-Engine (externe Netzdienste) konnten nicht vollständig live durchgespielt werden.
+- Firestore-Regeln müssen in der Firebase Console veröffentlicht und gegen das echte Projekt getestet werden.

@@ -1784,6 +1784,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
 }
 @media(max-width:370px){.cc-navigation-trail{gap:5px}.cc-navigation-back{padding:7px!important}.cc-navigation-home{font-size:.72rem!important}}
 </style>
+<link rel="stylesheet" href="./menu-ui.css?v=24">
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -1805,45 +1806,52 @@ body.cc-installed-app #ccInstallApp{display:none!important}
     <div class="cc-navigation-location"><small>DU BIST HIER</small><strong id="ccNavCurrent">Startseite</strong></div>
     <button class="btn cc-navigation-home" id="ccNavHome" type="button">⌂ Startseite</button>
   </div>
-  <nav class="menu-pages cc-organized-menu" aria-label="Hauptmenü">
-    <div class="cc-menu-switcher" role="group" aria-label="Menükategorie auswählen">
-      <button type="button" class="cc-switch-btn" data-cc-section="play" aria-pressed="true">♟️ Spielen</button>
-      <button type="button" class="cc-switch-btn" data-cc-section="community" aria-pressed="false">🏆 Community</button>
-      <button type="button" class="cc-switch-btn" data-cc-section="learn" aria-pressed="false">🧠 Training</button>
-      <button type="button" class="cc-switch-btn" data-cc-section="account" aria-pressed="false">👤 Konto</button>
+  <nav class="menu-pages cc-organized-menu" aria-label="Chess-Clash-Hauptnavigation">
+    <div class="cc-menu-heading-row">
+      <div><small class="cc-menu-eyebrow">CHESS CLASH · SPIELZENTRALE</small><h2 class="cc-menu-heading">Worauf hast du Lust?</h2></div>
+      <div class="cc-menu-home"><button class="btn" type="button" data-menu-page="home" aria-controls="menuHome">⌂ Startseite</button></div>
     </div>
-    <div class="cc-menu-home"><button class="btn active" type="button" data-menu-page="home" aria-controls="menuHome" aria-current="page">🏰 Startseite</button></div>
-    <section class="cc-menu-category" data-cc-group="play" aria-label="Spielen">
-      <h2 class="cc-menu-category-title"><span aria-hidden="true">♟️</span> Spielen</h2>
+    <div class="cc-menu-switcher" role="group" aria-label="Bereich auswählen">
+      <button type="button" class="cc-switch-btn" data-cc-section="play" aria-pressed="true" aria-controls="ccCategoryPlay"><span class="cc-switch-symbol" aria-hidden="true">♟️</span><span class="cc-switch-label">Spielen</span></button>
+      <button type="button" class="cc-switch-btn" data-cc-section="learn" aria-pressed="false" aria-controls="ccCategoryLearn"><span class="cc-switch-symbol" aria-hidden="true">🧠</span><span class="cc-switch-label">Training</span></button>
+      <button type="button" class="cc-switch-btn" data-cc-section="community" aria-pressed="false" aria-controls="ccCategoryCommunity"><span class="cc-switch-symbol" aria-hidden="true">🏆</span><span class="cc-switch-label">Community</span></button>
+      <button type="button" class="cc-switch-btn" data-cc-section="account" aria-pressed="false" aria-controls="ccCategoryAccount"><span class="cc-switch-symbol" aria-hidden="true">👤</span><span class="cc-switch-label">Mein Bereich</span></button>
+    </div>
+    <section class="cc-menu-category cc-group-selected" id="ccCategoryPlay" data-cc-group="play" aria-label="Spielen">
+      <div class="cc-menu-category-intro"><h3>♟️ Eine Partie starten</h3><p>Alle Möglichkeiten zum Spielen an einem Ort.</p></div>
       <div class="cc-menu-category-actions">
-        <button class="btn" type="button" data-menu-page="play" aria-controls="menuPlay">♟️ Neue Partie</button>
-        <button class="btn" type="button" data-menu-page="challenges" aria-controls="menuChallenges">🎯 Herausforderungen</button>
-        <button class="btn" type="button" data-menu-page="correspondence" aria-controls="menuCorrespondence">📅 Fernschach</button>
+        <button class="btn" type="button" data-menu-page="play" aria-controls="menuPlay"><strong>♟️ Neue Partie</strong><small>Gegen Bot, zu zweit oder online</small></button>
+        <button class="btn" type="button" data-menu-page="play" data-cc-opponent="online" aria-controls="menuPlay"><strong>🌐 Online spielen</strong><small>Raumcode erstellen oder beitreten</small></button>
+        <button class="btn" type="button" data-menu-page="challenges" aria-controls="menuChallenges"><strong>🎯 Gegner suchen</strong><small>Öffentliche Herausforderungen</small></button>
+        <button class="btn" type="button" data-menu-page="correspondence" aria-controls="menuCorrespondence"><strong>📅 Fernschach</strong><small>Partien über mehrere Tage</small></button>
       </div>
     </section>
-    <section class="cc-menu-category" data-cc-group="community" aria-label="Wettkampf und Community">
-      <h2 class="cc-menu-category-title"><span aria-hidden="true">🏆</span> Wettkampf &amp; Community</h2>
+    <section class="cc-menu-category" id="ccCategoryLearn" data-cc-group="learn" aria-label="Training">
+      <div class="cc-menu-category-intro"><h3>🧠 Besser Schach spielen</h3><p>Üben, Rätsel lösen und Neues entdecken.</p></div>
       <div class="cc-menu-category-actions">
-        <button class="btn" type="button" data-menu-page="tournaments" aria-controls="menuTournaments">⚔️ Turniere</button>
-        <button class="btn" type="button" data-menu-page="global-ranking" aria-controls="menuGlobalRanking">🌍 Weltrangliste</button>
-        <button class="btn" type="button" data-menu-page="friends" aria-controls="menuFriends">👥 Freunde</button>
-        <button class="btn" type="button" data-menu-page="clans" aria-controls="menuClans">🛡️ Clans</button>
+        <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice"><strong>🎯 Alle Übungen</strong><small>Taktik, Tagesaufgabe und mehr</small></button>
+        <button class="btn" type="button" data-menu-page="puzzle-rush" aria-controls="menuPuzzleRush"><strong>🧩 Puzzle Rush</strong><small>3 Minuten · 3 Leben</small></button>
+        <button class="btn" type="button" data-menu-page="openings" aria-controls="menuOpenings"><strong>📖 Eröffnungen</strong><small>Die ersten Züge verstehen</small></button>
+        <button class="btn" type="button" data-menu-page="endgames" aria-controls="menuEndgames"><strong>♜ Endspiele</strong><small>Stellungen gezielt trainieren</small></button>
       </div>
     </section>
-    <section class="cc-menu-category" data-cc-group="learn" aria-label="Training und Fortschritt">
-      <h2 class="cc-menu-category-title"><span aria-hidden="true">🧠</span> Training &amp; Fortschritt</h2>
+    <section class="cc-menu-category" id="ccCategoryCommunity" data-cc-group="community" aria-label="Community und Wettkampf">
+      <div class="cc-menu-category-intro"><h3>🏆 Wettkampf &amp; Freunde</h3><p>Gemeinsam spielen und Ergebnisse vergleichen.</p></div>
       <div class="cc-menu-category-actions">
-        <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice">🎯 Training &amp; Puzzle Rush</button>
-        <button class="btn" type="button" data-menu-page="scores" aria-controls="menuScores">📊 Ergebnisse &amp; Elo</button>
-        <button class="btn" type="button" data-menu-page="collections" aria-controls="menuCollections">📚 Partiensammlungen</button>
+        <button class="btn" type="button" data-menu-page="tournaments" aria-controls="menuTournaments"><strong>⚔️ Turniere</strong><small>Turniere erstellen oder finden</small></button>
+        <button class="btn" type="button" data-menu-page="global-ranking" aria-controls="menuGlobalRanking"><strong>🌍 Weltrangliste</strong><small>Veröffentlichte Online-Elo ansehen</small></button>
+        <button class="btn" type="button" data-menu-page="friends" aria-controls="menuFriends"><strong>👥 Freunde</strong><small>Freundesliste und Einladungen</small></button>
+        <button class="btn" type="button" data-menu-page="clans" aria-controls="menuClans"><strong>🛡️ Clans</strong><small>Mit einer Gruppe Erfolge sammeln</small></button>
       </div>
     </section>
-    <section class="cc-menu-category cc-menu-category-account" data-cc-group="account" aria-label="Konto und Verwaltung">
-      <h2 class="cc-menu-category-title"><span aria-hidden="true">👤</span> Konto &amp; Verwaltung</h2>
+    <section class="cc-menu-category" id="ccCategoryAccount" data-cc-group="account" aria-label="Mein Bereich">
+      <div class="cc-menu-category-intro"><h3>👤 Dein Spielerbereich</h3><p>Profile, Erfolge und persönliche Einstellungen.</p></div>
       <div class="cc-menu-category-actions">
-        <button class="btn" type="button" data-menu-page="cloud" aria-controls="menuCloud">☁️ Online-Konto</button>
-        <button class="btn" type="button" data-menu-page="profiles" aria-controls="menuProfiles">👤 Meine Profile</button>
-        <button class="btn" type="button" data-menu-page="settings" aria-controls="menuSettings">⚙️ Einstellungen</button>
+        <button class="btn" type="button" data-menu-page="profiles" aria-controls="menuProfiles"><strong>👤 Meine Profile</strong><small>Spieler erstellen oder wechseln</small></button>
+        <button class="btn" type="button" data-menu-page="scores" aria-controls="menuScores"><strong>📊 Meine Statistiken</strong><small>Elo, Spielverlauf und Analysen</small></button>
+        <button class="btn" type="button" data-menu-page="collections" aria-controls="menuCollections"><strong>📚 Gespeicherte Partien</strong><small>Sammlungen und Partien-Kino</small></button>
+        <button class="btn" type="button" data-menu-page="cloud" aria-controls="menuCloud"><strong>☁️ Online-Konto</strong><small>Anmelden und Cloud-Synchronisierung</small></button>
+        <button class="btn" type="button" data-menu-page="settings" aria-controls="menuSettings"><strong>⚙️ Einstellungen</strong><small>Design, Sound und Spielhilfen</small></button>
       </div>
     </section>
   </nav>
@@ -1864,6 +1872,15 @@ body.cc-installed-app #ccInstallApp{display:none!important}
       <div class="arena-lightning">⚡</div>
     </div>
   </section>
+  <div class="cc-quick-start" aria-label="Schnellzugriff">
+    <div class="cc-quick-intro"><strong>Direkt loslegen</strong><span>Deine häufigsten Aktionen – ohne Menüs durchsuchen.</span></div>
+    <div class="cc-quick-actions">
+      <button type="button" class="cc-quick-action cc-quick-primary" data-menu-link="play" data-cc-opponent="bot"><span aria-hidden="true">🤖</span><strong>Gegen Bot</strong><small>Sofort spielen</small></button>
+      <button type="button" class="cc-quick-action" data-menu-link="play" data-cc-opponent="online"><span aria-hidden="true">🌐</span><strong>Online-Duell</strong><small>Mit Freunden</small></button>
+      <button type="button" class="cc-quick-action" data-menu-link="practice"><span aria-hidden="true">🧠</span><strong>Trainieren</strong><small>Rätsel &amp; Aufgaben</small></button>
+      <button type="button" class="cc-quick-action" data-menu-link="profiles"><span aria-hidden="true">👤</span><strong>Mein Profil</strong><small>Spieler &amp; Elo</small></button>
+    </div>
+  </div>
   <section id="ccHomePlayerCard" class="cc-home-player" aria-label="Aktives Spielerprofil"><div class="cc-home-player-person"><span class="cc-home-player-avatar" id="ccHomeAvatar" aria-hidden="true">♛</span><div><small>DEIN SPIELERPROFIL</small><strong id="ccHomeName">Noch kein Profil</strong><span id="ccHomeLeague">Einmal erstellen · danach direkt spielen</span></div></div><button class="btn" type="button" data-menu-link="profiles">👤 Spielerkarte öffnen</button></section>
   </section>
   <section id="menuPlay" data-menu-panel="play" class="menu-content" aria-labelledby="menuPlayTitle" hidden>
@@ -2442,7 +2459,28 @@ const values={p:100,n:320,b:330,r:500,q:900,k:20000};
 const on=i=>i>=0&&i<128&&!(i&0x88),side=p=>p==='.'?0:p===p.toUpperCase()?1:-1;
 const sq=i=>'abcdefgh'[i&7]+(8-(i>>4)),index=s=>(8-Number(s[1]))*16+'abcdefgh'.indexOf(s[0]);
 const uci=m=>sq(m.f)+sq(m.t)+(m.p||''),$=id=>document.getElementById(id);
-function parseFen(fen){const parts=fen.split(' '),b=Array(128).fill('.');parts[0].split('/').forEach((row,r)=>{let c=0;for(const p of row){if(/[1-8]/.test(p))c+=Number(p);else b[r*16+c++]=p;}});return {b,t:parts[1]==='w'?1:-1,c:(parts[2].includes('K')?1:0)|(parts[2].includes('Q')?2:0)|(parts[2].includes('k')?4:0)|(parts[2].includes('q')?8:0),ep:parts[3]==='-'?-1:index(parts[3]),half:Number(parts[4]),full:Number(parts[5])};}
+function parseFen(fen){
+ // FEN can originate from saved games and other players' cloud records.
+ // Reject malformed boards instead of writing outside the 0x88 board and
+ // potentially breaking the whole match screen.
+ if(typeof fen!=='string'||fen.length>180)throw Error('Ungültige Schachstellung (FEN).');
+ const parts=fen.trim().split(/\s+/),rows=(parts[0]||'').split('/'),b=Array(128).fill('.');
+ if(parts.length!==6||rows.length!==8||!['w','b'].includes(parts[1])||
+  !/^(?:-|K?Q?k?q?)$/.test(parts[2])||!/^(?:-|[a-h][36])$/.test(parts[3])||
+  !/^(?:0|[1-9]\d{0,3})$/.test(parts[4])||!/^[1-9]\d{0,3}$/.test(parts[5]))
+  throw Error('Ungültige Schachstellung (FEN).');
+ for(let r=0;r<8;r++){
+  let c=0;for(const piece of rows[r]){
+   if(/^[1-8]$/.test(piece))c+=Number(piece);
+   else if(/^[prnbqkPRNBQK]$/.test(piece)&&c<8)b[r*16+c++]=piece;
+   else throw Error('Ungültige Schachstellung (FEN).');
+   if(c>8)throw Error('Ungültige Schachstellung (FEN).');
+  }
+  if(c!==8)throw Error('Ungültige Schachstellung (FEN).');
+ }
+ if(b.filter(p=>p==='K').length!==1||b.filter(p=>p==='k').length!==1)throw Error('In der Schachstellung fehlt ein König.');
+ return {b,t:parts[1]==='w'?1:-1,c:(parts[2].includes('K')?1:0)|(parts[2].includes('Q')?2:0)|(parts[2].includes('k')?4:0)|(parts[2].includes('q')?8:0),ep:parts[3]==='-'?-1:index(parts[3]),half:Number(parts[4]),full:Number(parts[5])};
+}
 function initialFloor(){return {holes:[],coins:{1:3,"-1":3}};}
 function hasHole(state,square){return !!state.floor?.holes.includes(square);}
 function dropFloorCoin(state,color,square){
@@ -10569,10 +10607,9 @@ function ccCloudLocalSnapshot(){
  const id=$('profileSelect').value;
  const profile=getProfiles().find(p=>p.id===id);
  if(!profile)throw Error('Bitte erst unter „Profil“ ein Spielerprofil auswählen oder erstellen.');
- const elo=loadElo()[id]||{};
  const matches=getProfileMatches().filter(m=>m.whiteId===id||m.blackId===id).slice(0,200);
  const friends=(ccFriendList()[id]||[]).slice(0,80);
- return {schema:1,profile:{id:profile.id,name:profile.name,avatar:profile.avatar,joined:profile.joined||''},elo:{blitz:ratingOf(loadElo(),id,'blitz'),standard:ratingOf(loadElo(),id,'standard')},matches,friends,savedAt:new Date().toISOString()};
+ return {schema:1,profile:{id:profile.id,name:profile.name,avatar:profile.avatar,joined:profile.joined||''},elo:{bullet:ratingOf(loadElo(),id,'bullet'),blitz:ratingOf(loadElo(),id,'blitz'),standard:ratingOf(loadElo(),id,'standard')},matches,friends,savedAt:new Date().toISOString()};
 }
 async function ccCloudSave(silent=false){
  if(!ccCloudUser||!ccCloud)throw Error('Bitte zuerst anmelden.');
@@ -10608,7 +10645,14 @@ async function ccCloudLoad(silent=false){
   const collides=profiles.some(p=>p.name.toLocaleLowerCase('de')===profile.name.toLocaleLowerCase('de'));
   if(collides)profile.name=(profile.name+' Cloud').slice(0,24);
   profiles.push(profile);
-  const dataElo=loadElo();dataElo[profile.id]={blitz:Number.isFinite(+data.elo?.blitz)?Math.max(0,Math.round(+data.elo.blitz)):1000,standard:Number.isFinite(+data.elo?.standard)?Math.max(0,Math.round(+data.elo.standard)):1000};
+  const dataElo=loadElo(),existingElo=dataElo[profile.id]||{};
+  // Older cloud snapshots did not contain Bullet. Preserve the local rating
+  // instead of silently resetting it to 1000 on login / restore.
+  const restoredRating=cat=>{
+   const n=Number(data.elo?.[cat]);
+   return data.elo?.[cat]!==undefined&&Number.isFinite(n)&&n>=0&&n<=10000?Math.round(n):ratingOf(dataElo,profile.id,cat);
+  };
+  dataElo[profile.id]={...existingElo,bullet:restoredRating('bullet'),blitz:restoredRating('blitz'),standard:restoredRating('standard')};
   const current=getProfileMatches();const remote=Array.isArray(data.matches)?data.matches.filter(m=>m&&typeof m.id==='string'&&(m.whiteId===profile.id||m.blackId===profile.id)).slice(0,200):[];
   const ids=new Set(remote.map(m=>m.id));const merged=[...remote,...current.filter(m=>!ids.has(m.id))].slice(0,500);
   const localFriends=ccFriendList();localFriends[profile.id]=Array.isArray(data.friends)?data.friends.slice(0,80):[];
@@ -10670,7 +10714,25 @@ $('ccCloudReset').onclick=async()=>{
   ccCloudStatus('✅ Falls für diese Adresse ein Konto existiert, erhältst du eine E-Mail zum Zurücksetzen des Passworts.');
  }catch(e){ccCloudStatus('⚠️ '+ccCloudError(e),true);}
 };
-$('ccCloudLogout').onclick=async()=>{try{if(ccCloud){await ccCloud.auth.signOut(ccCloud.a);ccCloudUser=null;ccCloudUpdateUi();}ccCloudStatus('Abgemeldet. Die lokalen Profile bleiben erhalten.');}catch(e){ccCloudStatus(ccCloudError(e),true);}};
+$('ccCloudLogout').onclick=async()=>{
+ try{
+  if(ccCloud){
+   const leavingUid=ccCloudUser?.uid;
+   if(leavingUid){
+    // Best-effort cleanup before logout: prevents a shared device receiving
+    // notifications addressed to a previously signed-in account.
+    const fs=ccCloud.firestore,db=ccCloud.db;
+    const cleanups=[
+     fs.deleteDoc(fs.doc(db,'chessClashPushTokens',leavingUid)),
+     fs.setDoc(fs.doc(db,'chessClashPresence',leavingUid),{uid:leavingUid,name:($('profileSelect')?.selectedOptions?.[0]?.textContent||'Spieler').slice(0,24),state:'offline',updatedAt:Date.now()})
+    ];
+    await Promise.race([Promise.allSettled(cleanups),new Promise(resolve=>setTimeout(resolve,1500))]);
+   }
+   await ccCloud.auth.signOut(ccCloud.a);ccCloudUser=null;ccCloudUpdateUi();
+  }
+  ccCloudStatus('Abgemeldet. Die lokalen Profile bleiben erhalten.');
+ }catch(e){ccCloudStatus(ccCloudError(e),true);}
+};
 $('ccCloudUpload').onclick=()=>ccCloudSave().catch(e=>ccCloudStatus(ccCloudError(e),true));
 $('ccCloudDownload').onclick=()=>ccCloudLoad().catch(e=>ccCloudStatus(ccCloudError(e),true));
 function ccCloudParseConfig(raw){
@@ -12016,7 +12078,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 <script id="ccAdaptiveController">
 (function(){
  'use strict';
- const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'learn',endgames:'learn',scores:'learn',collections:'learn',cloud:'account',profiles:'account',settings:'account'};
+ const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  const isSmall=()=>window.matchMedia('(max-width: 700px)').matches;
  const nav=document.querySelector('.cc-organized-menu');
@@ -12111,4 +12173,5 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  paint();
 })();
 </script>
+<script defer src="./menu-ui.js?v=24"></script>
 </body></html>

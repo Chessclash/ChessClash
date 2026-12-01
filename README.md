@@ -1,0 +1,50 @@
+# Chess Clash – GitHub Pages (Version 24)
+
+Dies ist die vollständige zuletzt reparierte Chess-Clash-App mit übersichtlicher Vier-Bereiche-Navigation, Schnellstart und eingebundener **öffentlicher** Firebase-Webkonfiguration für das Projekt `chess-clash-116d4`.
+
+## Hochladen zu GitHub
+
+1. **Bestehende lokale Profile/Partien vorher in der App exportieren.** Ein Wechsel von Domain oder Browser-Speicher kann lokale Daten unsichtbar machen.
+2. ZIP entpacken und **den Inhalt**, nicht den umgebenden Ordner oder nur die ZIP, in das GitHub-Repository hochladen. `index.html` muss direkt im Hauptverzeichnis liegen.
+3. Unter **GitHub → Repository → Settings → Pages** die Veröffentlichung aus dem Branch `main` und Verzeichnis `/(root)` aktivieren. Wenn du bereits Pages verwendest, den bisherigen Weg unverändert lassen.
+4. Commit/Änderungen speichern; die Seite unter deiner GitHub-Pages-Adresse öffnen. Die HTML-Datei nicht direkt im Dateimanager öffnen, um Cloud- und Onlinefunktionen zu testen.
+5. Falls nach dem Update das alte Menü erscheint, die Website neu laden und den Browser-Cache der Seite aktualisieren. Vor dem Löschen von Website-Daten unbedingt lokale Partien exportieren.
+
+### Dateien der eigentlichen Website
+
+- `index.html` – gesamte Schach-App inklusive Spielmodi, Menüs und Analysen
+- `menu-ui.css` – übersichtliche responsive Navigation
+- `menu-ui.js` – Tastaturnavigation und Gegner-Schnellwahl
+- `firebase-config.js` – öffentliche Webkonfiguration für `chess-clash-116d4`
+- `manifest.webmanifest` – App-Installation
+- `service-worker.js` – Offline-Cache und Push-Empfang (nur bei richtiger Server-Einrichtung)
+- `icons/icon-192.png`, `icons/icon-512.png` – App-Symbole
+- `.nojekyll` – stellt die Dateien bei GitHub Pages unverändert bereit
+
+Die übrigen Dateien sind Dokumentation bzw. Firebase-Betriebsdateien. Auch diese kannst du im Repository ablegen; sie werden aber **nicht** allein durch GitHub Pages aktiviert.
+
+## Nichts aus der bisherigen App entfernt
+
+Die neue Navigation ist eine **Oberflächenänderung**, keine neue abgespeckte Schach-App. **Alle 11 Spielvarianten** (Klassisch, UNO × Schach, Atomschach, Würfelschach, Teamchaos, Figurentausch, Wette vor dem Zug, Nebelkrieg, Vier-Spieler-Schach, Schach-Bingo und „Der Boden bricht weg“) sind weiter unter **Spielen → Neue Partie** vorhanden. Ebenfalls vorhanden sind die bisherigen Bot-/PvP-/Online-Modi, Bullet/Blitz, Fernschach, Training, Puzzle Rush, Analyse, Elo, Profile, Cloud, Freunde, Turniere und Clans. Details: `FUNKTIONEN-UND-SPIELMODI.md`.
+
+Die ursprüngliche Spiellogik und alle benannten JavaScript-Funktionen wurden gegenüber der reparierten Ausgangsversion unverändert beibehalten. Der Prüfbericht dieser Paketversion steht in `TESTERGEBNIS.md`. Das ist ein Vollständigkeits-/Syntaxcheck, **kein** Nachweis für erfolgreich getestete Live-Onlinepartien.
+
+## Firebase fertig einrichten
+
+Die Webkonfiguration in `firebase-config.js` ist bereits eingetragen. Das **allein** aktiviert weder Login noch Online-Datenbank.
+
+1. [Firebase Authentication](https://console.firebase.google.com/project/chess-clash-116d4/authentication/providers) öffnen und **E-Mail/Passwort** aktivieren.
+2. Unter Authentication → **Einstellungen** → **Autorisierte Domains** deine genaue GitHub-Pages-Domain freigeben, zum Beispiel `DEINNAME.github.io` (ohne `/Repository`).
+3. [Cloud Firestore](https://console.firebase.google.com/project/chess-clash-116d4/firestore) erstellen, wenn noch nicht vorhanden. Keine offene Datenbank in Produktion verwenden.
+4. **Firestore Database → Regeln** öffnen. Den Inhalt von `firestore.rules` prüfen und in der Firebase Console als Regeln veröffentlichen. Die Datei im GitHub-Repository zu speichern aktiviert die Regeln **nicht**.
+5. In Chess Clash → **Mein Bereich → Online-Konto** die Registrierung/Anmeldung prüfen. Danach einen privaten Online-Raum mit zwei angemeldeten Browsern/Geräten testen.
+
+**Sicherheit:** Niemals Firebase-Admin-SDK-JSON, Service-Account-Schlüssel, Private Keys oder Passwörter ins GitHub-Repository stellen. Der Browser-`apiKey` ist eine öffentliche Web-App-Kennung; Zugriffsschutz erfolgt insbesondere über Authentifizierung und Firestore-Sicherheitsregeln.
+
+## Zusätzliche Funktionen
+
+`push-functions/` enthält die optionale Firebase-Cloud-Function aus der vorherigen Version. Sie muss separat mit Firebase CLI in deinem Projekt veröffentlicht werden; allein durch Hochladen auf GitHub funktioniert sie nicht. Cloud Functions können eine Abrechnungseinrichtung voraussetzen. Stockfish-Engine und einige Online-Funktionen nutzen externe Dienste.
+
+## Grenzen & wichtige Hinweise
+
+Die App basiert auf der früheren reparierten Version (Perft 20/400/8902 und andere frühere Browserprüfungen laut dortigem Reparaturbericht). Mit dieser Version wurde die Menünavigation zusätzlich lokal geprüft. Eine echte Anmeldung oder Online-Partie in deinem Firebase-Projekt ist von hier aus **nicht** möglich und muss nach Einrichtung am veröffentlichten Standort getestet werden. Ein in Firebase veröffentlichter Elo-Wert und die Schachlegalität bei Fernschach sind noch nicht vollständig serverseitig verifiziert; die globale Rangliste ist deshalb kein offizielles fälschungssicheres Ranking.

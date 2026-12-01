@@ -1,6 +1,8 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v2-profile-delete-2026-11-29';
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./firebase-config.js'];
+const VERSION='chess-clash-shell-v24-menu-firebase-20261201';
+// The Firebase configuration changes independently of app releases. Never cache it:
+// a stale null config otherwise disables online features after the owner sets Firebase up.
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));
 });
@@ -13,6 +15,15 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  const sameFolder=new URL('./',self.registration.scope).pathname;
  if(!url.pathname.startsWith(sameFolder))return;
+ // Always request the newest configuration and never write it to CacheStorage.
+ // Offline, keep the game's local modes usable via its optional null-config fallback.
+ const configUrl=new URL('./firebase-config.js',self.registration.scope);
+ if(url.pathname===configUrl.pathname){
+  event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>new Response('window.CHESS_CLASH_FIREBASE_CONFIG = null;',{
+   headers:{'Content-Type':'application/javascript; charset=utf-8','Cache-Control':'no-store'}
+  })));
+  return;
+ }
  if(request.mode==='navigate'){
   event.respondWith(fetch(request).then(response=>{
    if(response.ok){const copy=response.clone();caches.open(VERSION).then(cache=>cache.put(new URL('./index.html',self.registration.scope),copy));}
@@ -26,4 +37,22 @@ self.addEventListener('fetch',event=>{
   }
   return response;
  })));
+});
+
+// Show remote push while Chess Clash is in the background. Server sends data-only FCM messages.
+self.addEventListener('push',event=>{
+ let data={};
+ try{data=event.data?.json()||{};}catch{}
+ const raw=data.data||data;
+ const title=String(raw.title||'Chess Clash ♟️').slice(0,60);
+ const body=String(raw.body||'Du hast eine neue Einladung.').slice(0,170);
+ event.waitUntil(self.registration.showNotification(title,{body,tag:'chess-clash-social',icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',data:{url:'./index.html'}}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{
+  const existing=clients.find(c=>c.url.includes('index.html'));
+  if(existing)return existing.focus();
+  return self.clients.openWindow('./index.html');
+ }));
 });

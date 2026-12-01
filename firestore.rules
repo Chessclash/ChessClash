@@ -1,9 +1,344 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Private online account: only the signed-in owner can access it.
     match /chessClashAccounts/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
+
+    // Public, temporary, unranked challenges. Only signed-in accounts can browse.
+    // One listing per owner, claimed atomically by exactly one different user.
+    match /chessClashOpenChallenges/{ownerId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == ownerId
+        && request.resource.data.keys().hasOnly(['ownerUid','name','status','variant','clock','minRating','maxRating','roomCode','createdAt','expiresAt'])
+        && request.resource.data.keys().hasAll(['ownerUid','name','status','variant','clock','minRating','maxRating','roomCode','createdAt','expiresAt'])
+        && request.resource.data.ownerUid == ownerId
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 24
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.variant == 'classic'
+        && request.resource.data.clock in [0,60,180,300,600]
+        && request.resource.data.minRating is int && request.resource.data.maxRating is int
+        && request.resource.data.minRating >= 0 && request.resource.data.maxRating <= 10000
+        && request.resource.data.minRating <= request.resource.data.maxRating
+        && request.resource.data.roomCode is string && request.resource.data.roomCode.matches('^[A-Z0-9]{6,10}$')
+        && request.resource.data.createdAt is number
+        && request.resource.data.createdAt >= request.time.toMillis()-30000
+        && request.resource.data.createdAt <= request.time.toMillis()+30000
+        && request.resource.data.expiresAt is number
+        && request.resource.data.expiresAt > request.time.toMillis()
+        && request.resource.data.expiresAt <= request.time.toMillis()+180000;
+      allow update: if request.auth != null && (
+        (request.auth.uid == ownerId
+          && resource.data.status == 'waiting'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['expiresAt'])
+          && request.resource.data.expiresAt is number
+          && request.resource.data.expiresAt > request.time.toMillis()
+          && request.resource.data.expiresAt <= request.time.toMillis()+180000)
+        ||
+        (request.auth.uid != ownerId && resource.data.status == 'waiting'
+          && resource.data.expiresAt > request.time.toMillis()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','guestUid','guestName','acceptedAt'])
+          && request.resource.data.status == 'accepted'
+          && request.resource.data.guestUid == request.auth.uid
+          && request.resource.data.guestName is string && request.resource.data.guestName.size() >= 1 && request.resource.data.guestName.size() <= 24
+          && request.resource.data.acceptedAt is number
+          && request.resource.data.acceptedAt >= request.time.toMillis()-30000
+          && request.resource.data.acceptedAt <= request.time.toMillis()+30000)
+      );
+      allow delete: if request.auth != null && request.auth.uid == ownerId;
+    }
+
+    // Public, ephemeral matchmaking advertisements: only authenticated users.
+    // No email address or password is stored in tickets.
+    match /chessClashMatchmaking/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['ownerUid','name','status','variant','clock','rating','roomCode','createdAt','expiresAt'])
+        && request.resource.data.keys().hasAll(['ownerUid','name','status','variant','clock','rating','roomCode','createdAt','expiresAt'])
+        && request.resource.data.ownerUid == userId
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.variant in ['classic','uno','atomic','dice','swap','bet','floor','bingo']
+        && request.resource.data.clock in [0,60,180,300,600]
+        && request.resource.data.rating is number && request.resource.data.rating >= 0 && request.resource.data.rating <= 10000
+        && request.resource.data.roomCode is string && request.resource.data.roomCode.matches('^[A-Z0-9]{6,10}$')
+        && request.resource.data.createdAt is number
+        && request.resource.data.expiresAt is number
+        && request.resource.data.createdAt <= request.time.toMillis() + 30000
+        && request.resource.data.expiresAt > request.time.toMillis()
+        && request.resource.data.expiresAt <= request.time.toMillis() + 180000;
+
+      // Owner can renew only the expiration of an unclaimed ticket.
+      // A different signed-in player may claim it atomically, once.
+      allow update: if request.auth != null && (
+        (request.auth.uid == userId
+          && resource.data.status == 'waiting'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['expiresAt'])
+          && request.resource.data.expiresAt is number
+          && request.resource.data.expiresAt > request.time.toMillis()
+          && request.resource.data.expiresAt <= request.time.toMillis()+180000)
+        ||
+        (request.auth.uid != userId
+          && resource.data.status == 'waiting'
+          && resource.data.expiresAt > request.time.toMillis()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','guestUid','matchedAt'])
+          && request.resource.data.status == 'matched'
+          && request.resource.data.guestUid == request.auth.uid
+          && request.resource.data.matchedAt is number
+          && request.resource.data.matchedAt >= request.time.toMillis()-30000
+          && request.resource.data.matchedAt <= request.time.toMillis()+30000)
+      );
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+    // Clans: cloud directory and per-user member records.
+    // Points are submitted by the client's saved match history, not verified by a server.
+    match /chessClashClans/{clanCode} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && clanCode.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['name','ownerUid','createdAt'])
+        && request.resource.data.keys().hasAll(['name','ownerUid','createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 3
+        && request.resource.data.name.size() <= 28
+        && request.resource.data.createdAt is number;
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+
+      match /members/{memberUid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && memberUid == request.auth.uid
+          && existsAfter(/databases/$(database)/documents/chessClashClans/$(clanCode))
+          && request.resource.data.keys().hasOnly(['uid','name','points','joinedAt'])
+          && request.resource.data.keys().hasAll(['uid','name','points','joinedAt'])
+          && request.resource.data.uid == memberUid
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 1
+          && request.resource.data.name.size() <= 24
+          && request.resource.data.points is int
+          && request.resource.data.points >= 0
+          && request.resource.data.points <= 99999
+          && request.resource.data.joinedAt is number;
+        allow update: if request.auth != null && memberUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','points'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() >= 1
+          && request.resource.data.name.size() <= 24
+          && request.resource.data.points is int
+          && request.resource.data.points >= 0
+          && request.resource.data.points <= 99999;
+        allow delete: if request.auth != null && (memberUid == request.auth.uid
+          || get(/databases/$(database)/documents/chessClashClans/$(clanCode)).data.ownerUid == request.auth.uid);
+      }
+    }
+    // Asynchronous classic chess. Only invited signed-in players may read or move.
+    // The client validates chess legality; the rules validate permissions and turn order.
+    // Competitive/rated play needs authoritative server-side chess validation.
+    match /chessClashCorrespondence/{code} {
+      allow create: if request.auth != null
+        && code.matches('^[A-HJ-NP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['whiteUid','blackUid','whiteName','blackName','fen','turn','ply','moves','status','createdAt','updatedAt'])
+        && request.resource.data.whiteUid == request.auth.uid
+        && request.resource.data.blackUid == ''
+        && request.resource.data.fen == 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+        && request.resource.data.turn == 'w'
+        && request.resource.data.ply == 0
+        && request.resource.data.moves is list && request.resource.data.moves.size() == 0
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.whiteName is string && request.resource.data.whiteName.size() <= 24
+        && request.resource.data.blackName == '';
+      // A joining player knows the code. While waiting, only the creator may read.
+      // The joiner cannot fetch the document beforehand, so a client can join by
+      // a known code using a blind transaction/write in the future; here authenticated
+      // reads of waiting invitations are allowed to support the join flow.
+      allow get: if request.auth != null && (resource.data.whiteUid == request.auth.uid
+        || resource.data.blackUid == request.auth.uid
+        || (resource.data.status == 'waiting' && resource.data.blackUid == ''));
+      allow list: if request.auth != null && (resource.data.whiteUid == request.auth.uid || resource.data.blackUid == request.auth.uid);
+      allow update: if request.auth != null && (
+        (resource.data.status == 'waiting' && resource.data.blackUid == ''
+          && request.auth.uid != resource.data.whiteUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blackUid','blackName','status','updatedAt'])
+          && request.resource.data.blackUid == request.auth.uid
+          && request.resource.data.blackName is string
+          && request.resource.data.blackName.size() <= 24
+          && request.resource.data.status == 'playing')
+        ||
+        (resource.data.status == 'playing'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fen','turn','ply','moves','status','updatedAt'])
+          && request.resource.data.ply == resource.data.ply + 1
+          && request.resource.data.moves is list
+          && request.resource.data.moves.size() == resource.data.moves.size() + 1
+          && request.resource.data.moves.size() <= 400
+          // A player may only APPEND one move. All previously saved plies
+          // retain their original positions and cannot be rewritten/reordered.
+          && request.resource.data.moves == resource.data.moves.concat([request.resource.data.moves[resource.data.moves.size()]])
+          && request.resource.data.moves[resource.data.moves.size()] is map
+          && request.resource.data.moves[resource.data.moves.size()].keys().hasOnly(['uci','san'])
+          && request.resource.data.moves[resource.data.moves.size()].keys().hasAll(['uci','san'])
+          && request.resource.data.moves[resource.data.moves.size()].uci is string
+          && request.resource.data.moves[resource.data.moves.size()].uci.matches('^[a-h][1-8][a-h][1-8][qrbn]?$')
+          && request.resource.data.moves[resource.data.moves.size()].san is string
+          && request.resource.data.moves[resource.data.moves.size()].san.size() >= 1
+          && request.resource.data.moves[resource.data.moves.size()].san.size() <= 32
+          && request.resource.data.ply == request.resource.data.moves.size()
+          && request.resource.data.updatedAt is number
+          && request.resource.data.updatedAt >= request.time.toMillis()-30000
+          && request.resource.data.updatedAt <= request.time.toMillis()+30000
+          && request.resource.data.turn != resource.data.turn
+          && request.resource.data.turn in ['w','b']
+          && request.resource.data.fen is string
+          && request.resource.data.fen.size() <= 120
+          && request.resource.data.status in ['playing','finished']
+          && ((resource.data.turn == 'w' && resource.data.whiteUid == request.auth.uid)
+            || (resource.data.turn == 'b' && resource.data.blackUid == request.auth.uid)))
+      );
+      allow delete: if false;
+    }
+
+    // Public, opt-in player rating directory. The current client owns its displayed
+    // values: entries are unverified and MUST NOT be presented as trusted Elo.
+    match /chessClashPublicRatings/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid','name','bullet','blitz','standard','updatedAt'])
+        && request.resource.data.keys().hasAll(['uid','name','bullet','blitz','standard','updatedAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 24
+        && request.resource.data.bullet is int && request.resource.data.bullet >= 0 && request.resource.data.bullet <= 10000
+        && request.resource.data.blitz is int && request.resource.data.blitz >= 0 && request.resource.data.blitz <= 10000
+        && request.resource.data.standard is int && request.resource.data.standard >= 0 && request.resource.data.standard <= 10000
+        && request.resource.data.updatedAt is number
+        && request.resource.data.updatedAt > request.time.toMillis() - 86400000
+        && request.resource.data.updatedAt < request.time.toMillis() + 30000;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Calendar of scheduled tournaments. Members can register themselves; only the owner can start or cancel.
+    // A scheduled event is a sign-up list; the existing PeerJS tournament lobby
+    // runs its matches once the organizer opens and publishes the room code.
+    match /chessClashScheduledEvents/{eventId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && eventId.matches('^[A-HJ-NP-Z2-9]{12}$')
+        && request.resource.data.keys().hasOnly(['ownerUid','name','startAt','createdAt','size','clock','status','participants','memberUids','roomCode'])
+        && request.resource.data.keys().hasAll(['ownerUid','name','startAt','createdAt','size','clock','status','participants','memberUids','roomCode'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() >= 3 && request.resource.data.name.size() <= 48
+        && request.resource.data.size in [4,8,16]
+        && request.resource.data.clock in [0,300,600]
+        && request.resource.data.startAt is number
+        && request.resource.data.startAt >= request.time.toMillis()+600000
+        && request.resource.data.startAt <= request.time.toMillis()+7776000000
+        && request.resource.data.createdAt is number
+        && request.resource.data.createdAt >= request.time.toMillis()-30000
+        && request.resource.data.createdAt <= request.time.toMillis()+30000
+        && request.resource.data.status == 'open'
+        && request.resource.data.roomCode == ''
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 1
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 1
+        && request.resource.data.memberUids[0] == request.auth.uid
+        && request.resource.data.participants[0].keys().hasOnly(['uid','name'])
+        && request.resource.data.participants[0].uid == request.auth.uid
+        && request.resource.data.participants[0].name is string
+        && request.resource.data.participants[0].name.size() >= 1
+        && request.resource.data.participants[0].name.size() <= 24;
+      allow update: if request.auth != null && (
+        // Attendee registers, preserving the existing participant list exactly.
+        (resource.data.status == 'open' && request.time.toMillis() < resource.data.startAt
+         && resource.data.participants.size() < resource.data.size
+         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participants','memberUids'])
+         && request.resource.data.participants.size() == resource.data.participants.size()+1
+         && request.resource.data.memberUids.size() == resource.data.memberUids.size()+1
+         && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+         && request.resource.data.memberUids[resource.data.memberUids.size()] == request.auth.uid
+         && !resource.data.memberUids.hasAny([request.auth.uid])
+         && request.resource.data.participants.hasAll(resource.data.participants)
+         && request.resource.data.participants[resource.data.participants.size()].keys().hasOnly(['uid','name'])
+         && request.resource.data.participants[resource.data.participants.size()].uid == request.auth.uid
+         && request.resource.data.participants[resource.data.participants.size()].name is string
+         && request.resource.data.participants[resource.data.participants.size()].name.size() >= 1
+         && request.resource.data.participants[resource.data.participants.size()].name.size() <= 24
+         && !resource.data.participants.hasAny([request.resource.data.participants[resource.data.participants.size()]])
+         && !resource.data.participants.hasAny([{'uid': request.auth.uid, 'name': request.resource.data.participants[resource.data.participants.size()].name}]))
+        ||
+        // Only the organizer can cancel or publish the lobby code at/after start.
+        (request.auth.uid == resource.data.ownerUid
+         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','roomCode'])
+         && ((resource.data.status == 'open' && request.resource.data.status == 'cancelled'
+              && request.resource.data.roomCode == resource.data.roomCode)
+          || (resource.data.status == 'open' && request.resource.data.status == 'started'
+              && request.time.toMillis() >= resource.data.startAt
+              && resource.data.participants.size() == resource.data.size
+              && request.resource.data.roomCode is string
+              && request.resource.data.roomCode.matches('^[A-Z0-9]{6,10}$'))))
+      );
+      allow delete: if false;
+    }
+
+
+    // Opt-in ephemeral presence. Only the account owner can update their status.
+    match /chessClashPresence/{uid} {
+      allow get, list: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','name','state','updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.state in ['online','playing','offline']
+        && request.resource.data.updatedAt is number
+        && request.resource.data.updatedAt >= request.time.toMillis() - 120000
+        && request.resource.data.updatedAt <= request.time.toMillis() + 30000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Private friend requests and single-use match invitations.
+    // Both endpoints can read; recipient alone may accept/reject.
+    match /chessClashSocialRequests/{requestId} {
+      allow get, list: if request.auth != null &&
+        (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['fromUid','toUid','fromName','type','status','roomCode','createdAt','updatedAt'])
+        && request.resource.data.keys().hasAll(['fromUid','toUid','fromName','type','status','roomCode','createdAt','updatedAt'])
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string && request.resource.data.toUid.size() >= 20
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() >= 1 && request.resource.data.fromName.size() <= 24
+        && request.resource.data.type in ['friend','invite']
+        && request.resource.data.status == 'pending'
+        && request.resource.data.roomCode is string
+        && ((request.resource.data.type == 'friend' && request.resource.data.roomCode == '')
+          || (request.resource.data.type == 'invite' && request.resource.data.roomCode.matches('^[A-Z0-9]{6,12}$')))
+        && request.resource.data.createdAt is number
+        && request.resource.data.createdAt >= request.time.toMillis()-30000
+        && request.resource.data.createdAt <= request.time.toMillis()+30000
+        && request.resource.data.updatedAt == request.resource.data.createdAt;
+      allow update: if request.auth != null && request.auth.uid == resource.data.toUid
+        && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && request.resource.data.status in ['accepted','rejected']
+        && request.resource.data.updatedAt is number
+        && request.resource.data.updatedAt >= request.time.toMillis()-30000
+        && request.resource.data.updatedAt <= request.time.toMillis()+30000;
+      allow delete: if request.auth != null &&
+        (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+    }
+
+    // Per-user FCM registration token. Access restricted to its signed-in owner.
+    match /chessClashPushTokens/{uid} {
+      allow get, list: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','token','updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.token is string && request.resource.data.token.size() < 5000
+        && request.resource.data.updatedAt is number;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

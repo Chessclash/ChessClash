@@ -1,0 +1,37 @@
+CHESS CLASH – REPARIERTE VERSION
+Stand: 01.12.2026
+
+Was wurde repariert?
+- Bullet-Elo wird jetzt im Firebase-Cloud-Profil mitgespeichert und beim Laden übernommen.
+- Alte Cloud-Profile ohne Bullet-Wert überschreiben den lokalen Bullet-Wert nicht mehr mit 1000.
+- Der PWA-Service-Worker lädt firebase-config.js stets neu über das Netzwerk statt eine veraltete Cache-Version zu verwenden.
+- Fernschach: Firestore-Regeln erzwingen das Anhängen eines einzigen Zuges ohne Umschreiben früherer Züge und prüfen Format und Zeitstempel des neuen Eintrags.
+- Schachpositionen (FEN) werden vor dem Einlesen auf eine gültige Brettstruktur kontrolliert.
+- Beim Abmelden werden Push-Token und Online-Status des bisherigen Kontos nach Möglichkeit bereinigt.
+
+INSTALLATION (GITHUB PAGES)
+1. Vor dem Update unbedingt lokale Spielstände/Spielerprofile über die vorhandene Export-/Backup-Funktion sichern.
+2. Die Dateien aus dieser ZIP ins gleiche GitHub-Pages-Verzeichnis wie bisher hochladen.
+3. WICHTIG: Falls deine bisherige firebase-config.js bereits ECHTE Projektwerte enthält, diese Datei beim Update BEHALTEN. Die ZIP enthält nur eine Vorlage mit null; sie darf deine funktionierende Konfiguration nicht ersetzen.
+4. Firebase Console → Firestore Database → Regeln: Die neuen firestore.rules prüfen, mit ggf. eigenen Änderungen zusammenführen und veröffentlichen.
+5. Wenn Push-Benachrichtigungen bei geschlossener App gewünscht sind: die optionale Cloud Function aus push-functions separat deployen und Firebase Messaging einrichten. GitHub Pages allein reicht dafür nicht.
+6. Die Webseite einmal neu laden. Falls die installierte App noch die alte Version zeigt: App schließen, erneut öffnen und bei Bedarf den Browser-Cache der Website zurücksetzen; vorher lokale Profile exportieren.
+
+FIREBASE EINRICHTEN (wenn noch nicht geschehen)
+- Firebase-Projekt erstellen/öffnen, Web-App anlegen.
+- Firebase Authentication: E-Mail/Passwort aktivieren; die GitHub-Pages-Domain als autorisierte Domain konfigurieren.
+- Cloud Firestore einrichten und veröffentlichte Sicherheitsregeln verwenden.
+- Die öffentliche Firebase-Webkonfiguration (apiKey, authDomain, projectId, appId usw.) in firebase-config.js eintragen oder im Bereich Online-Konto direkt in der App konfigurieren.
+- NIEMALS Firebase Admin-Schlüssel, Service-Account-JSON oder private Schlüssel in die Website hochladen.
+
+WAS NICHT AUTOMATISCH REPARIERT WERDEN KANN
+- Diese ZIP kann dein echtes Firebase-Projekt nicht selbst verbinden oder dessen Konfiguration erraten.
+- Firebase-Regeln und die optionale Push-Serverfunktion müssen von dir in deinem Firebase-Projekt veröffentlicht werden.
+- Ohne Zugriff auf dein Firebase-Projekt und zwei echte Geräte kann ich die echte Online-Synchronisierung nicht abschließend testen.
+- Die globale Elo-Rangliste enthält weiterhin selbst veröffentlichte Werte und ist NICHT serververifiziert.
+- Bei Fernschach prüft der Browser die Legalität der Züge. Firestore kann ohne zusätzlichen autoritativen Server keine vollständig gültigen Schachpartien sicherstellen.
+- Stockfish-Downloads/Cloud Messaging und echte iPhone-PWA-Installationen wurden hier nicht live getestet.
+
+VORHERIGE VERSION
+- Die App basiert auf der letzten, vom Nutzer gewünschten Vier-Kategorien-Navigation mit Zurück-Funktion.
+- Alle bisherigen HTML-Spielmodi, Menüs und Zusatzdateien wurden in die neue Version übernommen.
