@@ -1654,6 +1654,136 @@ body.cc-cinema-open{overflow:hidden}
 #ccChallengeStatus,#ccChallengeMine{font-size:.92rem;min-height:1.6em}
 @media(max-width:760px){.cc-challenge-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+/* Organized 2026 main navigation: purpose-based, accessible and responsive. */
+.cc-organized-menu{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;
+  margin:6px 0 22px!important;
+  align-items:stretch;
+}
+.cc-organized-menu .cc-menu-home{grid-column:1/-1}
+.cc-organized-menu .cc-menu-home>.btn{
+  width:100%;min-height:44px;font-size:.95rem;
+  background:linear-gradient(180deg,#324778,#1a2c54);
+  border-color:#6b82b7;
+}
+.cc-organized-menu .cc-menu-category{
+  min-width:0;padding:13px 14px 15px;
+  background:linear-gradient(145deg,#172e5ecf,#101d3cfa);
+  border:1px solid #6f91c25c;border-radius:17px;
+  box-shadow:inset 0 1px 0 #ffffff17,0 8px 20px #02081752;
+}
+.cc-organized-menu .cc-menu-category:has([aria-current="page"]){
+  border-color:#e4c67f;box-shadow:inset 0 1px 0 #ffffff28,0 0 0 1px #e4c67f4d,0 8px 22px #02081765;
+}
+.cc-organized-menu .cc-menu-category-title{
+  margin:0 0 11px;padding:0 0 9px;
+  border-bottom:1px solid #8daadc3b;
+  font-weight:850;font-size:clamp(.95rem,1.8vw,1.1rem);letter-spacing:.015em;
+  line-height:1.35;color:#ffe3a3;
+}
+.cc-organized-menu .cc-menu-category-title span{margin-right:5px}
+.cc-organized-menu .cc-menu-category-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+.cc-organized-menu .cc-menu-category .btn{
+  width:100%;min-width:0;min-height:52px;padding:10px 8px;
+  border-radius:11px;font-size:.89rem;line-height:1.35;
+  overflow-wrap:anywhere;white-space:normal;
+}
+.cc-organized-menu .cc-menu-category .btn:hover{border-color:#e0c77c;color:#fff4d6}
+.cc-organized-menu .cc-menu-category .btn[aria-current="page"]{
+  border-color:#79e7ff;color:#fff;
+}
+@media (max-width:760px){
+ .cc-organized-menu{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ .cc-organized-menu .cc-menu-category{padding:12px}
+ .cc-organized-menu .cc-menu-category-title{font-size:.98rem;margin-bottom:9px}
+ .cc-organized-menu .cc-menu-category .btn{min-height:47px;font-size:.86rem}
+}
+@media (max-width:360px){
+ .cc-organized-menu .cc-menu-category-actions{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<style id="ccAdaptiveStyles">
+/* Adaptive navigation – desktop dashboard, compact browser, installed PWA */
+.cc-menu-switcher{display:none}
+.cc-menu-switcher .cc-switch-btn{appearance:none;-webkit-appearance:none;touch-action:manipulation}
+@media (min-width:701px){
+ .cc-organized-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cc-organized-menu .cc-menu-home{grid-column:1/-1}
+ .cc-organized-menu .cc-menu-category-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+ .cc-organized-menu{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+ .cc-organized-menu .cc-menu-category{padding:14px 12px}
+ .cc-organized-menu .cc-menu-category-actions{grid-template-columns:minmax(0,1fr)}
+ .cc-organized-menu .cc-menu-category .btn{min-height:44px}
+}
+@media (max-width:700px){
+ /* No overlapping fixed/sticky header above the page on handhelds */
+ .arena-start>.arena-nav,.arena-start>.arena-nav.cc-nav-compact{position:relative!important;top:auto!important;margin:0 0 10px!important;z-index:5!important}
+ .arena-start>.arena-nav{padding:9px 10px!important}
+ .arena-nav-logo{font-size:.94rem!important}
+ .cc-header-tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:7px!important}
+ .cc-header-tools .btn{min-width:0!important;min-height:43px!important;padding:7px!important;font-size:.78rem!important;box-shadow:none!important}
+ .cc-nav-compact .cc-header-tools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .cc-organized-menu{display:block!important;position:relative;z-index:1;margin:0 0 14px!important}
+ .cc-menu-switcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 9px}
+ .cc-menu-switcher .cc-switch-btn{min-width:0;min-height:49px;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px 3px;border:1px solid #6f91c27c;border-radius:11px;background:#1a315d;color:#e1eaff;font:750 clamp(.64rem,2.4vw,.77rem)/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+ .cc-menu-switcher .cc-switch-btn[aria-pressed="true"]{border-color:#f5d17d;color:#fff4d6;background:linear-gradient(180deg,#315a8a,#233960);box-shadow:inset 0 2px 0 #f5d17d55}
+ .cc-organized-menu .cc-menu-home{display:block;margin:0 0 8px}
+ .cc-organized-menu .cc-menu-home .btn{min-height:40px!important;padding:7px!important}
+ .cc-organized-menu .cc-menu-category{display:none;padding:11px!important;border-radius:13px;margin:0}
+ .cc-organized-menu .cc-menu-category.cc-group-selected{display:block}
+ .cc-organized-menu .cc-menu-category-title{margin:0 0 9px;font-size:.9rem}
+ .cc-organized-menu .cc-menu-category-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
+ .cc-organized-menu .cc-menu-category .btn{min-height:45px!important;padding:8px 5px!important;font-size:.79rem!important;box-shadow:none!important}
+ .arena-hero{min-height:230px!important;padding:17px 13px!important}
+ #start,.startbox{min-width:0;max-width:100%;overflow-x:clip}
+ .arena-start .menu-content{min-width:0}
+ .arena-start input,.arena-start select,.arena-start textarea{max-width:100%}
+}
+@media (max-width:359px){.cc-menu-switcher .cc-switch-btn{font-size:.64rem;letter-spacing:-.02em}}
+/* A separately installed app has more useful vertical space and no install CTA. */
+body.cc-installed-app #ccInstallApp{display:none!important}
+@media (max-width:700px){
+ body.cc-installed-app #start{padding:calc(5px + env(safe-area-inset-top,0px)) 8px calc(18px + env(safe-area-inset-bottom,0px))!important}
+ body.cc-installed-app .arena-start>.arena-nav{padding:7px 9px!important;border-radius:12px!important}
+ body.cc-installed-app .cc-header-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.cc-installed-app .cc-header-tools .btn{min-height:42px!important}
+ body.cc-installed-app .arena-nav-logo{font-size:.9rem!important}
+ body.cc-installed-app .cc-organized-menu .cc-menu-category{padding:9px!important}
+ body.cc-installed-app .cc-menu-switcher .cc-switch-btn{min-height:45px}
+ body.cc-installed-app .arena-hero{min-height:205px!important}
+}
+@media (prefers-reduced-motion: reduce){.cc-menu-switcher *, .cc-organized-menu *{transition:none!important}}
+</style>
+<style id="ccBackNavigationStyles">
+/* Universal navigation: visible exit on every deeper page, including mobile PWA. */
+.cc-navigation-trail[hidden]{display:none!important}
+.cc-navigation-trail{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:6px 0 12px;border-radius:13px;border:1px solid #6f91c267;background:#112448e8;min-width:0}
+.cc-navigation-back{min-height:44px!important;flex-shrink:0;border-color:#e4c67f!important;color:#ffe5a0!important;font-weight:800!important}
+.cc-navigation-location{min-width:0;display:flex;flex-direction:column;flex:1;gap:2px;text-align:left}
+.cc-navigation-location small{font-size:.64rem;letter-spacing:.11em;color:#a6badb;font-weight:700}
+.cc-navigation-location strong{font-size:.91rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff4d8}
+.cc-navigation-home{min-height:42px!important;flex-shrink:0;font-size:.81rem!important}
+@media (max-width:700px){
+ .cc-navigation-trail{gap:7px;padding:7px;margin:5px 0 8px}
+ .cc-navigation-back{min-height:43px!important;padding:7px 10px!important;font-size:.84rem!important}
+ .cc-navigation-home{min-height:43px!important;padding:7px!important;font-size:.78rem!important}
+ .cc-navigation-location small{font-size:.57rem}
+ .cc-navigation-location strong{font-size:.81rem}
+ /* When looking at content, navigation remains compact, no 4-card dashboard above each page. */
+ body.cc-in-subpage .cc-organized-menu .cc-menu-category{display:none!important}
+ body.cc-in-subpage .cc-organized-menu .cc-menu-switcher{margin:0!important}
+ body.cc-in-subpage .cc-organized-menu .cc-menu-home{display:none!important}
+ body.cc-in-subpage .cc-organized-menu{margin-bottom:10px!important}
+}
+@media(max-width:370px){.cc-navigation-trail{gap:5px}.cc-navigation-back{padding:7px!important}.cc-navigation-home{font-size:.72rem!important}}
+</style>
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -1670,19 +1800,52 @@ body.cc-cinema-open{overflow:hidden}
       <button class="btn cc-header-power" id="menuPowerOff" type="button" aria-label="Chess Clash beenden">⏻ Schließen</button>
     </div>
   </header>
-  <nav class="menu-pages" aria-label="Hauptmenü">
-    <button class="btn active" type="button" data-menu-page="home" aria-controls="menuHome" aria-current="page">🏰 Start</button>
-    <button class="btn" type="button" data-menu-page="play" aria-controls="menuPlay">♟️ Spielen</button>
-    <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice">🎯 Üben</button>
-    <button class="btn" type="button" data-menu-page="scores" aria-controls="menuScores">🏆 Ergebnisse</button>
-    <button class="btn" type="button" data-menu-page="global-ranking" aria-controls="menuGlobalRanking">🌍 Weltrangliste</button>
-    <button class="btn" type="button" data-menu-page="challenges" aria-controls="menuChallenges">🎯 Herausforderungen</button>
-    <button class="btn" type="button" data-menu-page="friends" aria-controls="menuFriends">👥 Freunde</button>
-    <button class="btn" type="button" data-menu-page="tournaments" aria-controls="menuTournaments">⚔️ Turniere</button>
-     <button class="btn" type="button" data-menu-page="cloud" aria-controls="menuCloud">☁️ Online-Konto</button>
-    <button class="btn" type="button" data-menu-page="clans" aria-controls="menuClans">🛡️ Clans</button>
-    <button class="btn" type="button" data-menu-page="correspondence" aria-controls="menuCorrespondence">📅 Fernschach</button>
-    <button class="btn" type="button" data-menu-page="collections" aria-controls="menuCollections">📚 Sammlungen</button>
+  <div class="cc-navigation-trail" id="ccNavigationTrail" hidden aria-label="Zurück-Navigation">
+    <button class="btn cc-navigation-back" id="ccNavBack" type="button" aria-label="Zurück zur vorherigen Ansicht">← Zurück</button>
+    <div class="cc-navigation-location"><small>DU BIST HIER</small><strong id="ccNavCurrent">Startseite</strong></div>
+    <button class="btn cc-navigation-home" id="ccNavHome" type="button">⌂ Startseite</button>
+  </div>
+  <nav class="menu-pages cc-organized-menu" aria-label="Hauptmenü">
+    <div class="cc-menu-switcher" role="group" aria-label="Menükategorie auswählen">
+      <button type="button" class="cc-switch-btn" data-cc-section="play" aria-pressed="true">♟️ Spielen</button>
+      <button type="button" class="cc-switch-btn" data-cc-section="community" aria-pressed="false">🏆 Community</button>
+      <button type="button" class="cc-switch-btn" data-cc-section="learn" aria-pressed="false">🧠 Training</button>
+      <button type="button" class="cc-switch-btn" data-cc-section="account" aria-pressed="false">👤 Konto</button>
+    </div>
+    <div class="cc-menu-home"><button class="btn active" type="button" data-menu-page="home" aria-controls="menuHome" aria-current="page">🏰 Startseite</button></div>
+    <section class="cc-menu-category" data-cc-group="play" aria-label="Spielen">
+      <h2 class="cc-menu-category-title"><span aria-hidden="true">♟️</span> Spielen</h2>
+      <div class="cc-menu-category-actions">
+        <button class="btn" type="button" data-menu-page="play" aria-controls="menuPlay">♟️ Neue Partie</button>
+        <button class="btn" type="button" data-menu-page="challenges" aria-controls="menuChallenges">🎯 Herausforderungen</button>
+        <button class="btn" type="button" data-menu-page="correspondence" aria-controls="menuCorrespondence">📅 Fernschach</button>
+      </div>
+    </section>
+    <section class="cc-menu-category" data-cc-group="community" aria-label="Wettkampf und Community">
+      <h2 class="cc-menu-category-title"><span aria-hidden="true">🏆</span> Wettkampf &amp; Community</h2>
+      <div class="cc-menu-category-actions">
+        <button class="btn" type="button" data-menu-page="tournaments" aria-controls="menuTournaments">⚔️ Turniere</button>
+        <button class="btn" type="button" data-menu-page="global-ranking" aria-controls="menuGlobalRanking">🌍 Weltrangliste</button>
+        <button class="btn" type="button" data-menu-page="friends" aria-controls="menuFriends">👥 Freunde</button>
+        <button class="btn" type="button" data-menu-page="clans" aria-controls="menuClans">🛡️ Clans</button>
+      </div>
+    </section>
+    <section class="cc-menu-category" data-cc-group="learn" aria-label="Training und Fortschritt">
+      <h2 class="cc-menu-category-title"><span aria-hidden="true">🧠</span> Training &amp; Fortschritt</h2>
+      <div class="cc-menu-category-actions">
+        <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice">🎯 Training &amp; Puzzle Rush</button>
+        <button class="btn" type="button" data-menu-page="scores" aria-controls="menuScores">📊 Ergebnisse &amp; Elo</button>
+        <button class="btn" type="button" data-menu-page="collections" aria-controls="menuCollections">📚 Partiensammlungen</button>
+      </div>
+    </section>
+    <section class="cc-menu-category cc-menu-category-account" data-cc-group="account" aria-label="Konto und Verwaltung">
+      <h2 class="cc-menu-category-title"><span aria-hidden="true">👤</span> Konto &amp; Verwaltung</h2>
+      <div class="cc-menu-category-actions">
+        <button class="btn" type="button" data-menu-page="cloud" aria-controls="menuCloud">☁️ Online-Konto</button>
+        <button class="btn" type="button" data-menu-page="profiles" aria-controls="menuProfiles">👤 Meine Profile</button>
+        <button class="btn" type="button" data-menu-page="settings" aria-controls="menuSettings">⚙️ Einstellungen</button>
+      </div>
+    </section>
   </nav>
   <section id="menuHome" data-menu-panel="home" aria-label="Start">
   <section class="arena-hero" aria-label="Chess Clash Arena">
@@ -11847,6 +12010,105 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  listingTimer=setInterval(()=>{if(!$c('menuChallenges').hidden&&uid())void list();},16000);
  window.addEventListener('pagehide',()=>{if(myRef){const old=myRef;void fs().deleteDoc(old).catch(()=>{});}});
  controls();
+})();
+</script>
+
+<script id="ccAdaptiveController">
+(function(){
+ 'use strict';
+ const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'learn',endgames:'learn',scores:'learn',collections:'learn',cloud:'account',profiles:'account',settings:'account'};
+ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+ const isSmall=()=>window.matchMedia('(max-width: 700px)').matches;
+ const nav=document.querySelector('.cc-organized-menu');
+ const tabs=[...document.querySelectorAll('.cc-switch-btn')];
+ const cards=[...document.querySelectorAll('[data-cc-group]')];
+ let section='play';
+ function selectSection(next){
+  section=next;
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.ccSection===next));
+  for(const card of cards)card.classList.toggle('cc-group-selected',card.dataset.ccGroup===next);
+ }
+ function adapt(){
+  const app=isStandalone();
+  document.body.classList.toggle('cc-installed-app',app);
+  document.body.classList.toggle('cc-mobile-layout',isSmall());
+  document.body.classList.toggle('cc-desktop-layout',!isSmall());
+  document.documentElement.dataset.ccDisplay=app?'app':isSmall()?'mobile-browser':'desktop-browser';
+  const install=document.getElementById('ccInstallApp');
+  if(install){install.setAttribute('aria-hidden',app?'true':'false');if(app)install.tabIndex=-1;else install.removeAttribute('tabindex');}
+ }
+ for(const tab of tabs)tab.addEventListener('click',()=>{if(document.body.classList.contains('cc-in-subpage')&&typeof showMenuPage==='function')showMenuPage('home');selectSection(tab.dataset.ccSection);});
+ // Keep the correct category open when an existing shortcut or header button changes pages.
+ nav?.addEventListener('click',e=>{
+  const link=e.target.closest('[data-menu-page]');
+  if(link&&groupForPage[link.dataset.menuPage])selectSection(groupForPage[link.dataset.menuPage]);
+ });
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-menu-link]');
+  if(link&&groupForPage[link.dataset.menuLink])selectSection(groupForPage[link.dataset.menuLink]);
+ });
+ if(typeof showMenuPage==='function'){
+  const original=showMenuPage;
+  showMenuPage=function(page,...args){if(groupForPage[page])selectSection(groupForPage[page]);return original.call(this,page,...args);};
+ }
+ selectSection('play');adapt();
+ window.addEventListener('resize',adapt,{passive:true});
+ try{window.matchMedia('(display-mode: standalone)').addEventListener('change',adapt);}catch(e){}
+})();
+</script>
+
+<script id="ccNavigationBackController">
+(function(){
+ 'use strict';
+ const back=document.getElementById('ccNavBack');
+ const home=document.getElementById('ccNavHome');
+ const trail=document.getElementById('ccNavigationTrail');
+ const here=document.getElementById('ccNavCurrent');
+ if(!back||!home||!trail||typeof showMenuPage!=='function')return;
+ const titles={home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
+ const parent={tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
+ let current='home',stack=[],goingBack=false;
+ function paint(){
+  const active=current!=='home';
+  trail.hidden=!active;
+  document.body.classList.toggle('cc-in-subpage',active);
+  here.textContent=titles[current]||current;
+  const target=stack.at(-1)||parent[current]||'home';
+  back.title='Zurück zu '+(titles[target]||'Startseite');
+  back.setAttribute('aria-label','Zurück zu '+(titles[target]||'Startseite'));
+ }
+ const original=showMenuPage;
+ showMenuPage=function(page,...args){
+  // The original implementation maps practice subtabs to one panel, but accepts their own page ids.
+  const result=original.call(this,page,...args);
+  const shown=page==='home'||document.querySelector('[data-menu-panel="'+page+'"]')||['tactics','brilliant','daily','race'].includes(page);
+  if(shown&&page!==current){
+   if(!goingBack){
+    if(page==='home')stack=[];
+    else{stack.push(current);if(stack.length>30)stack.shift();}
+   }
+   current=page;
+  }
+  paint();
+  return result;
+ };
+ function goBack(){
+  if(current==='home')return;
+  let prev=stack.pop()||parent[current]||'home';
+  if(prev===current)prev=parent[current]||'home';
+  goingBack=true;
+  try{showMenuPage(prev,true);}finally{goingBack=false;}
+ }
+ back.addEventListener('click',goBack);
+ home.addEventListener('click',()=>showMenuPage('home',true));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!e.defaultPrevented&&document.getElementById('start')&&!document.getElementById('start').classList.contains('hidden')){
+   if(e.target.closest('input,textarea,select,[role="dialog"]'))return;
+   if(current!=='home'){e.preventDefault();goBack();}
+  }
+ });
+ // The old HTML has several home shortcuts; those correctly reset the stack.
+ paint();
 })();
 </script>
 </body></html>

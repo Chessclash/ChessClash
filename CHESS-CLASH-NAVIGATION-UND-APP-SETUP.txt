@@ -1,0 +1,39 @@
+CHESS CLASH · NAVIGATION & APP-DARSTELLUNG
+Version: 01.12.2026
+
+NEU
+- Hauptnavigation in vier übersichtliche Gruppen: Spielen, Wettkampf & Community,
+  Training & Fortschritt, Konto & Verwaltung.
+- Desktop: breite Übersicht mit vier Rubriken nebeneinander (ab 1100 px).
+- Tablet: zwei Spalten.
+- Smartphone: kompakte Kategorie-Umschaltung, nur eine Gruppe zugleich.
+- Installierte App (PWA): eigenständiges, kompakteres Layout ohne Installieren-Button.
+- Auf allen Unterseiten eine sichtbare Zurück-Schaltfläche und Startseiten-Button.
+- Rückweg über mehrere Ebenen, beispielsweise Training -> Puzzle Rush -> Training -> Startseite.
+- Die Navigation wechselt beim Öffnen einer anderen Kategorie zur Übersicht zurück.
+- Die übrige Spiel- und Online-Logik wurde nicht bewusst verändert.
+
+INSTALLATION
+1. ZIP entpacken und Dateien auf GitHub Pages im selben Ordner aktualisieren.
+2. Falls firebase-config.js bereits eigene Zugangsdaten enthält, BEHALTE DIESE
+   bestehende Datei; nicht mit der Platzhalter-Datei überschreiben.
+3. Firestore-Regeln / Push-Funktionen brauchen für dieses reine UI-Update
+   keine neuen Änderungen.
+4. Installierte PWA vollständig schließen und wieder öffnen. Bei altem Layout
+   Browser/Website neu laden; die Service-Worker-Version wurde erhöht.
+
+TECHNIK
+Die Unterscheidung erfolgt anhand der verfügbaren Bildschirmbreite sowie
+window.matchMedia('(display-mode: standalone)') bzw. navigator.standalone.
+Auf einem schmalen Desktopfenster kann deshalb das Handy-Layout erscheinen;
+das ist beabsichtigt.
+
+TESTS
+- JavaScript-Syntax: node --check erfolgreich.
+- Playwright/Chromium: Desktop 1440x900, Tablet 820x1000,
+  Handy 390x844, kleines Handy 320x700 und simulierte PWA 390x844.
+- Geprüft: Hauptmenüpunkte und zurück von allen Hauptkategorien,
+  Training -> Puzzle Rush -> Training -> Startseite,
+  Startseiten-Button, Modus-Erkennung, horizontale Überläufe.
+- Für externe Firebase-Server und echte iPhone-Installation sind
+  weiterhin Endgerätetests erforderlich.
