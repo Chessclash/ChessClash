@@ -7819,10 +7819,17 @@ function tacticsClick(index){
   tacticsFeedback.textContent='Dieser Zug ist in der Stellung nicht legal.';
   return;
  }
- const correct=choices.find(move=>tactic.answers.includes(uci(move)));
+ let chosen=choices[0];
+ if(practiceKind==='brilliant'&&choices.length>1){
+  const promotion=window.prompt('Umwandlung: q = Dame, r = Turm, b = Läufer, n = Springer','q');
+  if(promotion===null)return;
+  chosen=choices.find(m=>uci(m).slice(-1)===promotion.trim().toLowerCase());
+  if(!chosen){tacticsFeedback.textContent='Bitte q, r, b oder n wählen.';return;}
+ }
+ const correct=practiceKind==='brilliant'?(tactic.answers.includes(uci(chosen))?chosen:null):choices.find(move=>tactic.answers.includes(uci(move)));
  if(!correct){
   if(practiceKind==='brilliant'){
-   const attempted=choices.find(m=>uci(m).endsWith('q'))||choices[0];
+   const attempted=chosen;
    tactic.wrongAttempt=tactic.state;
    tactic.state=apply(tactic.state,attempted);tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;
    tacticsFeedback.classList.remove('brilliant-feedback');
@@ -7892,7 +7899,7 @@ function playTacticMove(move){
  const replyText=notation(tactic.state,reply);
  tactic.state=apply(tactic.state,reply);
  const brilliantStep=!!puzzle.accept&&tactic.step===1;
- if(brilliantStep&&ROOK_SACRIFICE_IDS.has(tactic.index)&&uci(move)===puzzle.move)announceRookSacrifice();
+
  if(brilliantStep){tactic.brilliantMark=[move.f,move.t];tacticsFeedback.classList.add('brilliant-feedback');if(practiceKind!=='brilliant')showMateSplash('BRILLIANT!');}else tacticsFeedback.classList.remove('brilliant-feedback');
  tacticsFeedback.textContent=(brilliantStep?'Brillant! ':'Richtig! ')+'Antwort: '+replyText+'. '+(puzzle.reply?'Jetzt den Turm schlagen.':puzzle.historical?'Spiele die Mattkombination weiter.':'Jetzt mattsetzen.');
 }
