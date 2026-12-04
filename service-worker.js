@@ -1,5 +1,5 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v30-brilliant-delay-20261204';
+const VERSION='chess-clash-shell-v31-brilliant-arrows-20261204';
 // The Firebase configuration changes independently of app releases. Never cache it:
 // a stale null config otherwise disables online features after the owner sets Firebase up.
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./icon-192.png','./icon-512.png'];
