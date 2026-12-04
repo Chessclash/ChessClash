@@ -2040,7 +2040,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
       <div class="cc-player-card-actions"><button class="btn primary" type="button" data-menu-link="play">♟️ Jetzt spielen</button><button class="btn" type="button" data-menu-link="scores">📊 Alle Statistiken</button><button class="btn" type="button" data-menu-link="home">← Hauptmenü</button><button class="btn cc-danger-button" id="ccDeleteCurrentProfile" type="button">🗑️ Profil löschen</button></div>
     </section>
-    <section class="cc-profile-surface" id="ccPersonalExtras"><h3>🎨 Profilgestaltung</h3><div class="tactics-actions"><label>Banner<select id="ccPersonalBanner"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Eis</option></select></label><label>Rahmen<select id="ccPersonalFrame"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Türkis</option></select></label><label>Hintergrund<select id="ccPersonalBackground"><option value="">Original</option><option value="night">Mitternacht</option><option value="royal">Royal</option></select></label></div><p id="ccPersonalAchievements"></p><h3>💎 Brilliant-Sammlung</h3><div id="ccPersonalBrilliants"></div><h3>📊 Stärken und Schwächen</h3><div id="ccPersonalStrengths"></div></section>
+    <section class="cc-profile-surface" id="ccPersonalExtras"><h3>🎨 Profilgestaltung</h3><div class="tactics-actions"><label>Banner<select id="ccPersonalBanner"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Eis</option></select></label><label>Rahmen<select id="ccPersonalFrame"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Türkis</option></select></label><label>Hintergrund<select id="ccPersonalBackground"><option value="">Original</option><option value="night">Mitternacht</option><option value="royal">Royal</option></select></label></div><p id="ccPersonalAchievements"></p><h3>💎 Brilliant-Sammlung</h3><div id="ccPersonalBrilliants"></div><h3>💎 Brilliant Radar</h3><p class="profile-tip">Mögliche verpasste Figurenopfer aus der lokalen Analyse – keine garantierte Brillanz.</p><div id="ccRadarList"></div><h3>🏛️ Clash Museum</h3><p class="profile-tip">Deine besten gespeicherten Schachmomente. Wiederholungen sind verfügbar, solange das Partien-Kino sie gespeichert hat.</p><div id="ccMuseumList"></div><h3>📊 Stärken und Schwächen</h3><div id="ccPersonalStrengths"></div></section>
  <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
     <section class="cc-profile-surface" aria-label="Gespeicherte Spielerkarten"><div class="cc-profile-subhead"><h3>👥 Profile auf diesem Gerät</h3><span id="ccProfileCount">0 Profile</span></div><div id="ccProfileGallery" class="cc-profile-gallery"></div><p class="profile-tip">Klicke auf eine Spielerkarte, um das Profil zu wechseln. Die lokale Freundesliste, Elo-Punkte und Partien bleiben jeweils dem richtigen Spieler zugeordnet.</p></section>
     <section id="ccNewProfileForm" class="cc-profile-surface cc-new-profile" hidden><h3>✨ Neues Spielerprofil</h3><label for="profileName">Wie möchtest du heißen?</label><div class="profile-row"><input autocomplete="off" id="profileName" maxlength="24" placeholder="Dein Spielername"/><button class="btn primary" id="createProfile" type="button">Profil erstellen</button></div><h4>Dein Avatar</h4><div id="ccNewAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar für neues Profil"></div><p id="profileError" aria-live="polite"></p></section>
@@ -3702,6 +3702,7 @@ function ccSaveCompletedAccuracy(){
  const matches=getProfileMatches(),entry=matches.find(m=>m.id===ccLastSavedMatchId);if(!entry)return;
  const avg=ccReviewAverages();entry.accuracyWhite=avg[1];entry.accuracyBlack=avg[-1];entry.reviewPlyCount=records.length;
  entry.personalBrilliants=analysisData.flatMap((r,i)=>r?.category==='brilliant'&&[1,-1].includes(records[i]?.player)?[{ply:i+1,color:records[i].player,move:String(r.played||records[i].san||'Zug')}]:[]);
+ entry.personalRadar=analysisData.flatMap((r,i)=>r?.radar&&[1,-1].includes(records[i]?.player)?[{...r.radar,ply:i+1,color:records[i].player}]:[]);
  entry.personalPhases={'1':[{sum:0,n:0},{sum:0,n:0},{sum:0,n:0}],'-1':[{sum:0,n:0},{sum:0,n:0},{sum:0,n:0}]};
  analysisData.forEach((r,i)=>{const a=entry.personalPhases[String(records[i]?.player)]?.[i<20?0:i<60?1:2];if(a&&Number.isFinite(r?.loss)){a.sum+=ccAccuracyOfLoss(r.loss);a.n++;}});
  try{localStorage.setItem(MATCH_PROFILE_KEY,JSON.stringify(matches));}catch(e){console.warn('Genauigkeit konnte nicht gespeichert werden',e);}
@@ -4681,8 +4682,9 @@ function analyseOne(ply){
   const pv=[candidate.m,...candidate.pv];
   return {uci:uci(candidate.m),name:notation(before,candidate.m),score:candidate.score,rank:i+1,line:reviewLine(before,pv),moves:pv};
  });
+ const radar=ccRadarCandidate(before,best.m,best.pv[0],best.score,played,loss);
  const explanation=(genius?geniusDetail+' ':'')+reviewExplain(before,after,played,best.m,loss);
- return {label,category,genius,geniusDetail,loss,best:notation(before,best.m),played:notation(before,played),bestUci:uci(best.m),score:actual,bestScore:best.score,bestLine:reviewLine(before,line),alternatives,explanation,isBest:uci(played)===uci(best.m)};
+ return {label,category,genius,geniusDetail,radar,loss,best:notation(before,best.m),played:notation(before,played),bestUci:uci(best.m),score:actual,bestScore:best.score,bestLine:reviewLine(before,line),alternatives,explanation,isBest:uci(played)===uci(best.m)};
 }
 function reviewBoard(ply){
  const retry=analysisRetry,s=retry?.state||ccVariation?.states[ccVariation.step]||history[ply],board=$('analysisBoard');board.replaceChildren();
@@ -8577,6 +8579,30 @@ function ccMakeAvatarGrid(containerId,selected,callback){
  }
 }
 
+function ccRadarCandidate(before,best,reply,score,played,loss){
+ if(!before||!best||!played||uci(best)===uci(played)||loss<80||before.fog||before.atomic||before.floor||before.team)return null;
+ const after=apply(before,best);
+ if(!isBrilliantReviewMove(before,after,best,reply,score,0))return null;
+ return {move:notation(before,best),played:notation(before,played),loss:Math.round(loss),line:reviewLine(before,[best,reply])};
+}
+function ccMuseumSelect(matches,id){
+ const own=m=>m.whiteId===id?m.accuracyWhite:m.accuracyBlack;
+ const wins=matches.filter(m=>m.winner!==0&&(m.winner===1?m.whiteId:m.blackId)===id);
+ const best=matches.filter(m=>Number.isFinite(own(m))).sort((a,b)=>own(b)-own(a))[0];
+ const gems=matches.filter(m=>m.personalBrilliants?.some(x=>(x.color===1?m.whiteId:m.blackId)===id));
+ return {wins:wins.length,best,gems,own};
+}
+function ccRenderMuseum(id,matches){
+ const radar=$('ccRadarList'),museum=$('ccMuseumList');radar.replaceChildren();museum.replaceChildren();
+ function exhibit(host,m,label,ply){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label+' · '+(m.white||'Weiß')+' – '+(m.black||'Schwarz')+' · '+(m.date||'');b.disabled=!m.cinema;b.onclick=()=>{if(ccCinemaOpen(m)&&Number.isInteger(ply))ccCinemaJump(ply);};host.append(b);}
+ let n=0;for(const m of matches)for(const x of (Array.isArray(m.personalRadar)?m.personalRadar:[])){if((x.color===1?m.whiteId:m.blackId)!==id)continue;n++;const p=document.createElement('p');p.textContent='Zug '+Math.ceil(x.ply/2)+': '+x.played+' statt '+x.move+' · mögliche Opferkombination: '+x.line;radar.append(p);exhibit(radar,m,'Ausgangsstellung ansehen',x.ply-1);}
+ if(!n)radar.textContent='Noch keine verpassten Opferkombinationen erkannt. Vollständige lokale Partieanalysen liefern neue Radar-Funde.';
+ const data=ccMuseumSelect(matches,id);const p=document.createElement('p');p.textContent='🏆 '+data.wins+' Siege · 💎 '+data.gems.length+' Partien mit genialen Zügen';museum.append(p);
+ if(data.best)exhibit(museum,data.best,'🎯 Höchste Genauigkeit: '+data.own(data.best)+' %');
+ for(const m of data.gems.slice(0,12))exhibit(museum,m,'💎 Glanzpartie',m.personalBrilliants.find(x=>(x.color===1?m.whiteId:m.blackId)===id).ply);
+ if(!data.best&&!data.gems.length)museum.append(document.createTextNode('Deine ersten Ausstellungsstücke entstehen nach einer Partieanalyse.'));
+}
+
 function ccPersonalRender(id,stats){
  const host=$('ccPersonalExtras');if(!host)return;host.hidden=!id;
  let prefs={};try{prefs=JSON.parse(localStorage.getItem('cc-personal-style:'+id)||'{}')||{};}catch{}
@@ -8594,6 +8620,7 @@ function ccPersonalRender(id,stats){
  const brilliant=$('ccPersonalBrilliants');brilliant.replaceChildren();let count=0;
  for(const m of matches){for(const x of (Array.isArray(m.personalBrilliants)?m.personalBrilliants:[])){if((x.color===1?m.whiteId:m.blackId)!==id)continue;count++;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='💎 '+Math.ceil(x.ply/2)+'. '+x.move+' · '+(m.date||'Partie');b.disabled=!m.cinema;b.onclick=()=>{if(ccCinemaOpen(m))ccCinemaJump(x.ply);};brilliant.append(b);}}
  if(!count)brilliant.textContent='Noch keine gespeicherten brillanten Züge. Analysiere eine abgeschlossene Partie vollständig.';
+ ccRenderMuseum(id,matches);
  const strength=$('ccPersonalStrengths');strength.replaceChildren();
  const rows=[['Weiß',matches.filter(m=>m.whiteId===id)],['Schwarz',matches.filter(m=>m.blackId===id)]];
  for(const [name,list] of rows){const p=document.createElement('p');const wins=list.filter(m=>m.winner===(name==='Weiß'?1:-1)).length;p.textContent=name+': '+(list.length?Math.round(wins/list.length*100)+' % Siege ('+list.length+' Partien)':'Noch keine Partien');strength.append(p);}
