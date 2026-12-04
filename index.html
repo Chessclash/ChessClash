@@ -7683,7 +7683,8 @@ function clearTacticsDrag(){
  tacticsDrag=null;
 }
 function startTacticsDrag(event){
- if(event.button!==0||tacticsDrag||!tactic||tactic.done||tactic.wrongAttempt)return;
+ if(event.button!==0||tacticsDrag||!tactic||tactic.done)return;
+ if(tactic.wrongAttempt)return;
  tacticsSuppressClick=false;
  const cell=event.target.closest("[data-tactics-square]");
  if(!cell||!tacticsBoard.contains(cell))return;
@@ -7789,7 +7790,7 @@ function renderTacticsBoard(focusSquare){
     cell.append(icon);
    }
    addBoardCoordinates(cell,index,r,c);
-   if(!done&&!tactic.wrongAttempt){
+   if(!done){
     if(side(piece)===state.t)cell.classList.add("tactics-grabbable");
     cell.onclick=event=>{
      if(tacticsSuppressClick&&event?.detail!==0){tacticsSuppressClick=false;return;}
@@ -7804,7 +7805,8 @@ function renderTacticsBoard(focusSquare){
  if(focusSquare!==undefined)tacticsBoard.querySelector('[data-tactics-square="'+focusSquare+'"]')?.focus({preventScroll:true});
 }
 function tacticsClick(index){
- if(tactic.done||tactic.wrongAttempt)return;
+ if(tactic.done)return;
+ if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.wrongAttempt=null;tactic.selected=-1;tacticsFeedback.style.color='';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();}
  const {state,selected}=tactic;
  if(side(state.b[index])===state.t){
   tactic.selected=selected===index?-1:index;
@@ -7833,7 +7835,7 @@ function tacticsClick(index){
    tactic.wrongAttempt=tactic.state;
    tactic.state=apply(tactic.state,attempted);tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;
    tacticsFeedback.classList.remove('brilliant-feedback');
-   tacticsFeedback.textContent='✗ Falscher Zug – legal, aber nicht die gesuchte Kombination. Drücke Erneut versuchen.';
+   tacticsFeedback.textContent='✗ Falscher Zug – legal, aber nicht die gesuchte Kombination. Tippe auf das Brett oder auf Erneut versuchen, um einen anderen Zug zu testen.';
    tacticsFeedback.style.color='#ff7777';$('tacticsReset').textContent='Erneut versuchen';$('tacticsHint').disabled=true;
    beep(220);renderTacticsBoard(index);return;
   }
@@ -7874,7 +7876,8 @@ function playTacticMove(move){
   beep(880);
   tacticsFeedback.classList.remove('brilliant-feedback');
   tacticsFeedback.textContent=puzzle.reply?'Geschafft!':'Aufgabe gelöst!';
-  if(puzzle.accept)showWinSplash('Schachmatt','practice');
+  if(practiceKind==='brilliant'){tacticsFeedback.textContent='✓ Aufgabe gelöst! Schau dir die Stellung in Ruhe an. Klicke auf Nächste Aufgabe, wenn du bereit bist.';tacticsFeedback.classList.add('brilliant-feedback');}
+  else if(puzzle.accept)showWinSplash('Schachmatt','practice');
   else if(puzzle.reply)showMateSplash('GESCHAFFT!');
   else showMateSplash();
   renderTacticsProgress();
