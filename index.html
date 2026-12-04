@@ -2250,7 +2250,13 @@ body.cc-installed-app #ccInstallApp{display:none!important}
           <button type="button" class="btn" id="tacticsReset">Neu versuchen</button>
           <button type="button" class="btn primary" id="tacticsNext">Nächste Aufgabe</button>
         </div>
-        <label id="brilliantMotifFilter" class="hidden" for="brilliantMotif">Art der Übung<select id="brilliantMotif"><option value="mixed">Gemischt</option><option value="rook">Turmopfer</option><option value="queen">Damenopfer</option><option value="historical">Nur Stellungen aus echten Partien</option></select></label>
+        <div id="ccBrilliantLab" class="hidden">
+ <div class="tactics-actions"><button class="btn" id="ccCreateCombo" type="button">💎 Brilliant Move Creator</button><button class="btn" id="ccWhatIf" type="button">🔀 Was wäre wenn?</button><button class="btn" id="ccGenius" type="button">🧠 Genie-Modus</button></div>
+ <div id="ccComboEditor" class="hidden"><label>Startstellung (FEN)<input id="ccComboFen"></label><label>Lösung (UCI-Züge, z. B. e2e4 e7e5)<input id="ccComboMoves"></label><button class="btn" id="ccComboShare" type="button">Herausforderung erstellen</button><input id="ccComboLink" readonly aria-label="Herausforderungslink"></div>
+ <div id="ccWhatIfTools" class="hidden"><button class="btn" id="ccWhatBack" type="button">Zug zurück</button><button class="btn" id="ccWhatEnd" type="button">Analyse beenden</button><p id="ccWhatScore"></p></div>
+ <p id="ccGeniusStatus" role="status"></p><p id="ccComboStatus" role="status"></p>
+ </div>
+ <label id="brilliantMotifFilter" class="hidden" for="brilliantMotif">Art der Übung<select id="brilliantMotif"><option value="mixed">Gemischt</option><option value="rook">Turmopfer</option><option value="queen">Damenopfer</option><option value="historical">Nur Stellungen aus echten Partien</option></select></label>
         <p id="historicalPuzzleSource" class="profile-tip hidden"><a id="historicalPuzzleLink" target="_blank" rel="noopener"></a></p>
       </div>
     </div>
@@ -7727,6 +7733,7 @@ tacticsBoard.addEventListener("pointermove",moveTacticsDrag);
 tacticsBoard.addEventListener("pointerup",finishTacticsDrag);
 tacticsBoard.addEventListener("pointercancel",event=>{if(tacticsDrag?.id===event.pointerId)clearTacticsDrag();});
 function loadTactic(index){
+ ccLabReset();
  tacticsFeedback.style.color='';$('tacticsReset').textContent='Neu versuchen';
  hideWinSplash();clearTacticsDrag();tacticsSuppressClick=false;
  cancelTacticAdvance();
@@ -7739,6 +7746,7 @@ function loadTactic(index){
  source.classList.toggle("hidden",!puzzle.historical);
  if(puzzle.historical){sourceLink.textContent=puzzle.historical.name;sourceLink.href=puzzle.historical.url;}
  tacticsPicker.value=index;
+ $('ccBrilliantLab').classList.toggle('hidden',practiceKind!=='brilliant');
  $('tacticsGoal').textContent=(state.t===1?'Weiß':'Schwarz')+' am Zug. '+tacticsGoal(puzzle);
  tacticsFeedback.classList.remove('brilliant-feedback');
  tacticsFeedback.textContent='Wähle eine Figur und ihr Zielfeld.';
@@ -7803,6 +7811,31 @@ function renderTacticsBoard(focusSquare){
  renderTacticsHintArrow(hint,hintTarget,color);
  if(focusSquare!==undefined)tacticsBoard.querySelector('[data-tactics-square="'+focusSquare+'"]')?.focus({preventScroll:true});
 }
+
+let ccLabMode='',ccLabHistory=[],ccLabOriginal=null,ccGeniusRun=0,ccGeniusBest=0,ccGeniusPool=[],ccSharedLine=null,ccSharedStep=0;
+try{ccGeniusBest=Number(localStorage.getItem('cc-genius-best-v1'))||0;}catch{}
+function ccLabReset(){ccLabMode='';ccLabHistory=[];ccLabOriginal=null;ccSharedLine=null;$('ccWhatIfTools').classList.add('hidden');$('ccComboEditor').classList.add('hidden');$('ccGeniusStatus').textContent='';}
+function ccLabScore(){const score=reviewScore(tactic.state);$('ccWhatScore').textContent='Lokale Stellungsbewertung (Weiß): '+(score/100).toFixed(2)+' · '+ccLabHistory.length+' Testzüge. Keine Stockfish-Tiefenanalyse.';}
+function ccLabPlay(move){
+ if(ccLabMode==='whatif'){ccLabHistory.push(tactic.state);tactic.state=apply(tactic.state,move);tactic.selected=-1;tactic.done=!legal(tactic.state).length;ccLabScore();renderTacticsBoard();return true;}
+ if(ccLabMode==='shared'){
+  if(uci(move)!==ccSharedLine[ccSharedStep]){tacticsFeedback.textContent='Nicht die gespeicherte Lösung. Du kannst erneut versuchen.';return true;}
+  tactic.state=apply(tactic.state,move);tactic.selected=-1;ccSharedStep++;
+  if(ccSharedStep<ccSharedLine.length){const reply=legal(tactic.state).find(m=>uci(m)===ccSharedLine[ccSharedStep]);if(reply){tactic.state=apply(tactic.state,reply);ccSharedStep++;}}
+  tactic.done=ccSharedStep===ccSharedLine.length;tacticsFeedback.textContent=tactic.done?'Herausforderung gelöst!':'Richtig! Spiele weiter.';renderTacticsBoard();return true;
+ }return false;
+}
+function ccGeniusNext(){if(!ccGeniusPool.length){$('ccGeniusStatus').textContent='Alle Aufgaben dieser Runde geschafft! Rekord: '+ccGeniusBest;return;}const id=ccGeniusPool.shift();loadTactic(id);ccLabMode='genius';$('ccGeniusStatus').textContent='Genie-Modus · Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest+' · Matt in '+tactic.puzzle.length;}
+$('ccCreateCombo').onclick=()=>{$('ccComboEditor').classList.toggle('hidden');$('ccComboFen').value=ccSfFen(tactic.state);};
+function ccValidateCombo(fen,moves){let st=parseFen(fen);if(!moves.length||moves.length>40||moves.length%2===0)throw Error('Bitte eine Lösung mit ungerader Anzahl Halbzüge eingeben.');for(const u of moves){const m=legal(st).find(x=>uci(x)===u);if(!m)throw Error('Illegaler Zug: '+u);st=apply(st,m);}return st;}
+$('ccComboShare').onclick=()=>{try{const fen=$('ccComboFen').value.trim(),moves=$('ccComboMoves').value.trim().toLowerCase().split(/\s+/);ccValidateCombo(fen,moves);const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('cccombo',JSON.stringify({fen,moves}));$('ccComboLink').value=url.href;$('ccComboStatus').textContent='Legale Kombination erstellt. Link kopieren und teilen. Brillanz nicht automatisch geprüft.';navigator.clipboard?.writeText(url.href).catch(()=>{});}catch(e){$('ccComboStatus').textContent=e.message;}};
+$('ccWhatIf').onclick=()=>{if(ccLabMode==='whatif')return;ccLabOriginal={...tactic};ccLabMode='whatif';ccLabHistory=[];tactic.done=false;tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;$('ccWhatIfTools').classList.remove('hidden');tacticsFeedback.textContent='Freie Analyse: beide Farben spielen.';ccLabScore();renderTacticsBoard();};
+$('ccWhatBack').onclick=()=>{if(ccLabHistory.length){tactic.state=ccLabHistory.pop();tactic.done=false;tactic.selected=-1;ccLabScore();renderTacticsBoard();}};
+$('ccWhatEnd').onclick=()=>{if(ccLabOriginal){tactic=ccLabOriginal;ccLabOriginal=null;ccLabMode='';$('ccWhatIfTools').classList.add('hidden');tacticsFeedback.textContent='Zurück zur Aufgabe.';renderTacticsProgress();renderTacticsBoard();}};
+$('ccGenius').onclick=()=>{ccGeniusRun=0;ccGeniusPool=practiceIndices('brilliant').sort((a,b)=>PRACTICE_PUZZLES[a].length-PRACTICE_PUZZLES[b].length);ccGeniusNext();};
+function ccOpenShared(){const raw=new URLSearchParams(location.search).get('cccombo');if(!raw||raw.length>4000)return;try{const data=JSON.parse(raw);if(!Array.isArray(data.moves)||!data.moves.every(x=>typeof x==='string'))throw Error('Ungültige Lösung');ccValidateCombo(data.fen,data.moves);showMenuPage('brilliant');ccLabMode='shared';ccSharedLine=data.moves;ccSharedStep=0;const state=parseFen(data.fen);tactic={...tactic,state,color:state.t,done:false,selected:-1,hint:-1,hintTarget:-1,wrongAttempt:null};$('tacticsGoal').textContent='Geteilte Kombination · '+(state.t===1?'Weiß':'Schwarz')+' am Zug';tacticsFeedback.textContent='Finde die gespeicherte Lösung.';renderTacticsBoard();}catch(e){$('ccComboStatus').textContent='Ungültige Herausforderung: '+e.message;}}
+window.addEventListener('load',ccOpenShared);
+
 function tacticsClick(index){
  if(tactic.done)return;
  const {state,selected}=tactic;
@@ -7826,6 +7859,7 @@ function tacticsClick(index){
   chosen=choices.find(m=>uci(m).slice(-1)===promotion.trim().toLowerCase());
   if(!chosen){tacticsFeedback.textContent='Bitte q, r, b oder n wählen.';return;}
  }
+ if(practiceKind==='brilliant'&&ccLabPlay(chosen))return;
  const correct=practiceKind==='brilliant'?(!tactic.wrongAttempt&&tactic.answers.includes(uci(chosen))?chosen:null):choices.find(move=>tactic.answers.includes(uci(move)));
  if(!correct){
   if(practiceKind==='brilliant'){
@@ -7873,6 +7907,7 @@ function playTacticMove(move){
    tacticsSolved.add(tactic.index);
    try{localStorage.setItem(tacticsStorageKey,JSON.stringify([...tacticsSolved]));}catch(e){}
   }
+  if(ccLabMode==='genius'){ccGeniusRun++;ccGeniusBest=Math.max(ccGeniusBest,ccGeniusRun);try{localStorage.setItem('cc-genius-best-v1',String(ccGeniusBest));}catch{}$('ccGeniusStatus').textContent='Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest;}
   beep(880);
   tacticsFeedback.classList.remove('brilliant-feedback');
   tacticsFeedback.textContent=puzzle.reply?'Geschafft!':'Aufgabe gelöst!';
@@ -7917,7 +7952,7 @@ $("brilliantMotif").addEventListener("change",event=>{
  if(practiceKind==="brilliant"){renderPracticePicker();loadTactic(nextRandomTactic(tactic?.index));}
 });
 $('tacticsReset').onclick=()=>{if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.wrongAttempt=null;tactic.done=false;tactic.selected=-1;tacticsFeedback.style.color='';tacticsFeedback.textContent='Versuche einen anderen Zug.';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();renderTacticsBoard();}else loadTactic(tactic.index);};
-$('tacticsNext').onclick=()=>loadTactic(nextRandomTactic(tactic.index));
+$('tacticsNext').onclick=()=>{if(ccLabMode==='genius'){if(tactic.done&&!tactic.wrongAttempt)ccGeniusNext();else $('ccGeniusStatus').textContent='Löse zuerst diese Aufgabe.';}else loadTactic(nextRandomTactic(tactic.index));};
 $('tacticsHint').onclick=()=>{
  if(tactic.done||practiceKind==='race')return;
  if(practiceKind==='daily'&&!dailyTask.result){dailyTask.hint=true;storeDailyChallenge();}
