@@ -7686,10 +7686,11 @@ function cancelTacticAdvance(){
 }
 function scheduleTacticAdvance(solved){
  cancelTacticAdvance();
+ const kind=practiceKind,mode=ccLabMode;
  tacticsAdvanceTimer=setTimeout(()=>{
   tacticsAdvanceTimer=null;
-  if(tactic===solved&&!$('menuTactics').hidden)loadTactic(nextRandomTactic(solved.index));
- },solved.puzzle.accept?1000:1250);
+  if(tactic===solved&&solved.done&&practiceKind===kind&&ccLabMode===mode&&!$('menuTactics').hidden){if(mode==='genius')ccGeniusNext();else loadTactic(nextRandomTactic(solved.index));}
+ },kind==='brilliant'?4000:solved.puzzle.accept?1000:1250);
 }
 let tacticsDrag=null,tacticsSuppressClick=false;
 function clearTacticsDrag(){
@@ -7921,12 +7922,12 @@ function playTacticMove(move){
   beep(880);
   tacticsFeedback.classList.remove('brilliant-feedback');
   tacticsFeedback.textContent=puzzle.reply?'Geschafft!':'Aufgabe gelöst!';
-  if(practiceKind==='brilliant'){tacticsFeedback.textContent='✓ Aufgabe gelöst! Schau dir die Stellung in Ruhe an. Klicke auf Nächste Aufgabe, wenn du bereit bist.';tacticsFeedback.classList.add('brilliant-feedback');}
+  if(practiceKind==='brilliant'){tacticsFeedback.textContent='✓ Aufgabe gelöst! Die nächste Aufgabe startet in 4 Sekunden.';tacticsFeedback.classList.add('brilliant-feedback');}
   else if(puzzle.accept)showWinSplash('Schachmatt','practice');
   else if(puzzle.reply)showMateSplash('GESCHAFFT!');
   else showMateSplash();
   renderTacticsProgress();
-  if(!daily&&practiceKind!=='brilliant')scheduleTacticAdvance(tactic);
+  if(!daily)scheduleTacticAdvance(tactic);
   return;
  }
 
