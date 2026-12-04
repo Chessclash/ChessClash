@@ -2040,7 +2040,8 @@ body.cc-installed-app #ccInstallApp{display:none!important}
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
       <div class="cc-player-card-actions"><button class="btn primary" type="button" data-menu-link="play">♟️ Jetzt spielen</button><button class="btn" type="button" data-menu-link="scores">📊 Alle Statistiken</button><button class="btn" type="button" data-menu-link="home">← Hauptmenü</button><button class="btn cc-danger-button" id="ccDeleteCurrentProfile" type="button">🗑️ Profil löschen</button></div>
     </section>
-    <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
+    <section class="cc-profile-surface" id="ccPersonalExtras"><h3>🎨 Profilgestaltung</h3><div class="tactics-actions"><label>Banner<select id="ccPersonalBanner"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Eis</option></select></label><label>Rahmen<select id="ccPersonalFrame"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Türkis</option></select></label><label>Hintergrund<select id="ccPersonalBackground"><option value="">Original</option><option value="night">Mitternacht</option><option value="royal">Royal</option></select></label></div><p id="ccPersonalAchievements"></p><h3>💎 Brilliant-Sammlung</h3><div id="ccPersonalBrilliants"></div><h3>📊 Stärken und Schwächen</h3><div id="ccPersonalStrengths"></div></section>
+ <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
     <section class="cc-profile-surface" aria-label="Gespeicherte Spielerkarten"><div class="cc-profile-subhead"><h3>👥 Profile auf diesem Gerät</h3><span id="ccProfileCount">0 Profile</span></div><div id="ccProfileGallery" class="cc-profile-gallery"></div><p class="profile-tip">Klicke auf eine Spielerkarte, um das Profil zu wechseln. Die lokale Freundesliste, Elo-Punkte und Partien bleiben jeweils dem richtigen Spieler zugeordnet.</p></section>
     <section id="ccNewProfileForm" class="cc-profile-surface cc-new-profile" hidden><h3>✨ Neues Spielerprofil</h3><label for="profileName">Wie möchtest du heißen?</label><div class="profile-row"><input autocomplete="off" id="profileName" maxlength="24" placeholder="Dein Spielername"/><button class="btn primary" id="createProfile" type="button">Profil erstellen</button></div><h4>Dein Avatar</h4><div id="ccNewAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar für neues Profil"></div><p id="profileError" aria-live="polite"></p></section>
     <section id="ccDeleteProfileDialog" class="cc-delete-overlay" role="dialog" aria-modal="true" aria-labelledby="ccDeleteTitle" hidden>
@@ -3700,6 +3701,9 @@ function ccSaveCompletedAccuracy(){
  if(!ccLastSavedMatchId||!analysisData.length||analysisData.length!==records.length||analysisData.some(r=>!r))return;
  const matches=getProfileMatches(),entry=matches.find(m=>m.id===ccLastSavedMatchId);if(!entry)return;
  const avg=ccReviewAverages();entry.accuracyWhite=avg[1];entry.accuracyBlack=avg[-1];entry.reviewPlyCount=records.length;
+ entry.personalBrilliants=analysisData.flatMap((r,i)=>r?.category==='brilliant'&&[1,-1].includes(records[i]?.player)?[{ply:i+1,color:records[i].player,move:String(r.played||records[i].san||'Zug')}]:[]);
+ entry.personalPhases={'1':[{sum:0,n:0},{sum:0,n:0},{sum:0,n:0}],'-1':[{sum:0,n:0},{sum:0,n:0},{sum:0,n:0}]};
+ analysisData.forEach((r,i)=>{const a=entry.personalPhases[String(records[i]?.player)]?.[i<20?0:i<60?1:2];if(a&&Number.isFinite(r?.loss)){a.sum+=ccAccuracyOfLoss(r.loss);a.n++;}});
  try{localStorage.setItem(MATCH_PROFILE_KEY,JSON.stringify(matches));}catch(e){console.warn('Genauigkeit konnte nicht gespeichert werden',e);}
  ccRenderDetailedStats();
 }
@@ -8552,6 +8556,31 @@ function ccMakeAvatarGrid(containerId,selected,callback){
   b.onclick=()=>callback(a.id);host.append(b);
  }
 }
+
+function ccPersonalRender(id,stats){
+ const host=$('ccPersonalExtras');if(!host)return;host.hidden=!id;
+ let prefs={};try{prefs=JSON.parse(localStorage.getItem('cc-personal-style:'+id)||'{}')||{};}catch{}
+ const hero=document.querySelector('#menuProfiles .cc-profile-hero'),top=hero.querySelector('.cc-player-card-top');
+ const colors={gold:'#f0c868',ice:'#67d9ef'},backgrounds={night:'linear-gradient(135deg,#10152b,#252b49)',royal:'linear-gradient(135deg,#29214d,#44316b)'};
+ for(const [key,field] of [['banner','ccPersonalBanner'],['frame','ccPersonalFrame'],['background','ccPersonalBackground']]){
+  const el=$(field);el.value=prefs[key]||'';el.onchange=()=>{prefs[key]=el.value;try{localStorage.setItem('cc-personal-style:'+id,JSON.stringify(prefs));}catch{}ccPersonalRender(id,stats);};
+ }
+ hero.style.background=backgrounds[prefs.background]||'';hero.style.borderColor=colors[prefs.frame]||'';top.style.color=colors[prefs.banner]||'';
+ if(!id)return;
+ const matches=getProfileMatches().filter(m=>m.whiteId===id||m.blackId===id);
+ const level=1+Math.floor(stats.matches/5);$('ccPlayerMember').textContent='LEVEL '+level+' · '+stats.league;
+ const achievements=[stats.wins>=1?'Erster Sieg':'',stats.wins>=10?'10 Siege':'',stats.matches>=50?'50 Partien':'',Math.max(stats.blitz,stats.standard)>=1400?'Platin erreicht':''].filter(Boolean);
+ $('ccPersonalAchievements').textContent='🏆 '+(achievements.join(' · ')||'Noch keine Erfolge')+' · '+stats.wins+' Siege · Level '+level;
+ const brilliant=$('ccPersonalBrilliants');brilliant.replaceChildren();let count=0;
+ for(const m of matches){for(const x of (Array.isArray(m.personalBrilliants)?m.personalBrilliants:[])){if((x.color===1?m.whiteId:m.blackId)!==id)continue;count++;const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='💎 '+Math.ceil(x.ply/2)+'. '+x.move+' · '+(m.date||'Partie');b.disabled=!m.cinema;b.onclick=()=>{if(ccCinemaOpen(m))ccCinemaJump(x.ply);};brilliant.append(b);}}
+ if(!count)brilliant.textContent='Noch keine gespeicherten brillanten Züge. Analysiere eine abgeschlossene Partie vollständig.';
+ const strength=$('ccPersonalStrengths');strength.replaceChildren();
+ const rows=[['Weiß',matches.filter(m=>m.whiteId===id)],['Schwarz',matches.filter(m=>m.blackId===id)]];
+ for(const [name,list] of rows){const p=document.createElement('p');const wins=list.filter(m=>m.winner===(name==='Weiß'?1:-1)).length;p.textContent=name+': '+(list.length?Math.round(wins/list.length*100)+' % Siege ('+list.length+' Partien)':'Noch keine Partien');strength.append(p);}
+ const phases=[['Eröffnung',0],['Mittelspiel',1],['Endspiel',2]];
+ for(const [name,i] of phases){let sum=0,n=0;for(const m of matches){const v=m.personalPhases?.[m.whiteId===id?'1':'-1']?.[i];if(v&&Number.isFinite(v.sum)&&v.n>0){sum+=v.sum;n+=v.n;}}const p=document.createElement('p');p.textContent=name+': '+(n?Math.round(sum/n)+' % geschätzte Genauigkeit · '+n+' bewertete Züge':'Noch keine Analyse')+(n>=10?(sum/n>=85?' · Stärke':sum/n<65?' · Trainingsbedarf':''):'');strength.append(p);}
+}
+
 function ccRenderProfileHub(){
  const id=$('profileSelect')?.value||'',player=getProfiles().find(p=>p.id===id),stats=ccPlayerSummary(id),avatar=ccAvatarInfo(player?.avatar);
  const count=getProfiles().length;
@@ -8569,6 +8598,7 @@ function ccRenderProfileHub(){
  const start=tiers[idx],max=next||highest,progress=next?Math.max(0,Math.min(1,(highest-start)/(next-start))):1;
  $('ccPlayerProgressText').textContent=player?(next?highest.toLocaleString('de-DE')+' / '+next.toLocaleString('de-DE')+' Elo':'Diamant'):'1.000 Start-Elo';
  $('ccPlayerProgressFill').style.width=(player?progress*100:0).toFixed(1)+'%';
+ ccPersonalRender(id,stats);
  $('ccChangeAvatar').disabled=!player;
  $('ccDeleteCurrentProfile').disabled=!player;
  // Dieselben gespeicherten Profile sind auch ÜBER der Statistik anklickbar.
