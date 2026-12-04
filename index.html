@@ -7684,7 +7684,6 @@ function clearTacticsDrag(){
 }
 function startTacticsDrag(event){
  if(event.button!==0||tacticsDrag||!tactic||tactic.done)return;
- if(tactic.wrongAttempt)return;
  tacticsSuppressClick=false;
  const cell=event.target.closest("[data-tactics-square]");
  if(!cell||!tacticsBoard.contains(cell))return;
@@ -7806,7 +7805,6 @@ function renderTacticsBoard(focusSquare){
 }
 function tacticsClick(index){
  if(tactic.done)return;
- if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.wrongAttempt=null;tactic.selected=-1;tacticsFeedback.style.color='';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();}
  const {state,selected}=tactic;
  if(side(state.b[index])===state.t){
   tactic.selected=selected===index?-1:index;
@@ -7828,14 +7826,16 @@ function tacticsClick(index){
   chosen=choices.find(m=>uci(m).slice(-1)===promotion.trim().toLowerCase());
   if(!chosen){tacticsFeedback.textContent='Bitte q, r, b oder n wählen.';return;}
  }
- const correct=practiceKind==='brilliant'?(tactic.answers.includes(uci(chosen))?chosen:null):choices.find(move=>tactic.answers.includes(uci(move)));
+ const correct=practiceKind==='brilliant'?(!tactic.wrongAttempt&&tactic.answers.includes(uci(chosen))?chosen:null):choices.find(move=>tactic.answers.includes(uci(move)));
  if(!correct){
   if(practiceKind==='brilliant'){
    const attempted=chosen;
-   tactic.wrongAttempt=tactic.state;
+   tactic.wrongAttempt=tactic.wrongAttempt||tactic.state;
    tactic.state=apply(tactic.state,attempted);tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;
    tacticsFeedback.classList.remove('brilliant-feedback');
-   tacticsFeedback.textContent='✗ Falscher Zug – legal, aber nicht die gesuchte Kombination. Tippe auf das Brett oder auf Erneut versuchen, um einen anderen Zug zu testen.';
+   const remainingMoves=legal(tactic.state);
+   tactic.done=remainingMoves.length===0;
+   tacticsFeedback.textContent=tactic.done?'Freies Spiel beendet. Erneut versuchen oder nächste Aufgabe.':'✗ Nicht die Musterlösung. Du kannst jetzt mit beiden Farben frei weiterspielen oder Erneut versuchen wählen.';
    tacticsFeedback.style.color='#ff7777';$('tacticsReset').textContent='Erneut versuchen';$('tacticsHint').disabled=true;
    beep(220);renderTacticsBoard(index);return;
   }
@@ -7916,7 +7916,7 @@ $("brilliantMotif").addEventListener("change",event=>{
  brilliantMotif=event.target.value;
  if(practiceKind==="brilliant"){renderPracticePicker();loadTactic(nextRandomTactic(tactic?.index));}
 });
-$('tacticsReset').onclick=()=>{if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.wrongAttempt=null;tactic.selected=-1;tacticsFeedback.style.color='';tacticsFeedback.textContent='Versuche einen anderen Zug.';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();renderTacticsBoard();}else loadTactic(tactic.index);};
+$('tacticsReset').onclick=()=>{if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.wrongAttempt=null;tactic.done=false;tactic.selected=-1;tacticsFeedback.style.color='';tacticsFeedback.textContent='Versuche einen anderen Zug.';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();renderTacticsBoard();}else loadTactic(tactic.index);};
 $('tacticsNext').onclick=()=>loadTactic(nextRandomTactic(tactic.index));
 $('tacticsHint').onclick=()=>{
  if(tactic.done||practiceKind==='race')return;
