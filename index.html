@@ -1936,7 +1936,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
 <label for="onlineNickname">Name im Raum (optional)</label>
 <input id="onlineNickname" maxlength="24" autocomplete="nickname">
 <div class="profile-row" id="onlineJoinControls"><input aria-label="Einladungscode" autocomplete="off" id="onlineJoinCode" maxlength="12" placeholder="Einladungscode"/><button class="btn cyan" id="onlineJoinBtn" type="button">🔗 Beitreten</button></div>
-<button class="btn" id="ccWatchRoom" type="button">👀 Nur zuschauen (Code eingeben)</button><p class="profile-tip">Zuschauer erhalten keinen Spielerplatz und dürfen keine Züge machen. Der Gastgeber muss den Raum offen lassen.</p>
+<button class="btn" id="ccWatchRoom" type="button">📺 Clash TV · Raum live ansehen</button><section class="cc-mm-box" id="ccTvPanel"><h3>📺 Clash TV</h3><p class="profile-tip">Gespeicherte Live-Räume erneut öffnen. Ein Raumcode ist erforderlich; der Gastgeber muss online sein.</p><div id="ccTvRooms"></div><button class="btn" id="ccTvRefresh" type="button">Liste aktualisieren</button></section><p class="profile-tip">Zuschauer erhalten keinen Spielerplatz und dürfen keine Züge machen. Der Gastgeber muss den Raum offen lassen.</p>
 <button class="btn primary" id="onlineCreateRoom" type="button">Raum erstellen</button>
 <section id="ccMatchmaker" class="cc-mm-box" aria-labelledby="ccMMTitle">
   <div class="cc-mm-heading"><span class="cc-mm-badge" aria-hidden="true">🌍</span><div><h3 id="ccMMTitle">Öffentliche Gegnersuche</h3><p>Finde einen angemeldeten Spieler mit ähnlicher Elo – ohne Raumcode.</p></div></div>
@@ -2319,7 +2319,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
         <select id="boardPalette"><option value="classic">Klassisch · Grün</option><option value="ocean">Ozean · Blau</option><option value="wood">Holz · Braun</option><option value="orchid">Orchidee · Lila</option><option value="custom">Eigene Farben</option></select>
         <div class="appearance-colors"><label for="boardLight">Helle Felder <input type="color" id="boardLight" value="#f0efd5"></label><label for="boardDark">Dunkle Felder <input type="color" id="boardDark" value="#799a5a"></label></div>
         <label for="pieceTheme">Figuren</label>
-        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select>
+        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option></select>
         <button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
         <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label></section>
       </form>
@@ -5715,7 +5715,7 @@ function ccSpectatorSnapshot(){
 }
 function ccBroadcastSpectators(){if(!onlineHost)return;const spectators=[...onlineGuests].filter(g=>g.seat===-2&&g.conn.open);if(!spectators.length)return;const snapshot=ccSpectatorSnapshot();for(const guest of spectators)sendRoomMessage(guest.conn,snapshot);}
 function ccSpectatorReceive(msg){
- if(!ccSpectatorMode)return;ccSpectatorShow(msg.state==='lobby'?'Raum bereit · warte auf den Partiestart …':msg.state==='restricted'?'Dieser Nebelkrieg-Raum ist aus Fairnessgründen nicht live sichtbar.':'Live verbunden · Du schaust nur zu.');
+ if(!ccSpectatorMode)return;ccTvRemember(msg);ccSpectatorShow(msg.state==='lobby'?'Raum bereit · warte auf den Partiestart …':msg.state==='restricted'?'Dieser Nebelkrieg-Raum ist aus Fairnessgründen nicht live sichtbar.':'Live verbunden · Du schaust nur zu.');
  $('ccSpectatorGameTitle').textContent=(ONLINE_VARIANTS[msg.variant]||'Online-Schach')+' · '+(msg.room||onlineRoomCode);
  $('ccSpectatorPlayers').textContent=(msg.seats||[]).filter(Boolean).map(s=>s.name).join('  ⚔️  ')||'Warte auf Teilnehmer …';
  if(msg.state==='playing'&&msg.gameId===ccSpectatorLastId&&msg.revision===ccSpectatorLastRevision&&msg.variant!=='uno'&&msg.variant!=='four')return;
@@ -5730,7 +5730,7 @@ function ccSpectatorReceive(msg){
   $('ccSpectatorTurn').textContent=msg.four.winner!==null?'🏆 Partie beendet':'🔴 LIVE · '+(['Rot','Blau','Gelb','Grün'][msg.four.turn]||'')+' am Zug';
  }else{
   const b=msg.board||[];
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const idx=r*16+c,p=b[idx]||'.';const el=document.createElement('span');el.className='cc-spectator-square '+((r+c)%2?'dark':'light')+(side(p)===1?' white':side(p)===-1?' black':'');if(msg.lastMove&&(idx===msg.lastMove.f||idx===msg.lastMove.t))el.classList.add('last');if(p!=='.')el.textContent=glyph[p]||p;board.append(el);}
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const idx=r*16+c,p=b[idx]||'.';const el=document.createElement('span');el.className='cc-spectator-square '+((r+c)%2?'dark':'light')+(side(p)===1?' white':side(p)===-1?' black':'');if(msg.lastMove&&(idx===msg.lastMove.f||idx===msg.lastMove.t))el.classList.add('last');if(p!=='.'){const icon=document.createElement('span');icon.className='piece '+(side(p)===1?'whitepiece':'blackpiece');paintPiece(icon,p);el.append(icon);}board.append(el);}
   for(const entry of msg.moves||[]){const node=document.createElement('span');node.textContent=entry.number+(entry.player===1?'.':'…')+' '+entry.san;$('ccSpectatorMoves').append(node);}
   if(msg.variant==='uno')$('ccSpectatorTurn').textContent='🃏 UNO-Schach · '+(msg.uno?.finished?'Partie beendet':msg.turn===1?'Weiß am Zug':'Schwarz am Zug')+' · '+(msg.uno?.card||'Kartenrunde');
   else $('ccSpectatorTurn').textContent=msg.finished?'🏆 Partie beendet':msg.turn===1?'⚪ Weiß am Zug':'⚫ Schwarz am Zug';
@@ -5742,6 +5742,10 @@ function ccWatchOnlineRoom(){
  openOnlineRoom(false,code,true);
 }
 $('ccWatchRoom').onclick=ccWatchOnlineRoom;
+function ccTvRead(){try{const a=JSON.parse(localStorage.getItem('cc-tv-recent-v1')||'[]');return Array.isArray(a)?a.filter(x=>x&&/^[A-Z0-9]{6,10}$/.test(x.code)).slice(0,12):[];}catch{return [];}}
+function ccTvRender(){const box=$('ccTvRooms');box.replaceChildren();const rooms=ccTvRead();if(!rooms.length)box.textContent='Noch keine angesehenen Räume.';for(const room of rooms){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='▶ '+room.code+' · '+(room.title||'Online-Schach');b.onclick=()=>{if(onlineRoomCode||onlineConnecting){onlineStatus('Verlasse zuerst deinen aktuellen Raum.');return;}$('onlineJoinCode').value=room.code;ccWatchOnlineRoom();};box.append(b);}}
+function ccTvRemember(msg){if(msg.state!=='playing'||msg.variant==='fog'||!/^[A-Z0-9]{6,10}$/.test(onlineRoomCode))return;const code=onlineRoomCode,title=(msg.seats||[]).filter(Boolean).map(x=>String(x.name||'Spieler').slice(0,24)).join(' gegen ');const rooms=ccTvRead();if(rooms[0]?.code===code&&rooms[0]?.title===title)return;try{localStorage.setItem('cc-tv-recent-v1',JSON.stringify([{code,title},...rooms.filter(x=>x.code!==code)].slice(0,12)));}catch{}ccTvRender();}
+$('ccTvRefresh').onclick=ccTvRender;ccTvRender();
 setInterval(()=>{if(onlineHost&&onlineGameId&&[...onlineGuests].some(g=>g.seat===-2&&g.conn.open))ccBroadcastSpectators();},2000);
 $('ccStopWatching').onclick=()=>{leaveOnline();ccSpectatorHide();$('start').classList.remove('hidden');showMenuPage('play',true);};
 
@@ -8256,7 +8260,7 @@ const DRAWN_FIGURES={
 function loadAppearance(){
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(APPEARANCE_KEY)||"{}")||{};}catch(e){}
- const theme=["classic","pixel","pirate","arena"].includes(saved.theme)?saved.theme:"classic";
+ const theme=["classic","pixel","pirate","arena","ivory","royal","minimal"].includes(saved.theme)?saved.theme:"classic";
  const palette=Object.hasOwn(BOARD_PALETTES,saved.palette)?saved.palette:saved.palette==="custom"?"custom":"classic";
  const valid=color=>typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color);
  const [light,dark]=palette==="custom"&&valid(saved.light)&&valid(saved.dark)?[saved.light,saved.dark]:BOARD_PALETTES[palette]||BOARD_PALETTES.classic;
@@ -8290,6 +8294,8 @@ function applyAppearanceColors(){
  }
 }
 const PIECE_PALETTES={
+ ivory:{white:["#ffffff","#e5dfce","#292929","#aaa28e"],black:["#424242","#080808","#151515","#9a9a9a"]},
+ royal:{white:["#fff8df","#e7c56d","#63481e","#a17b32"],black:["#393052","#161126","#120e20","#e5bd63"]},
  classic:{white:["#fffdf3","#d8d2bd","#22282a","#766a51"],black:["#394344","#121818","#0d1011","#aeb7b0"]},
  pixel:{white:["#f3eacb","#c6a16c","#3d2d27","#fffbda"],black:["#413058","#201c36","#dac4f0","#aa7cf6"]},
  pirate:{white:["#fff3ce","#bf7836","#3a271f","#754322"],black:["#499a9d","#183643","#d6f2e8","#c3f2e3"]},
@@ -8319,13 +8325,13 @@ function drawDetailedPiece(ctx,theme,type,colors){
 function paintPiece(element,piece){
  const type=piece.toLowerCase(),theme=appearance.theme;
  element.textContent=glyph[piece];
- if(!PIXEL_FIGURES[type])return;
+ if(!PIXEL_FIGURES[type]||theme==="minimal")return;
  const canvas=document.createElement("canvas");canvas.width=100;canvas.height=100;
  const context=canvas.getContext?.("2d");
  if(!context||theme!=="pixel"&&typeof Path2D==="undefined")return;
  const colors=PIECE_PALETTES[theme][side(piece)===1?"white":"black"];
  if(theme==="pixel")drawPixelPiece(context,type,colors);
- else drawDetailedPiece(context,theme,type,colors);
+ else drawDetailedPiece(context,["ivory","royal"].includes(theme)?"classic":theme,type,colors);
  element.classList.add("themed-piece");
  if(theme==="pixel")element.classList.add("pixel-piece");
  canvas.setAttribute("aria-hidden","true");element.textContent="";element.append(canvas);
@@ -8365,7 +8371,7 @@ for(const [id,key] of [["boardLight","light"],["boardDark","dark"]])$(id).addEve
 });
 $("pieceTheme").addEventListener("change",event=>{
  const theme=event.target.value;
- if(!["classic","pixel","pirate","arena"].includes(theme))return;
+ if(!["classic","pixel","pirate","arena","ivory","royal","minimal"].includes(theme))return;
  appearance={...appearance,theme};saveAppearance();
 });
 $("appearanceReset").onclick=()=>{
