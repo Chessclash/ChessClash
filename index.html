@@ -2319,7 +2319,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
         <select id="boardPalette"><option value="classic">Klassisch · Grün</option><option value="ocean">Ozean · Blau</option><option value="wood">Holz · Braun</option><option value="orchid">Orchidee · Lila</option><option value="custom">Eigene Farben</option></select>
         <div class="appearance-colors"><label for="boardLight">Helle Felder <input type="color" id="boardLight" value="#f0efd5"></label><label for="boardDark">Dunkle Felder <input type="color" id="boardDark" value="#799a5a"></label></div>
         <label for="pieceTheme">Figuren</label>
-        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option></select>
+        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option><option value="custom-piece">Eigenes Design</option></select><details id="ccPieceWorkshop"><summary>🎨 Figuren-Werkstatt</summary><p class="profile-tip">Gestalte dein eigenes Figurenset. Die Brettfarben bleiben unverändert.</p><label>Figurenform<select id="ccWorkshopShape"><option value="classic">Klassisch</option><option value="pixel">Pixel</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select></label><label for="ccWorkshop_white">Weiß · Hauptfarbe</label><input type="color" id="ccWorkshop_white" value="#ffffff"><label for="ccWorkshop_whiteShade">Weiß · Schatten</label><input type="color" id="ccWorkshop_whiteShade" value="#d8d2bd"><label for="ccWorkshop_black">Schwarz · Hauptfarbe</label><input type="color" id="ccWorkshop_black" value="#394344"><label for="ccWorkshop_blackShade">Schwarz · Schatten</label><input type="color" id="ccWorkshop_blackShade" value="#121818"><label for="ccWorkshop_whiteEdge">Weiß · Umrandung</label><input type="color" id="ccWorkshop_whiteEdge" value="#22282a"><label for="ccWorkshop_blackEdge">Schwarz · Umrandung</label><input type="color" id="ccWorkshop_blackEdge" value="#0d1011"><label for="ccWorkshop_accent">Details</label><input type="color" id="ccWorkshop_accent" value="#a17b32"><button class="btn" type="button" id="ccWorkshopApply">Eigenes Design verwenden</button><button class="btn" type="button" id="ccWorkshopReset">Figurenfarben zurücksetzen</button><p id="ccWorkshopStatus" role="status"></p></details>
         <button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
         <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label></section>
       </form>
@@ -8257,14 +8257,25 @@ const DRAWN_FIGURES={
   ]
  }
 };
+function ccWorkshopValidate(value){
+ const v=value&&typeof value==='object'?value:{};
+ const defaults={"white":"#ffffff","whiteShade":"#d8d2bd","black":"#394344","blackShade":"#121818","whiteEdge":"#22282a","blackEdge":"#0d1011","accent":"#a17b32"};
+ const result={shape:['classic','pixel','pirate','arena'].includes(v.shape)?v.shape:'classic'};
+ for(const k of Object.keys(defaults))result[k]=typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k])?v[k]:defaults[k];
+ return result;
+}
+function ccWorkshopColors(v,color){return color===1?[v.white,v.whiteShade,v.whiteEdge,v.accent]:[v.black,v.blackShade,v.blackEdge,v.accent];}
+function ccWorkshopSync(){const v=ccWorkshopValidate(appearance.workshop);$('ccWorkshopShape').value=v.shape;for(const k of Object.keys(v))if(k!=='shape')$('ccWorkshop_'+k).value=v[k];}
+function ccWorkshopApply(){const v={shape:$('ccWorkshopShape').value};for(const k of ["white","whiteShade","black","blackShade","whiteEdge","blackEdge","accent"])v[k]=$('ccWorkshop_'+k).value;appearance={...appearance,theme:'custom-piece',workshop:ccWorkshopValidate(v)};saveAppearance();$('ccWorkshopStatus').textContent='Eigenes Design aktiv · auf diesem Gerät gespeichert.';}
+
 function loadAppearance(){
  let saved={};
  try{saved=JSON.parse(localStorage.getItem(APPEARANCE_KEY)||"{}")||{};}catch(e){}
- const theme=["classic","pixel","pirate","arena","ivory","royal","minimal"].includes(saved.theme)?saved.theme:"classic";
+ const theme=["classic","pixel","pirate","arena","ivory","royal","minimal","custom-piece"].includes(saved.theme)?saved.theme:"classic";
  const palette=Object.hasOwn(BOARD_PALETTES,saved.palette)?saved.palette:saved.palette==="custom"?"custom":"classic";
  const valid=color=>typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color);
  const [light,dark]=palette==="custom"&&valid(saved.light)&&valid(saved.dark)?[saved.light,saved.dark]:BOARD_PALETTES[palette]||BOARD_PALETTES.classic;
- return {palette,theme,light,dark};
+ return {palette,theme,light,dark,workshop:ccWorkshopValidate(saved.workshop)};
 }
 let appearance=loadAppearance();
 /* Remove previously selected unlockable arena styling without touching user-made themes. */
@@ -8323,13 +8334,13 @@ function drawDetailedPiece(ctx,theme,type,colors){
  ctx.strokeStyle=accent;ctx.lineWidth=3.2;ctx.stroke(new Path2D(detail));
 }
 function paintPiece(element,piece){
- const type=piece.toLowerCase(),theme=appearance.theme;
+ const type=piece.toLowerCase(),custom=appearance.theme==="custom-piece",workshop=ccWorkshopValidate(appearance.workshop),theme=custom?workshop.shape:appearance.theme;
  element.textContent=glyph[piece];
  if(!PIXEL_FIGURES[type]||theme==="minimal")return;
  const canvas=document.createElement("canvas");canvas.width=100;canvas.height=100;
  const context=canvas.getContext?.("2d");
  if(!context||theme!=="pixel"&&typeof Path2D==="undefined")return;
- const colors=PIECE_PALETTES[theme][side(piece)===1?"white":"black"];
+ const colors=custom?ccWorkshopColors(workshop,side(piece)):PIECE_PALETTES[theme][side(piece)===1?"white":"black"];
  if(theme==="pixel")drawPixelPiece(context,type,colors);
  else drawDetailedPiece(context,["ivory","royal"].includes(theme)?"classic":theme,type,colors);
  element.classList.add("themed-piece");
@@ -8338,7 +8349,7 @@ function paintPiece(element,piece){
 }
 function renderAppearance(){
  $("boardPalette").value=appearance.palette;$("boardLight").value=appearance.light;
- $("boardDark").value=appearance.dark;$("pieceTheme").value=appearance.theme;
+ $("boardDark").value=appearance.dark;$("pieceTheme").value=appearance.theme;ccWorkshopSync();
  const board=$("appearanceBoard"),state=parseFen(FEN),cells=document.createDocumentFragment();
  for(let row=0;row<8;row++)for(let col=0;col<8;col++){
   const square=row*16+col,piece=state.b[square],cell=document.createElement("div");
@@ -8371,11 +8382,14 @@ for(const [id,key] of [["boardLight","light"],["boardDark","dark"]])$(id).addEve
 });
 $("pieceTheme").addEventListener("change",event=>{
  const theme=event.target.value;
- if(!["classic","pixel","pirate","arena","ivory","royal","minimal"].includes(theme))return;
+ if(!["classic","pixel","pirate","arena","ivory","royal","minimal","custom-piece"].includes(theme))return;
  appearance={...appearance,theme};saveAppearance();
 });
+for(const id of ["ccWorkshopShape","ccWorkshop_white","ccWorkshop_whiteShade","ccWorkshop_black","ccWorkshop_blackShade","ccWorkshop_whiteEdge","ccWorkshop_blackEdge","ccWorkshop_accent"])$(id).addEventListener("change",ccWorkshopApply);
+$("ccWorkshopApply").onclick=ccWorkshopApply;
+$("ccWorkshopReset").onclick=()=>{appearance={...appearance,workshop:ccWorkshopValidate(null),theme:"custom-piece"};saveAppearance();$("ccWorkshopStatus").textContent="Figurenfarben zurückgesetzt. Brettfarben unverändert.";};
 $("appearanceReset").onclick=()=>{
- const [light,dark]=BOARD_PALETTES.classic;appearance={palette:"classic",theme:"classic",light,dark};saveAppearance();
+ const [light,dark]=BOARD_PALETTES.classic;appearance={...appearance,palette:"classic",theme:"classic",light,dark};saveAppearance();
 };
 applyAppearanceColors();
 
