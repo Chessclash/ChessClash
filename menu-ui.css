@@ -162,3 +162,36 @@ body.cc-in-subpage .cc-organized-menu{margin:4px 0 8px!important;gap:0!important
 #ccPieceWorkshop input[type=color]{min-width:44px;min-height:44px}
 @media(max-width:700px){.cc-organized-menu{gap:10px!important}.cc-organized-menu .cc-switch-btn{min-height:62px!important}.cc-organized-menu .cc-menu-category{padding:12px!important}.cc-organized-menu .cc-menu-category .btn{padding:11px!important;min-height:70px!important}.cc-organized-menu .cc-menu-category .btn strong{font-size:.87rem}.cc-quick-action{min-height:88px}.cc-quick-action>span{font-size:1.5rem}}
 @media(max-width:400px){.cc-organized-menu .cc-menu-category .btn{min-height:60px!important}.cc-organized-menu .cc-menu-switcher{gap:5px!important}}
+
+/* Arena Studio v34: visual-only redesign */
+#menuHome .arena-hero{min-height:350px;border:1px solid #7998dc80;border-radius:28px;background:radial-gradient(ellipse at 82% 35%,#6854b866,transparent 58%),linear-gradient(125deg,#101e39 5%,#243b69 65%,#18294e);box-shadow:0 20px 50px #02061380,inset 0 1px 0 #ffffff25}
+#menuHome .arena-hero::before{opacity:.12;background:repeating-linear-gradient(135deg,transparent 0 39px,#a6e4fe44 40px,transparent 41px 80px)}
+#menuHome .arena-hero::after{height:3px}
+#menuHome .arena-hero .logo{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.065em}
+#menuHome .arena-hero-copy .btn.primary{min-height:58px;padding:14px 32px;border-radius:14px;font-size:1.08rem;font-weight:900;box-shadow:0 5px 0 #173c36,0 12px 25px #02061355}
+#menuHome .arena-hero-lead{margin-bottom:22px}
+.cc-organized-menu .cc-menu-switcher{padding:6px;border-radius:22px;background:#0d192e;border:1px solid #7899c43b}
+.cc-organized-menu .cc-switch-btn{border:1px solid transparent!important;box-shadow:none;background:transparent!important;min-height:66px!important}
+.cc-organized-menu .cc-switch-btn[aria-pressed=true]{border-color:#f7d17c80!important;background:linear-gradient(145deg,#344d7b,#26365e)!important;box-shadow:inset 0 -3px #f7d17c}
+.cc-organized-menu .cc-menu-category{border-color:#7899c44d!important;box-shadow:0 12px 32px #02061340}
+.cc-organized-menu .cc-menu-category .btn{position:relative;padding:17px 30px 17px 16px!important;min-height:92px!important;transition:transform .15s,background .15s,border-color .15s}
+.cc-organized-menu .cc-menu-category .btn::after{content:'›';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#a6e4fe;font-size:1.4rem}
+.cc-quick-action{position:relative;overflow:hidden;text-align:center;border-color:#7899c477;min-height:124px;transition:transform .15s,border-color .15s}
+.cc-quick-action>span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff12;margin-bottom:4px}
+.cc-quick-action>strong{font-size:1rem}
+.cc-quick-action>small{font-size:.77rem}
+.cc-home-player{border-radius:20px!important;padding:18px!important;box-shadow:0 10px 24px #02061340}
+.menu-content .cc-feature-card,.menu-content .arena-card{border-radius:20px;box-shadow:0 8px 26px #02061340}
+.menu-content .choice{min-height:48px;border-radius:12px}
+.cc-profile-hero{box-shadow:0 18px 45px #02061380,inset 0 1px #ffffff40!important}
+#ccPersonalExtras{display:grid;gap:12px}
+#ccPersonalExtras[hidden]{display:none}
+#ccPersonalExtras>h3{margin:8px 0 0;padding-top:14px}
+#ccMuseumList,#ccRadarList,#ccPersonalStrengths,#ccPersonalBrilliants{padding:14px;border:1px solid #7899c43b;border-radius:14px;background:#101e394d}
+#ccBrilliantLab{padding:12px;border:1px solid #7899c455;border-radius:16px;margin-block:12px;background:#101e394d}
+#ccBrilliantLab.hidden{display:none}
+#ccBrilliantLab .tactics-actions .btn{min-height:48px;border-radius:12px}
+.cc-header-tools .btn{border-radius:12px;min-height:44px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cc-quick-action:hover,.cc-organized-menu .cc-menu-category .btn:hover{transform:translateY(-2px)}}
+@media(max-width:700px){#menuHome .arena-hero{min-height:270px;border-radius:22px;padding:22px 18px}#menuHome .arena-hero .logo{font-size:clamp(2.8rem,11vw,4.4rem)}#menuHome .arena-hero-copy .btn.primary{min-height:50px;padding:12px 20px}.cc-organized-menu .cc-menu-switcher{padding:4px;gap:4px!important;border-radius:17px}.cc-organized-menu .cc-switch-btn{min-height:62px!important}.cc-organized-menu .cc-menu-category .btn{min-height:76px!important;padding:12px 24px 12px 10px!important}.cc-organized-menu .cc-menu-category .btn::after{right:7px}.cc-quick-action{min-height:105px}.cc-quick-action>span{width:36px;height:36px}.cc-header-tools .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.cc-quick-action,.cc-organized-menu .cc-menu-category .btn{transition:none!important}}
