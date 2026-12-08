@@ -195,3 +195,18 @@ body.cc-in-subpage .cc-organized-menu{margin:4px 0 8px!important;gap:0!important
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.cc-quick-action:hover,.cc-organized-menu .cc-menu-category .btn:hover{transform:translateY(-2px)}}
 @media(max-width:700px){#menuHome .arena-hero{min-height:270px;border-radius:22px;padding:22px 18px}#menuHome .arena-hero .logo{font-size:clamp(2.8rem,11vw,4.4rem)}#menuHome .arena-hero-copy .btn.primary{min-height:50px;padding:12px 20px}.cc-organized-menu .cc-menu-switcher{padding:4px;gap:4px!important;border-radius:17px}.cc-organized-menu .cc-switch-btn{min-height:62px!important}.cc-organized-menu .cc-menu-category .btn{min-height:76px!important;padding:12px 24px 12px 10px!important}.cc-organized-menu .cc-menu-category .btn::after{right:7px}.cc-quick-action{min-height:105px}.cc-quick-action>span{width:36px;height:36px}.cc-header-tools .btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.cc-quick-action,.cc-organized-menu .cc-menu-category .btn{transition:none!important}}
+
+/* Chess Clash 2.0 — consistent responsive surfaces */
+.cc-coach-plan{padding:18px;border:1px solid #7899c477;border-radius:20px;background:linear-gradient(135deg,#243b69,#192e53);margin-bottom:18px}
+.cc-coach-plan h3{margin-top:0;color:#a6e4fe}
+.cc-coach-plan .btn{min-height:44px}
+#menuPractice .practice-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+#menuPractice .practice-choice{padding:18px;border-radius:16px;text-align:left;min-height:96px}
+#menuPractice .practice-choice strong{display:block;margin-bottom:6px}
+#menuProfiles .cc-profile-surface{padding:clamp(12px,2.5vw,24px)}
+.cc-organized-menu .cc-menu-category-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#ccSoundWorkshopRows .profile-row{flex-wrap:wrap;gap:8px;margin-block:8px}
+#ccSoundWorkshopRows select{max-width:100%;min-height:44px}
+#ccMMRange{font-variant-numeric:tabular-nums;font-weight:700}
+#board .square:focus-visible,#tacticsBoard .square:focus-visible{outline:3px solid #a6e4fe;outline-offset:-3px}
+@media(max-width:600px){#menuPractice .practice-choice{min-height:78px;padding:12px}.cc-coach-plan{padding:12px}.cc-coach-plan .btn{width:100%}}
