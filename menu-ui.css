@@ -131,3 +131,34 @@ body.cc-in-subpage .cc-organized-menu{margin:4px 0 8px!important;gap:0!important
  .cc-quick-intro span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.cc-switch-btn,.cc-quick-action{transition:none!important}}
+
+/* Royal interface refresh — presentation only, no game state or board overrides. */
+.cc-organized-menu{gap:16px!important;margin:18px 0 24px!important}
+.cc-menu-heading-row .cc-menu-heading{font-size:clamp(1.45rem,3vw,2rem);font-weight:900;letter-spacing:-.045em}
+.cc-menu-eyebrow{letter-spacing:.18em;color:#a6e4fe}
+.cc-organized-menu .cc-menu-switcher{gap:10px!important}
+.cc-organized-menu .cc-switch-btn{border-radius:16px!important;min-height:70px!important;background:linear-gradient(155deg,#23365e,#152440)!important;border-color:#7899c455!important;box-shadow:0 4px 12px #02061344,inset 0 1px 0 #ffffff15}
+.cc-organized-menu .cc-switch-btn[aria-pressed="true"]{background:linear-gradient(145deg,#3b5f9a,#25385e)!important;box-shadow:inset 0 -3px 0 #f7d17c,0 6px 18px #09112680}
+.cc-organized-menu .cc-menu-category{border-radius:22px;padding:20px!important;background:linear-gradient(145deg,#192e53,#101e39)!important}
+.cc-menu-category-intro{margin-bottom:16px}
+.cc-menu-category-intro h3{font-size:1.2rem!important}
+.cc-organized-menu .cc-menu-category-actions{gap:12px!important}
+.cc-organized-menu .cc-menu-category .btn{min-height:86px!important;border-radius:16px!important;padding:15px!important;background:linear-gradient(145deg,#263f69,#1b3055)!important;box-shadow:0 3px 0 #0b1936,inset 0 1px 0 #ffffff15!important}
+.cc-organized-menu .cc-menu-category .btn strong{font-size:1rem}
+.cc-organized-menu .cc-menu-category .btn small{line-height:1.45}
+.cc-quick-actions{gap:12px}
+.cc-quick-action{border-radius:18px;min-height:110px;background:linear-gradient(145deg,#244675,#172e57);box-shadow:0 5px 0 #0c1932,0 9px 22px #03092155}
+.cc-quick-primary{background:linear-gradient(145deg,#335a63,#204b54);border-color:#9cda93}
+.cc-quick-action>span{font-size:1.9rem}
+.menu-content>h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.035em}
+.menu-content .arena-card,.menu-content .cc-profile-surface{border-radius:20px;box-shadow:0 8px 24px #02061335}
+#ccPersonalExtras>h3{margin-top:24px;padding-top:16px;border-top:1px solid #7899c455}
+#ccPersonalExtras>h3:first-child{margin-top:0;padding-top:0;border-top:0}
+#ccMuseumList,#ccRadarList,#ccPersonalBrilliants{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#ccMuseumList .btn,#ccRadarList .btn,#ccPersonalBrilliants .btn{white-space:normal;text-align:left;overflow-wrap:anywhere}
+#ccBrilliantLab .tactics-actions{display:flex;flex-wrap:wrap;gap:8px}
+#ccBrilliantLab .tactics-actions .btn{flex:1 1 135px;min-height:44px;white-space:normal}
+#ccBrilliantLab input,#ccPieceWorkshop select{max-width:100%;min-width:0}
+#ccPieceWorkshop input[type=color]{min-width:44px;min-height:44px}
+@media(max-width:700px){.cc-organized-menu{gap:10px!important}.cc-organized-menu .cc-switch-btn{min-height:62px!important}.cc-organized-menu .cc-menu-category{padding:12px!important}.cc-organized-menu .cc-menu-category .btn{padding:11px!important;min-height:70px!important}.cc-organized-menu .cc-menu-category .btn strong{font-size:.87rem}.cc-quick-action{min-height:88px}.cc-quick-action>span{font-size:1.5rem}}
+@media(max-width:400px){.cc-organized-menu .cc-menu-category .btn{min-height:60px!important}.cc-organized-menu .cc-menu-switcher{gap:5px!important}}
