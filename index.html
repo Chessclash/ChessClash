@@ -1939,10 +1939,10 @@ body.cc-installed-app #ccInstallApp{display:none!important}
 <button class="btn" id="ccWatchRoom" type="button">📺 Clash TV · Raum live ansehen</button><section class="cc-mm-box" id="ccTvPanel"><h3>📺 Clash TV</h3><p class="profile-tip">Gespeicherte Live-Räume erneut öffnen. Ein Raumcode ist erforderlich; der Gastgeber muss online sein.</p><div id="ccTvRooms"></div><button class="btn" id="ccTvRefresh" type="button">Liste aktualisieren</button></section><p class="profile-tip">Zuschauer erhalten keinen Spielerplatz und dürfen keine Züge machen. Der Gastgeber muss den Raum offen lassen.</p>
 <button class="btn primary" id="onlineCreateRoom" type="button">Raum erstellen</button>
 <section id="ccMatchmaker" class="cc-mm-box" aria-labelledby="ccMMTitle">
-  <div class="cc-mm-heading"><span class="cc-mm-badge" aria-hidden="true">🌍</span><div><h3 id="ccMMTitle">Öffentliche Gegnersuche</h3><p>Finde einen angemeldeten Spieler mit ähnlicher Elo – ohne Raumcode.</p></div></div>
+  <div class="cc-mm-heading"><span class="cc-mm-badge" aria-hidden="true">🌍</span><div><h3 id="ccMMTitle">Automatische Spielersuche</h3><p>Finde einen angemeldeten Spieler mit ähnlicher Elo – ohne Raumcode.</p></div></div>
   <div class="cc-mm-meter"><span class="cc-mm-orb" aria-hidden="true"></span><span id="ccMMMode">Spielmodus und Zeitkontrolle werden aus deiner Auswahl übernommen.</span></div>
   <p id="ccMMStatus" role="status" aria-live="polite">Zum Suchen bitte mit deinem Online-Konto anmelden.</p>
-  <div class="cc-mm-actions"><button class="btn primary" id="ccMMFind" type="button">🌍 Gegner finden</button><button class="btn cc-mm-cancel hidden" id="ccMMCancel" type="button">✕ Suche abbrechen</button><span id="ccMMClock" aria-live="off"></span></div>
+  <div class="cc-mm-actions"><button class="btn primary" id="ccMMFind" type="button">🌍 Gegner finden</button><button class="btn cc-mm-cancel hidden" id="ccMMCancel" type="button">✕ Suche abbrechen</button><span id="ccMMClock" aria-live="off"></span><span id="ccMMRange" aria-live="off"></span></div>
   <button type="button" class="btn cc-mm-cloud-link" data-menu-link="cloud">☁️ Online-Konto einrichten / anmelden</button>
   <p class="cc-mm-hint">Voraussetzung: Firebase-Online-Konto und Firestore-Regeln aus der neuen ZIP. Zunächst für Zwei-Spieler-Modi; Vier-Spieler-Schach, Teamchaos und Nebelkrieg bleiben über private Räume spielbar.</p>
 </section>
@@ -2321,7 +2321,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
         <label for="pieceTheme">Figuren</label>
         <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option><option value="custom-piece">Eigenes Design</option></select><details id="ccPieceWorkshop"><summary>🎨 Figuren-Werkstatt</summary><p class="profile-tip">Gestalte dein eigenes Figurenset. Die Brettfarben bleiben unverändert.</p><label>Figurenform<select id="ccWorkshopShape"><option value="classic">Klassisch</option><option value="pixel">Pixel</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select></label><label for="ccWorkshop_white">Weiß · Hauptfarbe</label><input type="color" id="ccWorkshop_white" value="#ffffff"><label for="ccWorkshop_whiteShade">Weiß · Schatten</label><input type="color" id="ccWorkshop_whiteShade" value="#d8d2bd"><label for="ccWorkshop_black">Schwarz · Hauptfarbe</label><input type="color" id="ccWorkshop_black" value="#394344"><label for="ccWorkshop_blackShade">Schwarz · Schatten</label><input type="color" id="ccWorkshop_blackShade" value="#121818"><label for="ccWorkshop_whiteEdge">Weiß · Umrandung</label><input type="color" id="ccWorkshop_whiteEdge" value="#22282a"><label for="ccWorkshop_blackEdge">Schwarz · Umrandung</label><input type="color" id="ccWorkshop_blackEdge" value="#0d1011"><label for="ccWorkshop_accent">Details</label><input type="color" id="ccWorkshop_accent" value="#a17b32"><button class="btn" type="button" id="ccWorkshopApply">Eigenes Design verwenden</button><button class="btn" type="button" id="ccWorkshopReset">Figurenfarben zurücksetzen</button><p id="ccWorkshopStatus" role="status"></p></details>
         <button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
-        <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label></section>
+        <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details></section>
       </form>
       <div><h3>Brettvorschau</h3><div id="appearanceBoard" class="board" role="img" aria-label="Vorschau der Brettfarben und Figuren"></div></div>
     </div>
@@ -4110,6 +4110,18 @@ const MOVE_SOUND_PATTERNS={
  check:[{at:0,duration:.105,from:440,to:440,gain:.105,wave:"triangle"},{at:.085,duration:.16,from:587,to:587,gain:.095,wave:"sine"}],
  mate:[{at:0,duration:.13,from:392,to:392,gain:.11,wave:"triangle"},{at:.105,duration:.16,from:523,to:523,gain:.09,wave:"triangle"},{at:.23,duration:.27,from:659,to:659,gain:.085,wave:"sine"}]
 };
+const ccSoundKinds={place:'Zug',capture:'Schlagen',check:'Schach',mate:'Schachmatt'};
+const ccSoundStyles={classic:'Original',soft:'Sanft',arcade:'Arcade',royal:'Royal',silent:'Stumm'};
+let ccSoundPrefs={};try{ccSoundPrefs=JSON.parse(localStorage.getItem('cc-sound-workshop-v1')||'{}')||{};}catch{}
+function ccSoundPattern(base,style){
+ if(style==='silent')return [];
+ if(style==='soft')return base.map(t=>({...t,wave:'sine',gain:t.gain*.65,from:t.from*.85,to:t.to*.85}));
+ if(style==='arcade')return base.map(t=>({...t,wave:'square',gain:t.gain*.35,from:t.from*1.5,to:t.to*1.5}));
+ if(style==='royal')return base.flatMap(t=>[{...t,wave:'triangle'},{...t,from:t.from*1.5,to:t.to*1.5,gain:t.gain*.25,wave:'sine'}]);
+ return base;
+}
+function ccSoundWorkshopInit(){const host=$('ccSoundWorkshopRows');for(const [kind,label] of Object.entries(ccSoundKinds)){const row=document.createElement('div');row.className='profile-row';const lab=document.createElement('label');lab.textContent=label;const select=document.createElement('select');select.setAttribute('aria-label',label+' Sound');for(const [key,name] of Object.entries(ccSoundStyles)){const o=document.createElement('option');o.value=key;o.textContent=name;select.append(o);}select.value=Object.hasOwn(ccSoundStyles,ccSoundPrefs[kind])?ccSoundPrefs[kind]:'classic';select.onchange=()=>{ccSoundPrefs[kind]=select.value;try{localStorage.setItem('cc-sound-workshop-v1',JSON.stringify(ccSoundPrefs));}catch{}};const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='▶ Hörprobe';b.onclick=()=>{if(!sound){$('ccSoundWorkshopStatus').textContent='Bitte zuerst Sound einschalten.';return;}$('ccSoundWorkshopStatus').textContent=label+' · '+ccSoundStyles[select.value];playMoveSound(kind);};lab.append(select);row.append(lab,b);host.append(row);}}
+
 let moveAudioContext=null,onlineMoveSound=null;
 function getMoveAudioContext(){
  const Audio=window.AudioContext||window.webkitAudioContext;
@@ -4126,7 +4138,7 @@ function playMoveSound(kind){
  if(!ctx)return;
  const now=ctx.currentTime;
  try{
-  for(const tone of MOVE_SOUND_PATTERNS[kind]){
+  for(const tone of ccSoundPattern(MOVE_SOUND_PATTERNS[kind],ccSoundPrefs[kind])){
    const start=now+tone.at,end=start+tone.duration;
    const oscillator=ctx.createOscillator(),volume=ctx.createGain();
    oscillator.type=tone.wave;
@@ -9055,6 +9067,7 @@ function toggleGameSound(){
  else window.speechSynthesis?.cancel?.();
 }
 renderSoundSettings();
+ccSoundWorkshopInit();
 // Monotonic real-time clock: works even after browser tab suspension.
 setInterval(()=>{if(!clockActive)return;syncClock();renderClocks();},100);
 setInterval(()=>{if(mode==='online'&&onlineHost&&onlineGameId&&clockActive){syncClock();broadcastOnline({type:'clock',gameId:onlineGameId,remaining},true);}},750);
@@ -11169,7 +11182,7 @@ function ccMMUi(){
  $('ccMMFind').classList.toggle('hidden',active);
  $('ccMMCancel').classList.toggle('hidden',!active);
  $('ccMMFind').disabled=active;
- if(!active){$('ccMMClock').textContent='';ccMMInfo();}
+ if(!active){$('ccMMClock').textContent='';$('ccMMRange').textContent='';ccMMInfo();}
 }
 function ccMMClearHandles(){
  if(ccMM.stopwatch){clearInterval(ccMM.stopwatch);ccMM.stopwatch=null;}
@@ -11192,12 +11205,13 @@ async function ccMMCancel(announcement='Gegnersuche abgebrochen.',closeRoom=true
  await ccMMDeleteTicket(ticket);
 }
 function ccMMTicketRef(uid){return ccCloud.firestore.doc(ccCloud.db,CC_MM_COLLECTION,uid);}
+function ccMMRatingRange(elapsed){return Math.min(750,200+Math.floor(Math.max(0,elapsed)/20000)*100);}
 function ccMMCompatible(candidate,elapsed){
  if(!candidate||candidate.status!=='waiting'||candidate.ownerUid===ccCloudUser?.uid||candidate.variant!==ccMM.variant||candidate.clock!==ccMM.clock)return false;
  const now=Date.now();
  if(!Number.isFinite(candidate.expiresAt)||candidate.expiresAt<now+5000||!Number.isFinite(candidate.createdAt)||candidate.createdAt>now+30000)return false;
  if(!/^[A-Z0-9]{6,10}$/.test(candidate.roomCode||''))return false;
- const maxDiff=Math.min(750,200+Math.floor(elapsed/20000)*100);
+ const maxDiff=ccMMRatingRange(elapsed);
  return Math.abs(Number(candidate.rating)-ccMM.rating)<=maxDiff;
 }
 async function ccMMClaimCandidates(run,onlyOlder=false){
@@ -11319,10 +11333,10 @@ async function ccMMBegin(){
  try{if(!ccCloud)await ccCloudInit();}catch(e){ccMMStatus('Firebase noch nicht eingerichtet: '+e.message);return;}
  ccMM.run++;const run=ccMM.run;
  ccMM.phase='searching';ccMM.variant=playVariant;ccMM.clock=playVariant==='uno'?0:Number($('timeMode').value);
- ccMM.rating=myOnlineRatings()[ccMM.clock>0?'blitz':'standard'];
+ ccMM.rating=ratingOf(loadElo(),localId(),ccMM.clock>0&&ccMM.clock<=120?'bullet':ccMM.clock>0?'blitz':'standard');
  ccMM.createdAt=0;ccMM.startedAt=Date.now();ccMM.claimedBy=null;ccMMUi();ccMMInfo();
  ccMMStatus('🔎 Suche nach Spielern mit ähnlicher Elo …');
- ccMM.stopwatch=setInterval(()=>{if(run===ccMM.run&&ccMM.phase!=='idle')$('ccMMClock').textContent=Math.floor((Date.now()-ccMM.startedAt)/1000)+' s';},1000);
+ ccMM.stopwatch=setInterval(()=>{if(run===ccMM.run&&ccMM.phase!=='idle'){const elapsed=Date.now()-ccMM.startedAt;$('ccMMClock').textContent=Math.floor(elapsed/1000)+' s';$('ccMMRange').textContent='Elo '+ccMM.rating+' · ±'+ccMMRatingRange(elapsed);}},1000);
  try{
   const match=await ccMMClaimCandidates(run,false);
   if(run!==ccMM.run)return;
