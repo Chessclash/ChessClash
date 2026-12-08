@@ -4473,8 +4473,8 @@ function beginHeldPiece(event){
  skipHeldClick=false;
  const cell=event.target.closest("[data-board-square]");
  if(!cell?.dataset.dragPiece||!heldBoard.contains(cell))return;
- heldPiece={id:event.pointerId,cell,x:event.clientX,y:event.clientY,ghost:null};
- cell.setPointerCapture?.(event.pointerId);
+ heldPiece={id:event.pointerId,cell,square:cell.dataset.boardSquare,piece:cell.dataset.dragPiece,x:event.clientX,y:event.clientY,ghost:null};
+ heldBoard.setPointerCapture?.(event.pointerId);
 }
 function moveHeldPiece(event){
  const drag=heldPiece;
@@ -4507,8 +4507,11 @@ heldBoard.addEventListener("pointerdown",beginHeldPiece);
 heldBoard.addEventListener("pointermove",moveHeldPiece);
 heldBoard.addEventListener("pointerup",finishHeldPiece);
 heldBoard.addEventListener("pointercancel",event=>{if(heldPiece?.id===event.pointerId)removeHeldPiece();});
+heldBoard.addEventListener("lostpointercapture",event=>{if(heldPiece?.id===event.pointerId)removeHeldPiece();});
 function renderBoard(){
- removeHeldPiece();$("board").classList.remove("dragging-targets");
+ const held=heldPiece;
+ if(held&&(feedPly!==null||claimed||statusOf(history).over||current().b[Number(held.square)]!==held.piece||current().fog))removeHeldPiece();
+ $("board").classList.remove("dragging-targets");
  if(feedPly!==null){renderRecordedBoard($("board"),history[feedPly],records[feedPly-1]);return;}
  if(mode==='hotseat'&&fogHandoff&&history.at(-1).fog&&!claimed&&!statusOf(history).over){
   const board=$('board'),tiles=document.createDocumentFragment();
@@ -4553,7 +4556,7 @@ function renderBoard(){
   cell.ondragend=()=>{premoveDrag=null;clearDragTargets(board);};
   cell.oncontextmenu=e=>e.preventDefault();
   cell.dataset.sq=String(i);
-  board.append(cell);}renderArrows();}
+  board.append(cell);}if(heldPiece){const drag=heldPiece;const source=board.querySelector(`[data-board-square="${drag.square}"]`);if(!source||source.dataset.dragPiece!==drag.piece){removeHeldPiece();}else{drag.cell=source;if(drag.ghost){let blocked=false;source.ondragstart({preventDefault(){blocked=true;},dataTransfer:{setData(){}}});if(blocked)removeHeldPiece();else source.classList.add("live-drag-source");}}}renderArrows();}
 function shownName(color){if(endgameSession&&mode==="hotseat")return color===humanColor?"Spieler 1":"Spieler 2";const state=history.at(-1);if(state.team)return teamTurnName(state,color);if(mode==='online')return onlineSeatName(color);if(mode==='bot'&&color===botColor)return botLabel(activeBot);const id=color===1?activeWhiteId:activeBlackId;return id?profileName(id):(color===1?'Weiß':'Schwarz');}
 function renderChat(){
  const chat=$("chat"),previousScroll=chat.scrollTop,canReview=canReviewFeed();
