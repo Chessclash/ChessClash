@@ -5065,6 +5065,8 @@ function endBoardAnnotation(event){
  renderArrows();
 }
 $("board").addEventListener("contextmenu",event=>event.preventDefault());
+// Left click clears only manual board annotations, before normal piece selection.
+$("board").addEventListener("pointerdown",event=>{if(event.button===0&&event.target.closest(".square"))clearArrows();},true);
 $("board").addEventListener("pointerdown",beginBoardAnnotation);
 $("board").addEventListener("pointermove",previewBoardAnnotation);
 $("board").addEventListener("pointerup",endBoardAnnotation);
