@@ -1784,7 +1784,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
 }
 @media(max-width:370px){.cc-navigation-trail{gap:5px}.cc-navigation-back{padding:7px!important}.cc-navigation-home{font-size:.72rem!important}}
 </style>
-<link rel="stylesheet" href="./menu-ui.css?v=34">
+<link rel="stylesheet" href="./menu-ui.css?v=40">
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2186,7 +2186,7 @@ body.cc-installed-app #ccInstallApp{display:none!important}
    <div id="ccTournamentBracket" class="cc-bracket" aria-live="polite"></div>
   </section>
   <section id="menuPractice" data-menu-panel="practice" class="menu-content" aria-labelledby="menuPracticeTitle" hidden>
-    <h2 id="menuPracticeTitle" tabindex="-1">Üben</h2>
+    <h2 id="menuPracticeTitle" tabindex="-1">Üben</h2><section class="arena-card cc-coach-plan"><h3>🎯 Dein persönlicher Trainingsplan</h3><p id="ccCoachPlanText" role="status"></p><button class="btn primary" type="button" id="ccCoachPlanStart">Empfohlenes Training starten</button></section>
     <div class="practice-choices">
       <button class="choice practice-choice" type="button" data-menu-link="puzzle-rush"><strong>🧩 Puzzle Rush</strong><span>3 Minuten · 3 Leben · möglichst viele Aufgaben lösen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="tactics"><strong>♟️ Taktik</strong><span>Löse Mattaufgaben und Springergabeln.</span></button>
@@ -3351,6 +3351,7 @@ function searchCatBot(state,moves,maxMs=420,maxDepth=CHESS_BOTS.cat.depth){
  return bestMove;
 }
 function botChoice(s,moves=legal(s)){if(!moves.length)return null;
+ if(!s.fog&&!s.atomic&&!s.team&&!s.bingo&&!s.floor&&!s.bets&&!s.dice&&s.swapRights===undefined){const mate=moves.find(m=>{const next=apply(s,m);return check(next)&&!legal(next).length;});if(mate)return mate;}
  if(s.bingo){const win=moves.find(move=>bingoAfterMove(s,apply(s,move),move).bingo.winner===s.t);if(win)return win;}
  if(activeBot===CHESS_BOTS.cat){
   const bookMove=!endgameSession&&records.length<14?chooseBookMove(records.map(record=>record.uci).join(' '),moves,activeBot,s):null;
@@ -3617,7 +3618,7 @@ $('ccDeleteTypeName').addEventListener('keydown',e=>{if(e.key==='Enter'&&ccDelet
 $('ccDeleteConfirm').onclick=()=>void ccConfirmDeleteProfile();
 $('ccDeleteProfileDialog').addEventListener('click',e=>{if(e.target===$('ccDeleteProfileDialog'))ccCloseDeleteProfile();});
 
-const CC_PROFILE_EXPORT_KEYS=[PROFILE_KEY,PROFILE_SELECTED_KEY,MATCH_PROFILE_KEY,MATCH_STORAGE_KEY,'chess-clash-elo-v1','chess-clash-friends-v1','chess-clash-tournaments-v1'];
+const CC_PROFILE_EXPORT_KEYS=[PROFILE_KEY,PROFILE_SELECTED_KEY,MATCH_PROFILE_KEY,MATCH_STORAGE_KEY,'chess-clash-elo-v1','chess-clash-friends-v1','chess-clash-tournaments-v1','cc-sound-workshop-v1','cc-tv-recent-v1'];
 function ccDownloadProfileBackup(){
  const files={};for(const key of CC_PROFILE_EXPORT_KEYS){const value=ccStorageRead(key);if(value!==null)files[key]=value;}
  files[PROFILE_KEY]=JSON.stringify(getProfiles());files[PROFILE_SELECTED_KEY]=$('profileSelect').value||ccSelectedInMemory||'';
@@ -8556,7 +8557,17 @@ ccRushUpdate();
 
 const menuPanels=[...document.querySelectorAll('[data-menu-panel]')];
 const menuButtons=[...document.querySelectorAll('[data-menu-page]')];
+function ccCoachPlan(matches,id){
+ const phases=[{sum:0,n:0},{sum:0,n:0},{sum:0,n:0}];
+ for(const m of matches){if(m.whiteId!==id&&m.blackId!==id)continue;const data=m.personalPhases?.[m.whiteId===id?'1':'-1'];for(let i=0;i<3;i++){const p=data?.[i];if(Number.isFinite(p?.sum)&&Number.isFinite(p?.n)&&p.n>0){phases[i].sum+=p.sum;phases[i].n+=p.n;}}}
+ const names=['Eröffnung','Mittelspiel','Endspiel'],pages=['openings','tactics','endgames'];
+ const ranked=phases.map((p,i)=>({...p,i,accuracy:p.n?p.sum/p.n:null})).filter(p=>p.n>=10).sort((a,b)=>a.accuracy-b.accuracy);
+ const weak=ranked[0];return weak?{page:pages[weak.i],message:names[weak.i]+' · '+Math.round(weak.accuracy)+' % geschätzte Genauigkeit aus '+weak.n+' Zügen. Übe diesen Bereich zuerst.'}:{page:'tactics',message:'Noch zu wenige analysierte Züge. Starte mit Taktik und analysiere danach eine Partie.'};
+}
+function ccCoachRender(){const id=$('profileSelect').value,plan=ccCoachPlan(getProfileMatches(),id);$('ccCoachPlanText').textContent=plan.message;$('ccCoachPlanStart').onclick=()=>showMenuPage(plan.page,true);}
+
 function showMenuPage(page,moveFocus=false){
+ if(page==="practice")ccCoachRender();
  $("returnFromMatchOpening").classList.add("hidden");
  hideWinSplash();
  if(page==="settings")renderAppearance();
@@ -11217,7 +11228,7 @@ function ccMMCompatible(candidate,elapsed){
  if(!Number.isFinite(candidate.expiresAt)||candidate.expiresAt<now+5000||!Number.isFinite(candidate.createdAt)||candidate.createdAt>now+30000)return false;
  if(!/^[A-Z0-9]{6,10}$/.test(candidate.roomCode||''))return false;
  const maxDiff=ccMMRatingRange(elapsed);
- return Math.abs(Number(candidate.rating)-ccMM.rating)<=maxDiff;
+ return Number.isFinite(candidate.rating)&&candidate.rating>=0&&candidate.rating<=10000&&Math.abs(candidate.rating-ccMM.rating)<=maxDiff;
 }
 async function ccMMClaimCandidates(run,onlyOlder=false){
  if(run!==ccMM.run||!ccCloudUser)return null;
