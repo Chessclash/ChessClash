@@ -4954,7 +4954,7 @@ $('analysisFirst').onclick=()=>showAnalysisPly(0);$('analysisPrev').onclick=()=>
 
 // ─── Brettzeichnungen: beliebig viele farbige Pfeile und Kreismarkierungen ───
 let arrows=[],arrowPointer=null;
-function clearArrows(){arrows=[];arrowPointer=null;const old=$('board')?.querySelector('.arrow-layer');if(old)old.remove();}
+function clearArrows(){arrows=[];arrowPointer=null;$('board')?.querySelectorAll('.arrow-layer').forEach(layer=>layer.remove());}
 function arrowColor(e){return e.shiftKey?'#ed494f':e.ctrlKey?'#2684df':e.altKey?'#27b376':'#f39b29';}
 function isBoardFlipped(state){return !state.team&&(state.fog&&mode==='hotseat'?localFogColor(history.at(-1))===-1:humanColor===-1);}
 function boardPoint(i){let r=i>>4,f=i&7;if(isBoardFlipped(current())){r=7-r;f=7-f;}return {x:f*100+50,y:r*100+50};}
@@ -5066,7 +5066,10 @@ function endBoardAnnotation(event){
 }
 $("board").addEventListener("contextmenu",event=>event.preventDefault());
 // Left click clears only manual board annotations, before normal piece selection.
-$("board").addEventListener("pointerdown",event=>{if(event.button===0&&event.target.closest(".square"))clearArrows();},true);
+function ccClearManualOnLeft(event){if(event.button===0)clearArrows();}
+$("board").addEventListener("pointerdown",ccClearManualOnLeft,true);
+$("board").addEventListener("mousedown",ccClearManualOnLeft,true);
+$("board").addEventListener("click",ccClearManualOnLeft,true);
 $("board").addEventListener("pointerdown",beginBoardAnnotation);
 $("board").addEventListener("pointermove",previewBoardAnnotation);
 $("board").addEventListener("pointerup",endBoardAnnotation);
