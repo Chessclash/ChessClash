@@ -2251,11 +2251,25 @@ body.cc-installed-app #ccInstallApp{display:none!important}
           <button type="button" class="btn" id="tacticsReset">Neu versuchen</button>
           <button type="button" class="btn primary" id="tacticsNext">Nächste Aufgabe</button>
         </div>
+        <div id="ccBrilliantReview" class="hidden">
+          <div class="tactics-actions">
+            <button type="button" class="btn" id="ccReviewOpen">Warum war der Zug brillant?</button>
+            <button type="button" class="btn" id="ccReviewRetry">Aufgabe noch mal spielen</button>
+          </div>
+          <div id="ccReviewSteps" class="hidden">
+            <p id="ccReviewExplanation" role="status"></p>
+            <div class="tactics-actions">
+              <button type="button" class="btn" id="ccReviewBack">← Zug</button>
+              <button type="button" class="btn" id="ccReviewForward">Nächster Zug →</button>
+              <button type="button" class="btn" id="ccReviewClose">Zur Aufgabe</button>
+            </div>
+          </div>
+        </div>
         <div id="ccBrilliantLab" class="hidden">
  <div class="tactics-actions"><button class="btn" id="ccCreateCombo" type="button">💎 Brilliant Move Creator</button><button class="btn" id="ccWhatIf" type="button">🔀 Was wäre wenn?</button><button class="btn" id="ccGenius" type="button">🧠 Genie-Modus</button></div>
  <div id="ccComboEditor" class="hidden"><label>Startstellung (FEN)<input id="ccComboFen"></label><label>Lösung (UCI-Züge, z. B. e2e4 e7e5)<input id="ccComboMoves"></label><button class="btn" id="ccComboShare" type="button">Herausforderung erstellen</button><input id="ccComboLink" readonly aria-label="Herausforderungslink"></div>
  <div id="ccWhatIfTools" class="hidden"><button class="btn" id="ccWhatBack" type="button">Zug zurück</button><button class="btn" id="ccWhatEnd" type="button">Analyse beenden</button><p id="ccWhatScore"></p></div>
- <div class="tactics-actions"><button class="btn" type="button" id="ccDuelStart">⚔️ Brilliant Duell</button><button class="btn" type="button" id="ccMarathonStart">🔥 Brilliant Marathon</button></div><label>Duell-Link / Ergebnis<input id="ccDuelLink" readonly onclick="this.select()"></label><p class="profile-tip">Duell: fünf identische Aufgaben per Link, Ergebnisse selbst teilen. Kein Live-Match.</p><p id="ccGeniusStatus" role="status"></p><p id="ccComboStatus" role="status"></p>
+ <div class="tactics-actions"><button class="btn" type="button" id="ccDuelStart">⚔️ Brilliant Duell</button><button class="btn" type="button" id="ccMarathonStart">🔥 Brilliant Marathon</button></div><label>Duell-Link / Ergebnis<input id="ccDuelLink" readonly onclick="this.select()"></label><p class="profile-tip">Duell: fünf identische Aufgaben per Link, Ergebnisse selbst teilen. Kein Live-Match.</p><p id="ccGeniusStatus" role="status"></p><button class="btn hidden" id="ccDuelRematch" type="button">⚔️ Revanche mit neuen Aufgaben</button><p id="ccComboStatus" role="status"></p>
  </div>
  <label id="brilliantMotifFilter" class="hidden" for="brilliantMotif">Art der Übung<select id="brilliantMotif"><option value="mixed">Gemischt</option><option value="rook">Turmopfer</option><option value="queen">Damenopfer</option><option value="historical">Nur Stellungen aus echten Partien</option></select></label>
         <p id="historicalPuzzleSource" class="profile-tip hidden"><a id="historicalPuzzleLink" target="_blank" rel="noopener"></a></p>
@@ -7720,7 +7734,7 @@ function clearTacticsDrag(){
  tacticsDrag=null;
 }
 function startTacticsDrag(event){
- if(event.button!==0||tacticsDrag||!tactic||tactic.done)return;
+ if(event.button!==0||tacticsDrag||!tactic||tactic.done||ccReviewFrames)return;
  tacticsSuppressClick=false;
  const cell=event.target.closest("[data-tactics-square]");
  if(!cell||!tacticsBoard.contains(cell))return;
@@ -7805,7 +7819,9 @@ function renderTacticsHintArrow(from,to,color,ink='#1689cf'){
  overlay.append(line,tip);tacticsBoard.append(overlay);
 }
 function renderTacticsBoard(focusSquare){
- const {state,color,selected,hint,hintTarget,done}=tactic;
+ const frame=ccReviewFrames?.[ccReviewStep];
+ const view=frame?{...tactic,...frame,selected:-1,hint:-1,hintTarget:-1,done:true}:tactic;
+ const {state,color,selected,hint,hintTarget,done,lastMove}=view;
  const targets=selected<0?[]:legal(state).filter(move=>move.f===selected);
  const cells=document.createDocumentFragment();
  for(let r=0;r<8;r++){
@@ -7819,8 +7835,8 @@ function renderTacticsBoard(focusSquare){
    cell.setAttribute('aria-label',sq(index)+(piece==='.'?', leer':', '+(side(piece)===1?'Weiß ':'Schwarz ')+tacticsPieceNames[piece.toLowerCase()]));
    if(index===selected)cell.classList.add('selected');
    if(index===hint)cell.classList.add('tactics-hint');if(index===hintTarget)cell.classList.add('tactics-hint-target');
-   if(tactic.brilliantMark?.includes(index))cell.classList.add('brilliant-marked');
-   if(practiceKind==='brilliant'&&tactic.lastMove?.includes(index)){cell.style.boxShadow='inset 0 0 0 5px #f4c542';cell.style.backgroundColor=index===tactic.lastMove[0]?'#e7c65a':'#f5d875';cell.setAttribute('aria-label',cell.getAttribute('aria-label')+(index===tactic.lastMove[0]?', Startfeld des letzten Zuges':', Zielfeld des letzten Zuges'));}
+   if(!frame&&tactic.brilliantMark?.includes(index))cell.classList.add('brilliant-marked');
+   if(practiceKind==='brilliant'&&lastMove?.includes(index)){cell.style.boxShadow='inset 0 0 0 5px #f4c542';cell.style.backgroundColor=index===lastMove[0]?'#e7c65a':'#f5d875';cell.setAttribute('aria-label',cell.getAttribute('aria-label')+(index===lastMove[0]?', Startfeld des letzten Zuges':', Zielfeld des letzten Zuges'));}
    if(targets.some(move=>move.t===index))cell.classList.add(piece==='.'?'target':'capture');
    if(piece!=='.'){
     const icon=document.createElement('span');
@@ -7840,14 +7856,85 @@ function renderTacticsBoard(focusSquare){
   }
  }
  tacticsBoard.replaceChildren(cells);
- if(practiceKind==='brilliant'&&tactic.lastMove&&hintTarget<0)renderTacticsHintArrow(...tactic.lastMove,color,'#d98216');
+ if(practiceKind==='brilliant'&&lastMove&&hintTarget<0)renderTacticsHintArrow(...lastMove,color,'#d98216');
  renderTacticsHintArrow(hint,hintTarget,color);
  if(focusSquare!==undefined)tacticsBoard.querySelector('[data-tactics-square="'+focusSquare+'"]')?.focus({preventScroll:true});
 }
 
 let ccLabMode='',ccLabHistory=[],ccLabOriginal=null,ccGeniusRun=0,ccGeniusBest=0,ccGeniusPool=[],ccSharedLine=null,ccSharedStep=0;
 try{ccGeniusBest=Number(localStorage.getItem('cc-genius-best-v1'))||0;}catch{}
-function ccLabReset(){ccLabMode='';ccLabHistory=[];ccLabOriginal=null;ccSharedLine=null;$('ccWhatIfTools').classList.add('hidden');$('ccComboEditor').classList.add('hidden');$('ccGeniusStatus').textContent='';}
+let ccReviewFrames=null,ccReviewStep=0;
+function ccReviewLine(puzzle){
+ const frames=[{state:parseFen(puzzle.fen),lastMove:null}];
+ function add(move){
+  const before=frames.at(-1).state;
+  const state=apply(before,move);
+  frames.push({state,lastMove:[move.f,move.t],label:notation(before,move)});
+ }
+ const state=frames[0].state;
+ if(puzzle.line){
+  let line=puzzle.line;
+  while(line){
+   const [key,branch]=Object.entries(line)[0];
+   add(legal(frames.at(-1).state).find(move=>uci(move)===key));
+   if(!branch)break;
+   add(legal(frames.at(-1).state).find(move=>uci(move)===branch.reply));
+   line=branch.next;
+  }
+ }else{
+  const move=legal(state).find(candidate=>uci(candidate)===puzzle.move);
+  add(move);
+  if(puzzle.reply){
+   add(legal(frames.at(-1).state).find(candidate=>uci(candidate)===puzzle.reply));
+   add(legal(frames.at(-1).state).find(candidate=>uci(candidate)===puzzle.finish));
+  }else if(puzzle.length>1){
+   const branches=tacticsMateBranches(state,move);
+   const branch=puzzle.accept?branches.find(candidate=>uci(candidate.reply)===puzzle.accept):branches.sort((a,b)=>a.mates.length-b.mates.length)[0];
+   add(branch.reply);
+   add(branch.mates[0]);
+  }
+ }
+ return frames;
+}
+function ccReviewRender(){
+ const frame=ccReviewFrames[ccReviewStep];
+ const last=ccReviewFrames.at(-1);
+ const first=ccReviewFrames[1], reply=ccReviewFrames[2];
+ const captured=reply?.lastMove[1]===first.lastMove[1];
+ const mate=last.label.endsWith('#');
+ const reason=tactic.puzzle.reply?'Die Springergabel gewinnt den Turm.':mate
+  ?(captured?'Nach der Annahme des Opfers folgt das Matt mit ':'Die Kombination endet mit ')+last.label+'.'
+  :'Die gespeicherte Lösung beginnt mit '+first.label+'.';
+ $('ccReviewExplanation').textContent=reason+' '+(ccReviewStep?ccReviewStep+'/'+(ccReviewFrames.length-1)+' · '+frame.label:'Ausgangsstellung');
+ $('ccReviewBack').disabled=ccReviewStep===0;
+ $('ccReviewForward').disabled=frame===last;
+ renderTacticsBoard();
+}
+function ccReviewClose(){
+ ccReviewFrames=null;
+ $('ccReviewSteps').classList.add('hidden');
+}
+function ccReviewShow(retry){
+ $('ccBrilliantReview').classList.remove('hidden');
+ $('ccReviewRetry').classList.toggle('hidden',!retry);
+}
+$('ccReviewOpen').onclick=()=>{
+ if(!ccReviewFrames){
+  ccReviewFrames=ccReviewLine(tactic.puzzle);
+  ccReviewStep=0;
+ }
+ cancelTacticAdvance();
+ clearTacticsDrag();
+ if(tactic.done&&!tactic.wrongAttempt&&ccLabMode==='genius')tacticsFeedback.textContent='Aufgabe gelöst. Mit „Nächste Aufgabe“ geht es weiter.';
+ else if(tactic.done&&!tactic.wrongAttempt&&!tactic.marathonEnded)tacticsFeedback.textContent='Aufgabe gelöst.';
+ $('ccReviewSteps').classList.remove('hidden');
+ ccReviewRender();
+};
+$('ccReviewBack').onclick=()=>{ccReviewStep--;ccReviewRender();};
+$('ccReviewForward').onclick=()=>{ccReviewStep++;ccReviewRender();};
+$('ccReviewClose').onclick=()=>{ccReviewClose();renderTacticsBoard();$('ccReviewOpen').focus();};
+$('ccReviewRetry').onclick=()=>loadTactic(tactic.index);
+function ccLabReset(){$('ccDuelRematch').classList.add('hidden');ccReviewClose();$('ccBrilliantReview').classList.add('hidden');ccLabMode='';ccLabHistory=[];ccLabOriginal=null;ccSharedLine=null;$('ccWhatIfTools').classList.add('hidden');$('ccComboEditor').classList.add('hidden');$('ccGeniusStatus').textContent='';}
 function ccLabScore(){const score=reviewScore(tactic.state);$('ccWhatScore').textContent='Lokale Stellungsbewertung (Weiß): '+(score/100).toFixed(2)+' · '+ccLabHistory.length+' Testzüge. Keine Stockfish-Tiefenanalyse.';}
 function ccLabPlay(move){
  if(ccLabMode==='whatif'){tactic.lastMove=[move.f,move.t];ccLabHistory.push(tactic.state);tactic.state=apply(tactic.state,move);tactic.selected=-1;tactic.done=!legal(tactic.state).length;ccLabScore();renderTacticsBoard();return true;}
@@ -7858,23 +7945,38 @@ function ccLabPlay(move){
   tactic.done=ccSharedStep===ccSharedLine.length;tacticsFeedback.textContent=tactic.done?'Herausforderung gelöst!':'Richtig! Spiele weiter.';renderTacticsBoard();return true;
  }return false;
 }
-let ccRunType='genius',ccRunIds=[],ccRunStart=0,ccRunErrors=0;
+let ccRunType='genius',ccRunIds=[],ccRunStart=0,ccRunElapsed=0,ccRunErrors=0;
 function ccRunKey(){return 'cc-brilliant-marathon-v1:'+($('profileSelect')?.value||'guest');}
 function ccRunBest(){try{return Number(localStorage.getItem(ccRunKey()))||0;}catch{return 0;}}
 function ccDuelIds(){return PRACTICE_PUZZLES.flatMap((p,i)=>p.accept?[i]:[]);}
 function ccValidDuel(ids,allowed){return Array.isArray(ids)&&ids.length===5&&new Set(ids).size===5&&ids.every(i=>Number.isInteger(i)&&allowed.includes(i));}
-function ccRunStartWith(type,ids){ccRunType=type;ccRunIds=ids.slice();ccGeniusPool=ids.slice();ccGeniusRun=0;ccRunErrors=0;ccRunStart=Date.now();$('ccDuelLink').value='';ccGeniusNext();}
-function ccRunShare(result){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('ccduel',JSON.stringify({ids:ccRunIds,...(result?{score:ccGeniusRun,errors:ccRunErrors,seconds:Math.round((Date.now()-ccRunStart)/1000)}:{})}));$('ccDuelLink').value=url.href;}
-$('ccDuelStart').onclick=()=>{const ids=ccDuelIds();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}if(ids.length<5)return;ccRunStartWith('duel',ids.slice(0,5));ccRunShare(false);};
+function ccRunStartWith(type,ids){ccRunType=type;ccRunIds=ids.slice();ccGeniusPool=ids.slice();ccGeniusRun=0;ccRunErrors=0;ccRunElapsed=0;$('ccDuelLink').value='';ccGeniusNext();}
+function ccRunShare(result){const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('ccduel',JSON.stringify({ids:ccRunIds,...(result?{score:ccGeniusRun,errors:ccRunErrors,seconds:Math.round(ccRunElapsed/1000)}:{})}));$('ccDuelLink').value=url.href;}
+function ccStartDuel(exclude=[]){
+ const ids=ccDuelIds().filter(id=>!exclude.includes(id));
+ if(ids.length<5)return;
+ for(let i=ids.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [ids[i],ids[j]]=[ids[j],ids[i]];
+ }
+ $('ccComboStatus').textContent='';
+ ccRunStartWith('duel',ids.slice(0,5));
+ ccRunShare(false);
+}
+$('ccDuelStart').onclick=()=>ccStartDuel();
+$('ccDuelRematch').onclick=()=>ccStartDuel(ccRunIds);
 $('ccMarathonStart').onclick=()=>ccRunStartWith('marathon',practiceIndices('brilliant').sort((a,b)=>PRACTICE_PUZZLES[a].length-PRACTICE_PUZZLES[b].length));
 function ccOpenDuel(){const raw=new URLSearchParams(location.search).get('ccduel');if(!raw||raw.length>2000)return;try{const d=JSON.parse(raw);if(!ccValidDuel(d.ids,ccDuelIds()))return;showMenuPage('brilliant');ccRunStartWith('duel',d.ids);ccRunShare(false);if(Number.isInteger(d.score)&&d.score>=0&&d.score<=5)$('ccComboStatus').textContent='Freundesergebnis (nicht verifiziert): '+d.score+'/5 · Fehler: '+(Number.isInteger(d.errors)?d.errors:'–')+' · Sekunden: '+(Number.isInteger(d.seconds)?d.seconds:'–');}catch{}}
 window.addEventListener('load',ccOpenDuel);
 
-function ccGeniusNext(){if(!ccGeniusPool.length){$('ccGeniusStatus').textContent='Runde beendet · '+ccGeniusRun+'/'+ccRunIds.length+' gelöst · Fehler: '+ccRunErrors;if(ccRunType==='duel')ccRunShare(true);return;}const id=ccGeniusPool.shift();loadTactic(id);ccLabMode='genius';$('ccGeniusStatus').textContent=({genius:'Genie-Modus',duel:'Brilliant Duell',marathon:'Brilliant Marathon'}[ccRunType])+' · Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest+' · Matt in '+tactic.puzzle.length;}
+function ccGeniusNext(){if(!ccGeniusPool.length){ccReviewClose();ccReviewShow(true);renderTacticsBoard();$('ccGeniusStatus').textContent='Runde beendet · '+ccGeniusRun+'/'+ccRunIds.length+' gelöst · Fehler: '+ccRunErrors;if(ccRunType==='duel'){
+  ccRunShare(true);
+  $('ccDuelRematch').classList.remove('hidden');
+ }ccLabMode='';return;}const id=ccGeniusPool.shift();loadTactic(id);ccRunStart=Date.now();ccLabMode='genius';$('ccGeniusStatus').textContent=({genius:'Genie-Modus',duel:'Brilliant Duell',marathon:'Brilliant Marathon'}[ccRunType])+' · Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest+' · Matt in '+tactic.puzzle.length;}
 $('ccCreateCombo').onclick=()=>{$('ccComboEditor').classList.toggle('hidden');$('ccComboFen').value=ccSfFen(tactic.state);};
 function ccValidateCombo(fen,moves){let st=parseFen(fen);if(!moves.length||moves.length>40||moves.length%2===0)throw Error('Bitte eine Lösung mit ungerader Anzahl Halbzüge eingeben.');for(const u of moves){const m=legal(st).find(x=>uci(x)===u);if(!m)throw Error('Illegaler Zug: '+u);st=apply(st,m);}return st;}
 $('ccComboShare').onclick=()=>{try{const fen=$('ccComboFen').value.trim(),moves=$('ccComboMoves').value.trim().toLowerCase().split(/\s+/);ccValidateCombo(fen,moves);const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('cccombo',JSON.stringify({fen,moves}));$('ccComboLink').value=url.href;$('ccComboStatus').textContent='Legale Kombination erstellt. Link kopieren und teilen. Brillanz nicht automatisch geprüft.';navigator.clipboard?.writeText(url.href).catch(()=>{});}catch(e){$('ccComboStatus').textContent=e.message;}};
-$('ccWhatIf').onclick=()=>{if(ccLabMode==='whatif')return;ccLabOriginal={...tactic};ccLabMode='whatif';ccLabHistory=[];tactic.done=false;tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;$('ccWhatIfTools').classList.remove('hidden');tacticsFeedback.textContent='Freie Analyse: beide Farben spielen.';ccLabScore();renderTacticsBoard();};
+$('ccWhatIf').onclick=()=>{if(ccLabMode==='whatif')return;ccReviewClose();$('ccBrilliantReview').classList.add('hidden');ccLabOriginal={...tactic};ccLabMode='whatif';ccLabHistory=[];tactic.done=false;tactic.selected=-1;tactic.hint=-1;tactic.hintTarget=-1;$('ccWhatIfTools').classList.remove('hidden');tacticsFeedback.textContent='Freie Analyse: beide Farben spielen.';ccLabScore();renderTacticsBoard();};
 $('ccWhatBack').onclick=()=>{if(ccLabHistory.length){tactic.state=ccLabHistory.pop();tactic.lastMove=null;tactic.done=false;tactic.selected=-1;ccLabScore();renderTacticsBoard();}};
 $('ccWhatEnd').onclick=()=>{if(ccLabOriginal){tactic=ccLabOriginal;ccLabOriginal=null;ccLabMode='';$('ccWhatIfTools').classList.add('hidden');tacticsFeedback.textContent='Zurück zur Aufgabe.';renderTacticsProgress();renderTacticsBoard();}};
 $('ccGenius').onclick=()=>ccRunStartWith('genius',practiceIndices('brilliant').sort((a,b)=>PRACTICE_PUZZLES[a].length-PRACTICE_PUZZLES[b].length));
@@ -7882,7 +7984,7 @@ function ccOpenShared(){const raw=new URLSearchParams(location.search).get('ccco
 window.addEventListener('load',ccOpenShared);
 
 function tacticsClick(index){
- if(tactic.done)return;
+ if(tactic.done||ccReviewFrames)return;
  const {state,selected}=tactic;
  if(side(state.b[index])===state.t){
   tactic.selected=selected===index?-1:index;
@@ -7908,7 +8010,7 @@ function tacticsClick(index){
  const correct=practiceKind==='brilliant'?(!tactic.wrongAttempt&&tactic.answers.includes(uci(chosen))?chosen:null):choices.find(move=>tactic.answers.includes(uci(move)));
  if(!correct){
   if(practiceKind==='brilliant'){
-   if(ccLabMode==='genius'&&!tactic.wrongAttempt){ccRunErrors++;if(ccRunType==='marathon'){cancelTacticAdvance();tactic.done=true;tacticsFeedback.textContent='Marathon beendet · '+ccGeniusRun+' gelöst · Rekord: '+ccRunBest();renderTacticsBoard();ccLabMode='';return;}}
+   if(ccLabMode==='genius'&&!tactic.wrongAttempt){ccRunErrors++;if(ccRunType==='marathon'){cancelTacticAdvance();tactic.done=true;tactic.marathonEnded=true;ccReviewShow(true);tacticsFeedback.textContent='Marathon beendet · '+ccGeniusRun+' gelöst · Rekord: '+ccRunBest();renderTacticsBoard();ccLabMode='';return;}}
    const attempted=chosen;
    tactic.wrongAttempt=tactic.wrongAttempt||tactic.state;
    tactic.lastMove=[attempted.f,attempted.t];
@@ -7918,6 +8020,7 @@ function tacticsClick(index){
    tactic.done=remainingMoves.length===0;
    tacticsFeedback.textContent=tactic.done?'Freies Spiel beendet. Erneut versuchen oder nächste Aufgabe.':'✗ Nicht die Musterlösung. Du kannst jetzt mit beiden Farben frei weiterspielen oder Erneut versuchen wählen.';
    tacticsFeedback.style.color='#ff7777';$('tacticsReset').textContent='Erneut versuchen';$('tacticsHint').disabled=true;
+   if(ccLabMode==='')ccReviewShow(true);
    beep(220);renderTacticsBoard(index);return;
   }
   beep(220);
@@ -7955,11 +8058,11 @@ function playTacticMove(move){
    tacticsSolved.add(tactic.index);
    try{localStorage.setItem(tacticsStorageKey,JSON.stringify([...tacticsSolved]));}catch(e){}
   }
-  if(ccLabMode==='genius'){ccGeniusRun++;if(ccRunType==='marathon'&&ccGeniusRun>ccRunBest())try{localStorage.setItem(ccRunKey(),String(ccGeniusRun));}catch{}ccGeniusBest=Math.max(ccGeniusBest,ccGeniusRun);try{localStorage.setItem('cc-genius-best-v1',String(ccGeniusBest));}catch{}$('ccGeniusStatus').textContent='Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest;}
+  if(ccLabMode==='genius'){ccRunElapsed+=Date.now()-ccRunStart;ccGeniusRun++;if(ccRunType==='marathon'&&ccGeniusRun>ccRunBest())try{localStorage.setItem(ccRunKey(),String(ccGeniusRun));}catch{}ccGeniusBest=Math.max(ccGeniusBest,ccGeniusRun);try{localStorage.setItem('cc-genius-best-v1',String(ccGeniusBest));}catch{}$('ccGeniusStatus').textContent='Gelöst: '+ccGeniusRun+' · Rekord: '+ccGeniusBest;}
   beep(880);
   tacticsFeedback.classList.remove('brilliant-feedback');
   tacticsFeedback.textContent=puzzle.reply?'Geschafft!':'Aufgabe gelöst!';
-  if(practiceKind==='brilliant'){tacticsFeedback.textContent='✓ Aufgabe gelöst! Die nächste Aufgabe startet in 4 Sekunden.';tacticsFeedback.classList.add('brilliant-feedback');}
+  if(practiceKind==='brilliant'){ccReviewShow(ccLabMode!=='genius');tacticsFeedback.textContent='✓ Aufgabe gelöst! Die nächste Aufgabe startet in 4 Sekunden.';tacticsFeedback.classList.add('brilliant-feedback');}
   else if(puzzle.accept)showWinSplash('Schachmatt','practice');
   else if(puzzle.reply)showMateSplash('GESCHAFFT!');
   else showMateSplash();
@@ -8000,7 +8103,7 @@ $("brilliantMotif").addEventListener("change",event=>{
  brilliantMotif=event.target.value;
  if(practiceKind==="brilliant"){renderPracticePicker();loadTactic(nextRandomTactic(tactic?.index));}
 });
-$('tacticsReset').onclick=()=>{if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.lastMove=null;tactic.wrongAttempt=null;tactic.done=false;tactic.selected=-1;tacticsFeedback.style.color='';tacticsFeedback.textContent='Versuche einen anderen Zug.';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();renderTacticsBoard();}else loadTactic(tactic.index);};
+$('tacticsReset').onclick=()=>{ccReviewClose();$('ccBrilliantReview').classList.add('hidden');if(ccLabMode==='genius'&&!tactic.wrongAttempt){if(tactic.done){ccReviewShow(false);$('ccGeniusStatus').textContent='Weiter mit „Nächste Aufgabe“.';}renderTacticsBoard();return;}if(tactic.wrongAttempt){tactic.state=tactic.wrongAttempt;tactic.lastMove=null;tactic.wrongAttempt=null;tactic.done=false;tactic.selected=-1;tacticsFeedback.style.color='';tacticsFeedback.textContent='Versuche einen anderen Zug.';$('tacticsReset').textContent='Neu versuchen';renderTacticsProgress();renderTacticsBoard();}else loadTactic(tactic.index);};
 $('tacticsNext').onclick=()=>{if(ccLabMode==='genius'){if(tactic.done&&!tactic.wrongAttempt)ccGeniusNext();else $('ccGeniusStatus').textContent='Löse zuerst diese Aufgabe.';}else loadTactic(nextRandomTactic(tactic.index));};
 $('tacticsHint').onclick=()=>{
  if(tactic.done||practiceKind==='race')return;
