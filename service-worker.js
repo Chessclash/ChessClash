@@ -1,5 +1,5 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v43-duel-museum-20261208';
+const VERSION='chess-clash-shell-v44-pwa-icons-20261209';
 // The Firebase configuration changes independently of app releases. Never cache it:
 // a stale null config otherwise disables online features after the owner sets Firebase up.
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./icon-192.png','./icon-512.png'];
@@ -46,7 +46,7 @@ self.addEventListener('push',event=>{
  const raw=data.data||data;
  const title=String(raw.title||'Chess Clash ♟️').slice(0,60);
  const body=String(raw.body||'Du hast eine neue Einladung.').slice(0,170);
- event.waitUntil(self.registration.showNotification(title,{body,tag:'chess-clash-social',icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',data:{url:'./index.html'}}));
+ event.waitUntil(self.registration.showNotification(title,{body,tag:'chess-clash-social',icon:'./icon-192.png',badge:'./icon-192.png',data:{url:'./index.html'}}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
