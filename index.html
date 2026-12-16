@@ -1914,6 +1914,33 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 @keyframes ccGeniusSpark{0%{scale:.85;filter:brightness(1.9);box-shadow:0 0 44px #f7de8d}65%{scale:1.04}100%{scale:1;filter:brightness(1)}}@keyframes ccGeniusWave{0%{box-shadow:0 0 0 0 #7ae9ffb0}100%{box-shadow:0 0 0 18px #7ae9ff00}}@keyframes ccGeniusBounce{0%{transform:translateY(-28px) rotate(-35deg)}55%{transform:translateY(6px) rotate(12deg)}100%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.arena-piece-hero,.cc-review-genius,.cc-review-genius-icon{animation:none!important}}
 </style>
+<style>
+/* Settings categories: one visible panel, all existing setting IDs retained. */
+#menuSettings .cc-settings-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+#menuSettings .cc-settings-category{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:76px;padding:8px 5px;background:#1a2b47;color:#bbcadc;border:1px solid #536e92;border-radius:12px;font-size:.81rem;font-weight:750;line-height:1.2;text-align:center;overflow-wrap:anywhere;transition:background .16s,border-color .16s}
+#menuSettings .cc-settings-category-icon{font-size:1.5rem;line-height:1.1;color:#e3c88a}
+#menuSettings .cc-settings-category.active{border-color:#e9c777;background:linear-gradient(145deg,#334b70,#24334e);color:#fff4d8;box-shadow:inset 0 -3px #e8c879,0 4px 12px #0003}
+#menuSettings .cc-settings-category:focus-visible{outline:2px solid #8ceaf5;outline-offset:3px}
+#menuSettings .cc-settings-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px}
+#menuSettings .cc-settings-layout.cc-settings-single{grid-template-columns:minmax(0,1fr)}
+#menuSettings .cc-settings-card{width:100%;min-width:0}
+#menuSettings .cc-settings-panel{display:grid;gap:9px;min-width:0}
+#menuSettings .cc-settings-panel[hidden],#menuSettings .cc-settings-preview[hidden],#menuSettings #ccSettingsDotPreview[hidden]{display:none!important}
+#menuSettings .cc-settings-panel h3{margin:0 0 7px;font-size:1.15rem;color:#ffe4a3}
+#menuSettings .cc-settings-panel label{margin-top:5px}
+#menuSettings .cc-settings-panel output{float:right;color:#c4e6f4}
+#menuSettings .cc-settings-panel input[type="range"]{width:100%;accent-color:#77dce6}
+#menuSettings .cc-settings-preview{min-width:0;align-self:start;max-width:420px;justify-self:center;width:100%}
+#menuSettings .cc-settings-preview #appearanceBoard{width:100%;max-width:100%;aspect-ratio:1}
+#menuSettings .cc-settings-reset{margin-top:18px;padding:10px 12px;border:1px solid #ffffff25;border-radius:10px;color:#c5d0e0}
+#menuSettings .cc-settings-reset summary{cursor:pointer;font-size:.88rem;font-weight:700}
+#menuSettings .cc-settings-reset-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#menuSettings #appearanceReset{margin:0}
+@media(max-width:850px){#menuSettings .cc-settings-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){#menuSettings .cc-settings-layout{grid-template-columns:minmax(0,1fr)}#menuSettings .cc-settings-preview{max-width:340px}#menuSettings .cc-settings-category{min-height:66px}}
+@media(max-width:370px){#menuSettings .cc-settings-category{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){#menuSettings .cc-settings-category{transition:none}}
+</style>
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2467,37 +2494,47 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
   </section>
   <section id="menuSettings" data-menu-panel="settings" class="menu-content" aria-labelledby="menuSettingsTitle" hidden>
     <h2 id="menuSettingsTitle" tabindex="-1">Einstellungen</h2>
-    <div class="appearance-layout">
-      <form class="arena-card appearance-controls">
-        <label for="boardPalette">Brettfarben</label>
+    <nav class="cc-settings-categories" aria-label="Einstellungskategorien">
+      <button type="button" class="cc-settings-category active" data-cc-setting="board" aria-pressed="true" aria-controls="ccSetting_board"><span class="cc-settings-category-icon" aria-hidden="true">▦</span><span>Brett &amp; Arena</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="pieces" aria-pressed="false" aria-controls="ccSetting_pieces"><span class="cc-settings-category-icon" aria-hidden="true">♞</span><span>Figuren</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="controls" aria-pressed="false" aria-controls="ccSetting_controls"><span class="cc-settings-category-icon" aria-hidden="true">↔</span><span>Steuerung</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="marks" aria-pressed="false" aria-controls="ccSetting_marks"><span class="cc-settings-category-icon" aria-hidden="true">↗</span><span>Markierungen</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="motion" aria-pressed="false" aria-controls="ccSetting_motion"><span class="cc-settings-category-icon" aria-hidden="true">✦</span><span>Animationen</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="sound" aria-pressed="false" aria-controls="ccSetting_sound"><span class="cc-settings-category-icon" aria-hidden="true">♫</span><span>Sounds</span></button>
+    </nav>
+    <div class="appearance-layout cc-settings-layout">
+      <form class="arena-card appearance-controls cc-settings-card" id="ccSettingsForm">
+        <section class="cc-settings-panel" id="ccSetting_board" data-cc-setting-panel="board" aria-labelledby="ccSettingTitle_board"><h3 id="ccSettingTitle_board">Brett &amp; Arena</h3>
+<label for="boardPalette">Brettfarben</label>
         <select id="boardPalette"><option value="classic">Klassisch · Grün</option><option value="ocean">Ozean · Blau</option><option value="wood">Holz · Braun</option><option value="orchid">Orchidee · Lila</option><option value="custom">Eigene Farben</option></select>
-        <div class="appearance-colors"><label for="boardLight">Helle Felder <input type="color" id="boardLight" value="#f0efd5"></label><label for="boardDark">Dunkle Felder <input type="color" id="boardDark" value="#799a5a"></label></div>
-        <label for="pieceTheme">Figuren</label>
+        <div class="appearance-colors"><label for="boardLight">Helle Felder <input type="color" id="boardLight" value="#f0efd5"></label><label for="boardDark">Dunkle Felder <input type="color" id="boardDark" value="#799a5a"></label></div><label for="ccFrameStyle">Brettrahmen</label><select id="ccFrameStyle"><option value="classic">Original</option><option value="gold">Gold</option><option value="neon">Neon</option><option value="wood">Holz</option><option value="custom">Eigene Farbe</option><option value="none">Ohne Rahmen</option></select><label for="ccFrameColor">Eigene Rahmenfarbe</label><input id="ccFrameColor" type="color" value="#8c68df"><label for="ccFrameWidth">Rahmendicke <output id="ccFrameWidthValue"></output></label><input id="ccFrameWidth" type="range" min="2" max="18" step="1" value="7"><label for="ccArenaTheme">Arena-Hintergrund</label><select id="ccArenaTheme"><option value="classic">Royal Dark</option><option value="nebula">Nebelgalaxie</option><option value="forest">Smaragdwald</option><option value="gold">Goldarena</option><option value="ocean">Tiefsee</option><option value="custom">Eigenes Bild</option></select>
+<div id="ccArenaImageBox" hidden><label for="ccArenaImageInput">Hintergrundbild (PNG, JPG, WebP · bis 800 KB)</label><input id="ccArenaImageInput" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" type="button" id="ccArenaImageRemove">Eigenes Bild entfernen</button><p class="profile-tip" id="ccArenaImageStatus" role="status"></p></div>
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_pieces" data-cc-setting-panel="pieces" aria-labelledby="ccSettingTitle_pieces" hidden><h3 id="ccSettingTitle_pieces">Figurendesign</h3>
+<label for="pieceTheme">Figuren</label>
         <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option><option value="custom-piece">Eigenes Design</option></select><details id="ccPieceWorkshop"><summary>🎨 Figuren-Werkstatt</summary><p class="profile-tip">Gestalte dein eigenes Figurenset. Die Brettfarben bleiben unverändert.</p><label>Figurenform<select id="ccWorkshopShape"><option value="classic">Klassisch</option><option value="pixel">Pixel</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select></label><label for="ccWorkshop_white">Weiß · Hauptfarbe</label><input type="color" id="ccWorkshop_white" value="#ffffff"><label for="ccWorkshop_whiteShade">Weiß · Schatten</label><input type="color" id="ccWorkshop_whiteShade" value="#d8d2bd"><label for="ccWorkshop_black">Schwarz · Hauptfarbe</label><input type="color" id="ccWorkshop_black" value="#394344"><label for="ccWorkshop_blackShade">Schwarz · Schatten</label><input type="color" id="ccWorkshop_blackShade" value="#121818"><label for="ccWorkshop_whiteEdge">Weiß · Umrandung</label><input type="color" id="ccWorkshop_whiteEdge" value="#22282a"><label for="ccWorkshop_blackEdge">Schwarz · Umrandung</label><input type="color" id="ccWorkshop_blackEdge" value="#0d1011"><label for="ccWorkshop_accent">Details</label><input type="color" id="ccWorkshop_accent" value="#a17b32"><button class="btn" type="button" id="ccWorkshopApply">Eigenes Design verwenden</button><button class="btn" type="button" id="ccWorkshopReset">Figurenfarben zurücksetzen</button><p id="ccWorkshopStatus" role="status"></p></details>
-        <section class="cc-board-options" aria-labelledby="ccBoardOptionsTitle"><h3 id="ccBoardOptionsTitle">Brett &amp; Zugpunkte</h3>
-<label for="ccBoardWidth">Brettgröße <output id="ccBoardWidthValue"></output></label><input id="ccBoardWidth" type="range" min="280" max="960" step="20" value="740">
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_controls" data-cc-setting-panel="controls" aria-labelledby="ccSettingTitle_controls" hidden><h3 id="ccSettingTitle_controls">Brettgröße &amp; Maus</h3>
+<label for="ccBoardWidth">Brettgröße <output id="ccBoardWidthValue"></output></label><input id="ccBoardWidth" type="range" min="280" max="960" step="20" value="740"><label><input id="ccWheelZoom" type="checkbox" checked> Mausrad über dem Brett: Brett und Figuren vergrößern</label><label for="ccPointerStyle">Mauszeiger im Spiel</label><select id="ccPointerStyle"><option value="default">Standard</option><option value="crosshair">Fadenkreuz</option><option value="crown">Krone</option><option value="diamond">Diamant</option><option value="arrow">Pfeil</option></select><label for="ccPointerColor">Mauszeiger-Farbe</label><input id="ccPointerColor" type="color" value="#f6ce69">
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_marks" data-cc-setting-panel="marks" aria-labelledby="ccBoardOptionsTitle" hidden><h3 id="ccBoardOptionsTitle">Zugpunkte &amp; Pfeile</h3>
 <label for="ccDotSize">Größe der Zugpunkte <output id="ccDotSizeValue"></output></label><input id="ccDotSize" type="range" min="12" max="42" step="2" value="26">
-<label for="ccDotColor">Farbe der Zugpunkte <input id="ccDotColor" type="color" value="#243c35"></label>
+<label for="ccDotColor">Farbe der Zugpunkte <input id="ccDotColor" type="color" value="#243c35"></label><label for="ccLastColor">Farbe des letzten Zuges</label><input id="ccLastColor" type="color" value="#f6cf62"><label for="ccArrowWidth">Pfeilstärke <output id="ccArrowWidthValue"></output></label><input id="ccArrowWidth" type="range" min="6" max="36" step="1" value="19">
+<label for="ccArrowOpacity">Pfeildeckkraft <output id="ccArrowOpacityValue"></output></label><input id="ccArrowOpacity" type="range" min="15" max="100" step="5" value="80">
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_motion" data-cc-setting-panel="motion" aria-labelledby="ccSettingTitle_motion" hidden><h3 id="ccSettingTitle_motion">Animationen &amp; Effekte</h3>
 <label><input id="ccSmoothMoves" type="checkbox" checked> Figurenanimationen</label>
 <label for="ccMoveEffect">Bewegungseffekt</label><select id="ccMoveEffect"><option value="slide">Gleiten</option><option value="bounce">Sprung</option><option value="fade">Einblenden</option><option value="pulse">Impuls</option><option value="spin">Drehung</option></select>
-<label for="ccMoveSpeed">Animationsdauer <output id="ccMoveSpeedValue"></output></label><input id="ccMoveSpeed" type="range" min="90" max="450" step="30" value="180">
-<label><input id="ccWheelZoom" type="checkbox" checked> Mausrad über dem Brett: Brett und Figuren vergrößern</label>
-<label for="ccArrowWidth">Pfeilstärke <output id="ccArrowWidthValue"></output></label><input id="ccArrowWidth" type="range" min="6" max="36" step="1" value="19">
-<label for="ccArrowOpacity">Pfeildeckkraft <output id="ccArrowOpacityValue"></output></label><input id="ccArrowOpacity" type="range" min="15" max="100" step="5" value="80">
-<label for="ccMateEffect">Schachmatt-Effekt</label><select id="ccMateEffect"><option value="classic">Klassisch</option><option value="gold">Goldregen</option><option value="burst">Funkenexplosion</option><option value="neon">Neon-Welle</option><option value="minimal">Minimal</option><option value="none">Aus</option></select><button type="button" class="btn" id="ccMatePreview">Schachmatt-Effekt testen</button>
-<label for="ccArenaTheme">Arena-Hintergrund</label><select id="ccArenaTheme"><option value="classic">Royal Dark</option><option value="nebula">Nebelgalaxie</option><option value="forest">Smaragdwald</option><option value="gold">Goldarena</option><option value="ocean">Tiefsee</option><option value="custom">Eigenes Bild</option></select>
-<div id="ccArenaImageBox" hidden><label for="ccArenaImageInput">Hintergrundbild (PNG, JPG, WebP · bis 800 KB)</label><input id="ccArenaImageInput" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" type="button" id="ccArenaImageRemove">Eigenes Bild entfernen</button><p class="profile-tip" id="ccArenaImageStatus" role="status"></p></div>
-<label for="ccPointerStyle">Mauszeiger im Spiel</label><select id="ccPointerStyle"><option value="default">Standard</option><option value="crosshair">Fadenkreuz</option><option value="crown">Krone</option><option value="diamond">Diamant</option><option value="arrow">Pfeil</option></select><label for="ccPointerColor">Mauszeiger-Farbe</label><input id="ccPointerColor" type="color" value="#f6ce69">
-<label><input id="ccHeroMotion" type="checkbox" checked> Animierte Figuren im Hauptmenü</label>
+<label for="ccMoveSpeed">Animationsdauer <output id="ccMoveSpeedValue"></output></label><input id="ccMoveSpeed" type="range" min="90" max="450" step="30" value="180"><label for="ccMateEffect">Schachmatt-Effekt</label><select id="ccMateEffect"><option value="classic">Klassisch</option><option value="gold">Goldregen</option><option value="burst">Funkenexplosion</option><option value="neon">Neon-Welle</option><option value="minimal">Minimal</option><option value="none">Aus</option></select><button type="button" class="btn" id="ccMatePreview">Schachmatt-Effekt testen</button><label><input id="ccHeroMotion" type="checkbox" checked> Animierte Figuren im Hauptmenü</label>
 <label for="ccGeniusMotion">Animation bei genialem Zug (Analyse)</label><select id="ccGeniusMotion"><option value="classic">Klassisch</option><option value="spark">Kristall-Funken</option><option value="wave">Leuchtwelle</option><option value="bounce">Diamant-Sprung</option><option value="none">Ohne Animation</option></select><button id="ccGeniusPreview" type="button" class="btn">Vorschau</button><div id="ccGeniusSample" class="cc-review-genius hidden"><div class="cc-review-genius-icon">💎</div><strong>Genialer Zug!</strong></div>
-<label for="ccLastColor">Farbe des letzten Zuges</label><input id="ccLastColor" type="color" value="#f6cf62">
-<label for="ccFrameStyle">Brettrahmen</label><select id="ccFrameStyle"><option value="classic">Original</option><option value="gold">Gold</option><option value="neon">Neon</option><option value="wood">Holz</option><option value="custom">Eigene Farbe</option><option value="none">Ohne Rahmen</option></select><label for="ccFrameColor">Eigene Rahmenfarbe</label><input id="ccFrameColor" type="color" value="#8c68df"><label for="ccFrameWidth">Rahmendicke <output id="ccFrameWidthValue"></output></label><input id="ccFrameWidth" type="range" min="2" max="18" step="1" value="7">
-<button type="button" class="btn" id="ccVisualReset">Brettsteuerung zurücksetzen</button></section>
-<button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
-        <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details></section>
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_sound" data-cc-setting-panel="sound" aria-labelledby="settingsSoundTitle" hidden><h3 id="settingsSoundTitle">Sounds</h3>
+<button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details>
+        </section>
       </form>
-      <div><h3>Brettvorschau</h3><div id="appearanceBoard" class="board" role="img" aria-label="Vorschau der Brettfarben und Figuren"></div><div class="cc-dot-sample"><span class="cc-dot-sample-square"><i></i></span><span>Vorschau der Zugpunkte</span></div></div>
+      <div id="ccSettingsPreview" class="cc-settings-preview"><h3>Brettvorschau</h3><div id="appearanceBoard" class="board" role="img" aria-label="Vorschau der Brettfarben und Figuren"></div><div class="cc-dot-sample" id="ccSettingsDotPreview" hidden><span class="cc-dot-sample-square"><i></i></span><span>Vorschau der Zugpunkte</span></div></div>
     </div>
+    <details class="cc-settings-reset"><summary>Einstellungen zurücksetzen</summary><div class="cc-settings-reset-actions"><button type="button" class="btn" id="ccVisualReset">Brettsteuerung zurücksetzen</button><button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button></div></details>
   </section>
   <section id="menuGlobalRanking" data-menu-panel="global-ranking" class="menu-content cc-feature-page" aria-labelledby="menuGlobalRankingTitle" hidden>
     <div class="cc-scores-titlebar"><h2 id="menuGlobalRankingTitle" tabindex="-1">🌍 Weltrangliste</h2><button class="btn cc-back-home" type="button" data-menu-link="home">← Hauptmenü</button></div>
@@ -13521,4 +13558,21 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 })();
 </script>
 
+<script id="ccSettingsCategories">
+(function(){
+ const root=document.getElementById('menuSettings');
+ const buttons=[...root.querySelectorAll('[data-cc-setting]')],panels=[...root.querySelectorAll('[data-cc-setting-panel]')];
+ const preview=document.getElementById('ccSettingsPreview'),layout=root.querySelector('.cc-settings-layout'),dotPreview=document.getElementById('ccSettingsDotPreview');
+ function choose(key){
+  if(!panels.some(p=>p.dataset.ccSettingPanel===key))return;
+  for(const button of buttons){const active=button.dataset.ccSetting===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
+  for(const panel of panels)panel.hidden=panel.dataset.ccSettingPanel!==key;
+  const showPreview=['board','pieces','controls','marks'].includes(key);
+  preview.hidden=!showPreview;layout.classList.toggle('cc-settings-single',!showPreview);dotPreview.hidden=key!=='marks';
+ }
+ for(const button of buttons)button.addEventListener('click',()=>choose(button.dataset.ccSetting));
+ document.getElementById('ccSettingsForm').addEventListener('submit',e=>e.preventDefault());
+ choose('board');
+})();
+</script>
 </body></html>
