@@ -4958,7 +4958,7 @@ function reviewBoard(ply){
 }
 function reviewScoreText(score){if(Math.abs(score)>=90000)return score>0?'Matt für Weiß':'Matt für Schwarz';return (score>=0?'+':'')+(score/100).toFixed(2).replace('.',',');}
 function showAnalysisPly(ply){
- ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');$('ccFreeReviewBtn').textContent='Freie Analyse';
+ ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');$('ccReviewFreeBtn').textContent='Freie Analyse';
  ccVariation=null;
  $('ccProVariation').classList.add('hidden');
  analysisRetry=null;
@@ -5005,7 +5005,7 @@ function ccProRenderCandidates(r){
  });
 }
 function ccProOpenVariation(index,startStep=1){
- if(ccFreeReview){ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');$('ccFreeReviewBtn').textContent='Freie Analyse';}
+ if(ccFreeReview){ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');$('ccReviewFreeBtn').textContent='Freie Analyse';}
  const r=analysisData[analysisPly-1],choice=r?.alternatives?.[index];
  if(!choice)return;
  const states=[history[analysisPly-1]],moves=[];
