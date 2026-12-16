@@ -1866,6 +1866,7 @@ body.review-open #analysisPanel .cc-review-arrow-legend{font-size:.73rem;color:#
 #playVariants #chaosMode{--mode-top:#763caa;--mode-bottom:#27336d;--mode-edge:#d6a5ff}.cc-chaos-event{padding:10px 12px;border:1px solid #ce9bff99;background:#3c245d;border-radius:10px;margin:6px auto 10px;text-align:center;color:#fff4db;font-weight:700}
 #board.cc-chaos-blind .square.target::after,#board.cc-chaos-blind .square.drag-option::after,#board.cc-chaos-blind .cc-move-hint-dot,#board.cc-chaos-blind .cc-move-hint-capture{display:none!important}
 #board.cc-chaos-storm .square.light{background:#dcb4ec!important}#board.cc-chaos-storm .square.dark{background:#634d9c!important}
+.cc-review-draw-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:8px}.cc-review-draw-controls label{display:grid;gap:4px;color:#cad9ee;font-size:12px}.cc-review-manual-layer{z-index:6!important;pointer-events:none}.cc-sound-option{display:grid;gap:8px;padding:12px;border:1px solid #7996bd55;border-radius:12px;margin:8px 0}.cc-sound-option .cc-sound-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cc-sound-row label{flex:1;min-width:120px}.cc-sound-option input[type=range]{width:100%;accent-color:#77dce6}.cc-sound-option input[type=file]{width:100%;font-size:12px}.cc-sound-option output{color:#c4e6f4}.cc-sound-custom[hidden]{display:none!important}
 </style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2420,7 +2421,9 @@ body.review-open #analysisPanel .cc-review-arrow-legend{font-size:.73rem;color:#
 <label for="ccBoardWidth">Brettgröße <output id="ccBoardWidthValue"></output></label><input id="ccBoardWidth" type="range" min="280" max="960" step="20" value="740">
 <label for="ccDotSize">Größe der Zugpunkte <output id="ccDotSizeValue"></output></label><input id="ccDotSize" type="range" min="12" max="42" step="2" value="26">
 <label for="ccDotColor">Farbe der Zugpunkte <input id="ccDotColor" type="color" value="#243c35"></label>
-<label><input id="ccSmoothMoves" type="checkbox" checked> Flüssige Figurenanimationen</label>
+<label><input id="ccSmoothMoves" type="checkbox" checked> Figurenanimationen</label>
+<label for="ccMoveEffect">Bewegungseffekt</label><select id="ccMoveEffect"><option value="slide">Gleiten</option><option value="bounce">Sprung</option><option value="fade">Einblenden</option><option value="pulse">Impuls</option><option value="spin">Drehung</option></select>
+<label for="ccMoveSpeed">Animationsdauer <output id="ccMoveSpeedValue"></output></label><input id="ccMoveSpeed" type="range" min="90" max="450" step="30" value="180">
 <button type="button" class="btn" id="ccVisualReset">Brettsteuerung zurücksetzen</button></section>
 <button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
         <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details></section>
@@ -2486,7 +2489,7 @@ body.review-open #analysisPanel .cc-review-arrow-legend{font-size:.73rem;color:#
   </div>
 </section><div id="swapTurnBar" class="hidden"><button class="btn primary" id="swapTurnButton" type="button">🔄 Figuren tauschen</button><span id="swapTurnStatus" role="status" aria-atomic="true"></span></div><div id="teamTurnBar" class="hidden" role="status" aria-atomic="true"></div><div id="diceTurnBar" class="hidden"><button id="rollDice" class="btn primary" type="button">🎲 Würfeln</button><span id="diceTurnStatus" role="status" aria-atomic="true"></span></div><div class="clocks"><div id="whiteClockBox" class="clock"><small>⚪ WEISS</small><strong id="whiteClock">10:00</strong></div><div id="blackClockBox" class="clock"><small>⚫ SCHWARZ</small><strong id="blackClock">10:00</strong></div></div><div id="previewBanner" class="banner hidden">🔮 TESTMODUS · <span id="previewCount">0</span>/5 Halbzüge — echte Uhr läuft weiter!</div><p id="chessSeries" class="series-score hidden" aria-live="polite"></p><p id="endgameMatchGoal" class="hidden"></p><div class="match-rematch"><button type="button" id="postgameAnalysisBtn" class="btn postgame-analysis-btn hidden" aria-label="Partie nach dem Spiel analysieren">🔍 Analyse</button><button type="button" id="ccCinemaCurrent" class="btn hidden">🎬 Partien-Kino</button><button type="button" id="rematchBtn" class="btn primary hidden">🔁 Rückkampf</button></div><div id="previewActions" class="actions hidden"><button id="confirmBtn" class="btn primary">✓ Ersten Zug spielen</button><button id="previewUndoBtn" class="btn cyan">↶ Testzug zurück</button><button id="discardBtn" class="btn">✕ Verwerfen</button></div><section class="captured-panel" id="capturedChess" aria-label="Geschlagene Figuren"></section><div id="feedReplayBar" class="hidden"><span id="feedReplayStatus" role="status"></span><button class="btn cyan" id="feedResume" type="button">Zur Live-Partie</button></div><div id="ccChaosEventBar" class="cc-chaos-event hidden" role="status" aria-live="polite"></div><div class="arena-board-rim" id="mainBoardRim"><div aria-label="Schachbrett" class="board" id="board" role="group"></div></div><div class="arrow-tools"><span>Linksklick: Zugpunkte an/aus · Zielfeld anklicken oder Figur ziehen · Rechtsklick: Markierung · Rechts ziehen: eigener Pfeil · Shift: Rot · Strg: Blau · Alt: Grün</span><div class="cc-hint-tools"><label class="cc-mark-label" for="ccMarkColor">Markierung<select id="ccMarkColor"><option value="auto">Standard</option><option value="#ed494f">Rot</option><option value="#2684df">Blau</option><option value="#27b376">Grün</option><option value="#f5d14c">Gelb</option><option value="#ad75ed">Lila</option><option value="#f39b29">Orange</option><option value="#2bd9e7">Türkis</option></select></label><label class="cc-board-live-size" for="ccLiveBoardWidth">Brettgröße<input id="ccLiveBoardWidth" type="range" min="280" max="960" step="20" value="740"></label><button type="button" class="btn" id="ccHintArrowMode" aria-pressed="false" title="Automatische Zugpfeile zusätzlich zu den Punkten anzeigen">Zugpfeile: aus</button><button type="button" class="btn" id="clearArrows">✕ Zeichnungen</button></div></div>
 <div id="onlineGameBar" class="online-game-bar hidden"><span id="onlineGameStatus">🌐 Online verbunden</span><button type="button" id="onlineReviewBtn" class="btn primary hidden">🔍 Online-Partie analysieren</button><span id="onlineReviewTip" class="online-review-tip hidden">Die Analyse bleibt privat und beeinflusst weder deine Elo noch die Revanche.</span></div>
-<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · unbegrenzt pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">CHESS CLASH · PROFI-REVIEW</span><h3>🧠 Profi-Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="cc-review-board-rack"><div id="reviewEvalTrack" class="review-eval-track" role="img" aria-label="Stellung ausgeglichen"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div><div class="cc-review-board-actions"><button type="button" class="btn" id="ccReviewBestArrow" disabled>Beste Fortsetzung zeigen</button><button type="button" class="btn" id="ccReviewNextError" disabled>Nächster Fehler</button><button type="button" class="btn" id="ccReviewFreeBtn" disabled>Freie Analyse</button><button type="button" class="btn" id="ccReviewArrowToggle" aria-pressed="true" title="Türkis: gespielter Zug · Gold: empfohlener Zug">Zugpfeile: an</button></div><div class="cc-review-arrow-legend">Linksklick: Zugpunkte · Freie Analyse: Züge ausprobieren · Türkis: gespielt · Gold: Empfehlung</div><section id="ccFreeReviewPanel" class="cc-free-review hidden" aria-label="Freie Analyse"><strong>Freie Variante</strong><p id="ccFreeReviewInfo" role="status"></p><div id="ccFreeReviewLine"></div><div class="cc-free-actions"><button type="button" class="btn" id="ccFreeUndo">↶ Zurück</button><button type="button" class="btn" id="ccFreeReset">Zur Ausgangsstellung</button><button type="button" class="btn" id="ccFreeLocal">Lokal analysieren</button><button type="button" class="btn" id="ccFreeStockfish">Stockfish prüfen</button></div><div id="ccFreePromote" class="cc-free-actions"></div><div id="ccFreeCandidates" class="cc-pro-candidates"></div></section><div id="reviewRetryPanel" class="hidden"><button id="reviewRetry" type="button" class="btn">Fehler nochmal spielen</button><p id="reviewRetryStatus" role="status"></p><div id="reviewRetryPromotions" class="actions"></div></div><div class="cc-pro-card" id="ccProGraphCard"><h4>📈 Stellungsverlauf</h4><p>Weiß oben, Schwarz unten. Tippe auf einen Punkt, um direkt zu diesem Zug zu springen.</p><div id="ccProGraph" class="cc-pro-graph"><p>Nach der Analyse erscheint hier der Bewertungsverlauf.</p></div><div class="cc-pro-legend"><span>◯ Helle Linie: Stellung aus Sicht von Weiß</span><span id="ccProChartStatus">Noch keine Daten</span></div></div></div><div class="review-detail"><div id="reviewSummary" class="review-summary"></div><div id="ccReviewQualityTable" class="cc-review-quality"></div><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="ccReviewGenius" class="cc-review-genius" hidden aria-live="polite"><div class="cc-review-genius-icon" aria-hidden="true">💎</div><div><strong>✨ GENIALER ZUG!</strong><p id="ccReviewGeniusDetail"></p></div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="cc-coach-move" id="ccCoachMove" role="status">💡 Wähle einen analysierten Zug, um einen konkreten Trainingstipp zu sehen.</div><button type="button" class="btn" id="ccReviewWhy" aria-expanded="false" disabled>Warum diese Bewertung?</button><p id="ccReviewWhyDetail" class="review-explanation hidden"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="cc-pro-card"><h4>♜ Top-3-Zugalternativen</h4><p class="cc-pro-accuracy-hint">Wähle eine Variante, um die Zugfolge auf dem Analysebrett anzusehen. Die Originalpartie bleibt unverändert.</p><div id="ccProCandidates" class="cc-pro-candidates"></div><div id="ccProVariation" class="cc-pro-variation hidden"><span id="ccProVariationText"></span><div class="actions"><button type="button" id="ccVarPrev" class="btn">◀ Variante zurück</button><button type="button" id="ccVarNext" class="btn">Variante weiter ▶</button><button type="button" id="ccVarBack" class="btn primary">↩ Originalpartie</button></div></div></div></div></div><details class="cc-review-extra"><summary>Engine & Analyseoptionen</summary><div class="cc-pro-toolbar"><label for="ccProDepth">🔬 Analyse-Tiefe</label><select id="ccProDepth"><option value="quick">Schnell · Grundanalyse</option><option value="tactical" selected>Taktisch · weitere Schlagzüge prüfen</option></select><button type="button" class="btn" id="ccCopyPgn">📋 Partie als PGN kopieren</button></div><div class="cc-sf-controls" id="ccSfControls"><label class="cc-review-engine-speed" for="ccSfStrength">Engine-Stärke <select id="ccSfStrength" aria-label="Stockfish-Analysezeit"><option value="120">⚡ Schnell</option><option value="300" selected>♟️ Gründlich</option><option value="650">🧠 Tief</option></select></label><button type="button" class="btn" id="ccSfStart">🧠 Mit Stockfish 19 analysieren</button><button type="button" class="btn" id="ccSfStop" disabled>■ Stoppen</button><p><strong>Stockfish Lite</strong> · echte Schachengine für normale Schachpartien, inklusive Online-Schach. Die Engine läuft im Hintergrund und benötigt beim ersten Mal Internet. <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener" style="color:#ffe49e">Stockfish.js · GPL-3.0</a></p><div id="ccSfStatus" class="cc-sf-status" role="status" aria-live="polite">Bereit. Die bisherige lokale Analyse funktioniert auch offline.</div></div></details><details class="cc-review-extra"><summary>Ausführlicher Analysebericht und Training</summary><section id="ccReviewInsights" class="cc-review-insights" aria-labelledby="ccReviewInsightsTitle"><div class="cc-insights-heading"><h4 id="ccReviewInsightsTitle">🎯 Dein Analyse-Bericht</h4><span id="ccReviewSource">Noch nicht analysiert</span></div><div id="ccReviewPhaseStats" class="cc-insights-phases"></div><div id="ccReviewCritical" class="cc-insights-critical"><p>Nach der Analyse erscheinen hier deine kritischsten Züge.</p></div></section><section class="cc-coach" id="ccCoachPanel" aria-label="Persönlicher Schachtrainer"><div class="cc-coach-title"><div><small>CHESS CLASH · TRAINER</small><h4>🧠 Dein Schachtrainer</h4></div><span class="cc-coach-tag">Nach der Analyse</span></div><p id="ccCoachLead" class="cc-coach-lead">Analysiere die Partie, damit dein Trainer die wichtigsten Lernmomente erkennt.</p><div id="ccCoachMoments" class="cc-coach-moments"></div><p class="cc-coach-note">Schachtrainer auf Basis der lokalen Analyse beziehungsweise Stockfish-Bewertungen – keine externe generative KI. Empfehlungen sind keine garantierten besten Züge.</p></section><section class="cc-pro-review" aria-label="Profi-Analyse"><div class="cc-pro-card" id="ccProMomentsCard"><h4>⚡ Entscheidende Wendepunkte</h4><div id="ccProMoments" class="cc-pro-moments"><span>Nach der Analyse siehst du die wichtigsten Fehler und taktischen Wendungen.</span></div></div></section><div id="ccAccuracyTimeline" class="cc-accuracy-timeline hidden"><h4>🎯 Genauigkeit pro Zug</h4><p>Tippe auf einen Balken, um den Zug im Review anzusehen.</p><div id="ccAccuracyBars" class="cc-accuracy-bars"></div></div></details><p class="analysis-note review-disclaimer">⚠️ Standardmäßig lokale Schätzungen. Bei aktivierter Stockfish-Analyse stammen Stellungsbewertungen und Alternativen von Stockfish Lite 19; Genauigkeitsprozent und Genial-Kriterien sind weiterhin eigene Näherungen. Bewertung, taktische Varianten, Genauigkeit und „geniale Züge“ sind Schätzungen. Bei komplizierten Stellungen und Sonderregeln können die Ergebnisse ungenau sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
+<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · unbegrenzt pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">CHESS CLASH · PROFI-REVIEW</span><h3>🧠 Profi-Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="cc-review-board-rack"><div id="reviewEvalTrack" class="review-eval-track" role="img" aria-label="Stellung ausgeglichen"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div><div class="cc-review-board-actions"><button type="button" class="btn" id="ccReviewBestArrow" disabled>Beste Fortsetzung zeigen</button><button type="button" class="btn" id="ccReviewNextError" disabled>Nächster Fehler</button><button type="button" class="btn" id="ccReviewFreeBtn" disabled>Freie Analyse</button><button type="button" class="btn" id="ccReviewArrowToggle" aria-pressed="true" title="Türkis: gespielter Zug · Gold: empfohlener Zug">Zugpfeile: an</button></div><div class="cc-review-draw-controls"><label for="ccReviewMarkColor">Zeichenfarbe<select id="ccReviewMarkColor"><option value="auto">Standard</option><option value="#ed494f">Rot</option><option value="#2684df">Blau</option><option value="#27b376">Grün</option><option value="#f5d14c">Gelb</option><option value="#ad75ed">Lila</option><option value="#f39b29">Orange</option><option value="#2bd9e7">Türkis</option></select></label><button type="button" class="btn" id="ccReviewClearDrawings">✕ Eigene Zeichnungen</button></div><div class="cc-review-arrow-legend">Linksklick: Zugpunkte · Rechtsklick: Markierung · Rechts ziehen: eigener Pfeil · Shift: Rot · Strg: Blau · Alt: Grün<br>Automatisch: Türkis = gespielt, Gold = Empfehlung</div><section id="ccFreeReviewPanel" class="cc-free-review hidden" aria-label="Freie Analyse"><strong>Freie Variante</strong><p id="ccFreeReviewInfo" role="status"></p><div id="ccFreeReviewLine"></div><div class="cc-free-actions"><button type="button" class="btn" id="ccFreeUndo">↶ Zurück</button><button type="button" class="btn" id="ccFreeReset">Zur Ausgangsstellung</button><button type="button" class="btn" id="ccFreeLocal">Lokal analysieren</button><button type="button" class="btn" id="ccFreeStockfish">Stockfish prüfen</button></div><div id="ccFreePromote" class="cc-free-actions"></div><div id="ccFreeCandidates" class="cc-pro-candidates"></div></section><div id="reviewRetryPanel" class="hidden"><button id="reviewRetry" type="button" class="btn">Fehler nochmal spielen</button><p id="reviewRetryStatus" role="status"></p><div id="reviewRetryPromotions" class="actions"></div></div><div class="cc-pro-card" id="ccProGraphCard"><h4>📈 Stellungsverlauf</h4><p>Weiß oben, Schwarz unten. Tippe auf einen Punkt, um direkt zu diesem Zug zu springen.</p><div id="ccProGraph" class="cc-pro-graph"><p>Nach der Analyse erscheint hier der Bewertungsverlauf.</p></div><div class="cc-pro-legend"><span>◯ Helle Linie: Stellung aus Sicht von Weiß</span><span id="ccProChartStatus">Noch keine Daten</span></div></div></div><div class="review-detail"><div id="reviewSummary" class="review-summary"></div><div id="ccReviewQualityTable" class="cc-review-quality"></div><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="ccReviewGenius" class="cc-review-genius" hidden aria-live="polite"><div class="cc-review-genius-icon" aria-hidden="true">💎</div><div><strong>✨ GENIALER ZUG!</strong><p id="ccReviewGeniusDetail"></p></div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="cc-coach-move" id="ccCoachMove" role="status">💡 Wähle einen analysierten Zug, um einen konkreten Trainingstipp zu sehen.</div><button type="button" class="btn" id="ccReviewWhy" aria-expanded="false" disabled>Warum diese Bewertung?</button><p id="ccReviewWhyDetail" class="review-explanation hidden"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="cc-pro-card"><h4>♜ Top-3-Zugalternativen</h4><p class="cc-pro-accuracy-hint">Wähle eine Variante, um die Zugfolge auf dem Analysebrett anzusehen. Die Originalpartie bleibt unverändert.</p><div id="ccProCandidates" class="cc-pro-candidates"></div><div id="ccProVariation" class="cc-pro-variation hidden"><span id="ccProVariationText"></span><div class="actions"><button type="button" id="ccVarPrev" class="btn">◀ Variante zurück</button><button type="button" id="ccVarNext" class="btn">Variante weiter ▶</button><button type="button" id="ccVarBack" class="btn primary">↩ Originalpartie</button></div></div></div></div></div><details class="cc-review-extra"><summary>Engine & Analyseoptionen</summary><div class="cc-pro-toolbar"><label for="ccProDepth">🔬 Analyse-Tiefe</label><select id="ccProDepth"><option value="quick">Schnell · Grundanalyse</option><option value="tactical" selected>Taktisch · weitere Schlagzüge prüfen</option></select><button type="button" class="btn" id="ccCopyPgn">📋 Partie als PGN kopieren</button></div><div class="cc-sf-controls" id="ccSfControls"><label class="cc-review-engine-speed" for="ccSfStrength">Engine-Stärke <select id="ccSfStrength" aria-label="Stockfish-Analysezeit"><option value="120">⚡ Schnell</option><option value="300" selected>♟️ Gründlich</option><option value="650">🧠 Tief</option></select></label><button type="button" class="btn" id="ccSfStart">🧠 Mit Stockfish 19 analysieren</button><button type="button" class="btn" id="ccSfStop" disabled>■ Stoppen</button><p><strong>Stockfish Lite</strong> · echte Schachengine für normale Schachpartien, inklusive Online-Schach. Die Engine läuft im Hintergrund und benötigt beim ersten Mal Internet. <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener" style="color:#ffe49e">Stockfish.js · GPL-3.0</a></p><div id="ccSfStatus" class="cc-sf-status" role="status" aria-live="polite">Bereit. Die bisherige lokale Analyse funktioniert auch offline.</div></div></details><details class="cc-review-extra"><summary>Ausführlicher Analysebericht und Training</summary><section id="ccReviewInsights" class="cc-review-insights" aria-labelledby="ccReviewInsightsTitle"><div class="cc-insights-heading"><h4 id="ccReviewInsightsTitle">🎯 Dein Analyse-Bericht</h4><span id="ccReviewSource">Noch nicht analysiert</span></div><div id="ccReviewPhaseStats" class="cc-insights-phases"></div><div id="ccReviewCritical" class="cc-insights-critical"><p>Nach der Analyse erscheinen hier deine kritischsten Züge.</p></div></section><section class="cc-coach" id="ccCoachPanel" aria-label="Persönlicher Schachtrainer"><div class="cc-coach-title"><div><small>CHESS CLASH · TRAINER</small><h4>🧠 Dein Schachtrainer</h4></div><span class="cc-coach-tag">Nach der Analyse</span></div><p id="ccCoachLead" class="cc-coach-lead">Analysiere die Partie, damit dein Trainer die wichtigsten Lernmomente erkennt.</p><div id="ccCoachMoments" class="cc-coach-moments"></div><p class="cc-coach-note">Schachtrainer auf Basis der lokalen Analyse beziehungsweise Stockfish-Bewertungen – keine externe generative KI. Empfehlungen sind keine garantierten besten Züge.</p></section><section class="cc-pro-review" aria-label="Profi-Analyse"><div class="cc-pro-card" id="ccProMomentsCard"><h4>⚡ Entscheidende Wendepunkte</h4><div id="ccProMoments" class="cc-pro-moments"><span>Nach der Analyse siehst du die wichtigsten Fehler und taktischen Wendungen.</span></div></div></section><div id="ccAccuracyTimeline" class="cc-accuracy-timeline hidden"><h4>🎯 Genauigkeit pro Zug</h4><p>Tippe auf einen Balken, um den Zug im Review anzusehen.</p><div id="ccAccuracyBars" class="cc-accuracy-bars"></div></div></details><p class="analysis-note review-disclaimer">⚠️ Standardmäßig lokale Schätzungen. Bei aktivierter Stockfish-Analyse stammen Stellungsbewertungen und Alternativen von Stockfish Lite 19; Genauigkeitsprozent und Genial-Kriterien sind weiterhin eigene Näherungen. Bewertung, taktische Varianten, Genauigkeit und „geniale Züge“ sind Schätzungen. Bei komplizierten Stellungen und Sonderregeln können die Ergebnisse ungenau sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
 <aside class="panel arena-side-panel"><section id="matchOpening" class="match-opening hidden" aria-label="Eröffnung"><span>Eröffnung</span><strong id="matchOpeningName"></strong><button id="practiceMatchOpening" type="button" class="btn cyan hidden">Diese Eröffnung üben</button></section><section id="bingoPanel" class="match-opening hidden" aria-label="Bingo-Karten">
 <strong>Schach-Bingo</strong><div class="bingo-tabs"><button id="bingoWhite" type="button" class="btn" aria-pressed="true">Weiß</button><button id="bingoBlack" type="button" class="btn" aria-pressed="false">Schwarz</button></div><ul id="bingoGrid"></ul>
 </section><div id="gameMoveFeed"><details id="matchFeedDetails" open><summary class="match-disclosure">Move Feed</summary><div id="chat" class="chat"></div></details></div>
@@ -2751,11 +2754,11 @@ const CHESS_BOTS = {
 };
 function botLabel(bot){return bot.name+' ('+bot.rating+' Elo)';}
 let activeBot=CHESS_BOTS.mira;
-const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto'};
+const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto',effect:'slide',duration:180};
 function ccLoadVisual(){
  let raw={};try{raw=JSON.parse(localStorage.getItem('cc-board-controls-v1')||'{}')||{};}catch{}
  const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
- return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto'};
+ return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto',effect:['slide','bounce','fade','pulse','spin'].includes(raw.effect)?raw.effect:'slide',duration:Math.min(450,Math.max(90,Number(raw.duration)||180))};
 }
 let ccVisual=ccLoadVisual(),ccAnimationSeen=null,ccAnimationRun=null,ccDragMove=false;
 function ccVisualApply(){
@@ -2763,7 +2766,7 @@ function ccVisualApply(){
  root.setProperty('--cc-user-board-width',ccVisual.width+'px');root.setProperty('--cc-dot-size',ccVisual.dotSize+'%');root.setProperty('--cc-dot-color',ccVisual.dotColor);
  for(const id of ['ccBoardWidth','ccLiveBoardWidth'])$(id).value=ccVisual.width;
  $('ccBoardWidthValue').textContent=ccVisual.width+' px';$('ccDotSize').value=ccVisual.dotSize;$('ccDotSizeValue').textContent=ccVisual.dotSize+' %';
- $('ccDotColor').value=ccVisual.dotColor;$('ccSmoothMoves').checked=ccVisual.smooth;$('ccMarkColor').value=ccVisual.markColor;
+ $('ccDotColor').value=ccVisual.dotColor;$('ccSmoothMoves').checked=ccVisual.smooth;$('ccMarkColor').value=ccVisual.markColor;$('ccReviewMarkColor').value=ccVisual.markColor;$('ccMoveEffect').value=ccVisual.effect;$('ccMoveSpeed').value=ccVisual.duration;$('ccMoveSpeedValue').textContent=ccVisual.duration+' ms';
 }
 function ccVisualSave(){try{localStorage.setItem('cc-board-controls-v1',JSON.stringify(ccVisual));}catch{}ccVisualApply();if(typeof renderArrows==='function')renderArrows();}
 let chaosSelected=false;
@@ -4230,16 +4233,57 @@ const MOVE_SOUND_PATTERNS={
  mate:[{at:0,duration:.13,from:392,to:392,gain:.11,wave:"triangle"},{at:.105,duration:.16,from:523,to:523,gain:.09,wave:"triangle"},{at:.23,duration:.27,from:659,to:659,gain:.085,wave:"sine"}]
 };
 const ccSoundKinds={place:'Zug',capture:'Schlagen',check:'Schach',mate:'Schachmatt'};
-const ccSoundStyles={classic:'Original',soft:'Sanft',arcade:'Arcade',royal:'Royal',silent:'Stumm'};
-let ccSoundPrefs={};try{ccSoundPrefs=JSON.parse(localStorage.getItem('cc-sound-workshop-v1')||'{}')||{};}catch{}
+const ccSoundStyles={classic:'Original',soft:'Sanft',arcade:'Arcade',royal:'Royal',crystal:'Kristall',retro:'Retro-Bit',drum:'Trommel',custom:'Eigene Audiodatei',silent:'Stumm'};
+let ccSoundPrefs={},ccSoundExtras={};try{ccSoundPrefs=JSON.parse(localStorage.getItem('cc-sound-workshop-v1')||'{}')||{};ccSoundExtras=JSON.parse(localStorage.getItem('cc-sound-extras-v1')||'{}')||{};}catch{}
+function ccSoundExtra(kind){const raw=ccSoundExtras[kind]||{};return {volume:Number.isFinite(raw.volume)?Math.max(0,Math.min(100,raw.volume)):100,custom:typeof raw.custom==='string'&&raw.custom.length<500000&&/^data:audio\/[a-z0-9.+-]+;base64,/i.test(raw.custom)?raw.custom:null,name:typeof raw.name==='string'?raw.name.slice(0,140):''};}
+function ccSaveSound(){try{localStorage.setItem('cc-sound-extras-v1',JSON.stringify(ccSoundExtras));localStorage.setItem('cc-sound-workshop-v1',JSON.stringify(ccSoundPrefs));return true;}catch{return false;}}
 function ccSoundPattern(base,style){
  if(style==='silent')return [];
  if(style==='soft')return base.map(t=>({...t,wave:'sine',gain:t.gain*.65,from:t.from*.85,to:t.to*.85}));
  if(style==='arcade')return base.map(t=>({...t,wave:'square',gain:t.gain*.35,from:t.from*1.5,to:t.to*1.5}));
  if(style==='royal')return base.flatMap(t=>[{...t,wave:'triangle'},{...t,from:t.from*1.5,to:t.to*1.5,gain:t.gain*.25,wave:'sine'}]);
+ if(style==='crystal')return base.flatMap(t=>[{...t,wave:'sine',from:t.from*2,to:t.to*2,gain:t.gain*.55,duration:t.duration*1.25},{...t,at:t.at+.045,wave:'sine',from:t.from*3,to:t.to*3,gain:t.gain*.16}]);
+ if(style==='retro')return base.map(t=>({...t,wave:'square',from:t.from*1.1,to:t.to*.75,gain:t.gain*.32,duration:t.duration*.9}));
+ if(style==='drum')return base.map(t=>({...t,wave:'triangle',from:Math.max(90,t.from*.65),to:Math.max(48,t.to*.35),gain:t.gain*.92,duration:t.duration*.7}));
  return base;
 }
-function ccSoundWorkshopInit(){const host=$('ccSoundWorkshopRows');for(const [kind,label] of Object.entries(ccSoundKinds)){const row=document.createElement('div');row.className='profile-row';const lab=document.createElement('label');lab.textContent=label;const select=document.createElement('select');select.setAttribute('aria-label',label+' Sound');for(const [key,name] of Object.entries(ccSoundStyles)){const o=document.createElement('option');o.value=key;o.textContent=name;select.append(o);}select.value=Object.hasOwn(ccSoundStyles,ccSoundPrefs[kind])?ccSoundPrefs[kind]:'classic';select.onchange=()=>{ccSoundPrefs[kind]=select.value;try{localStorage.setItem('cc-sound-workshop-v1',JSON.stringify(ccSoundPrefs));}catch{}};const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='▶ Hörprobe';b.onclick=()=>{if(!sound){$('ccSoundWorkshopStatus').textContent='Bitte zuerst Sound einschalten.';return;}$('ccSoundWorkshopStatus').textContent=label+' · '+ccSoundStyles[select.value];playMoveSound(kind);};lab.append(select);row.append(lab,b);host.append(row);}}
+function ccSoundWorkshopInit(){
+ const host=$('ccSoundWorkshopRows');host.replaceChildren();
+ const status=$('ccSoundWorkshopStatus');
+ for(const [kind,label] of Object.entries(ccSoundKinds)){
+  const row=document.createElement('div');row.className='cc-sound-option';
+  const head=document.createElement('div');head.className='cc-sound-row';
+  const lab=document.createElement('label');lab.textContent=label;
+  const select=document.createElement('select');select.setAttribute('aria-label',label+' Sound');
+  for(const [key,name] of Object.entries(ccSoundStyles)){const o=document.createElement('option');o.value=key;o.textContent=name;select.append(o);}
+  select.value=Object.hasOwn(ccSoundStyles,ccSoundPrefs[kind])?ccSoundPrefs[kind]:'classic';
+  lab.append(select);const preview=document.createElement('button');preview.type='button';preview.className='btn';preview.textContent='▶ Hörprobe';preview.setAttribute('aria-label',label+' Hörprobe');head.append(lab,preview);
+  const volumeLabel=document.createElement('label'),volume=document.createElement('input'),value=document.createElement('output');
+  volumeLabel.textContent='Lautstärke: ';volume.type='range';volume.min='0';volume.max='100';volume.step='5';volume.value=ccSoundExtra(kind).volume;volume.setAttribute('aria-label',label+' Lautstärke');value.textContent=volume.value+' %';volumeLabel.append(value,volume);
+  const custom=document.createElement('div');custom.className='cc-sound-custom';
+  const fileLabel=document.createElement('label');fileLabel.textContent='Eigener Klang (MP3, WAV, OGG, M4A · max. 300 KB)';
+  const file=document.createElement('input');file.type='file';file.accept='audio/*,.mp3,.wav,.ogg,.m4a';file.setAttribute('aria-label',label+' Audiodatei');fileLabel.append(file);
+  const name=document.createElement('p');name.className='profile-tip';
+  const remove=document.createElement('button');remove.type='button';remove.className='btn';remove.textContent='Eigene Datei entfernen';
+  custom.append(fileLabel,name,remove);
+  const update=()=>{custom.hidden=select.value!=='custom';const extra=ccSoundExtra(kind);name.textContent=extra.custom?'Gespeichert: '+extra.name:'Noch keine eigene Datei. Ohne Datei wird der Originalklang verwendet.';remove.disabled=!extra.custom;};
+  select.onchange=()=>{ccSoundPrefs[kind]=select.value;ccSaveSound();update();};
+  volume.oninput=()=>{ccSoundExtras[kind]={...ccSoundExtra(kind),volume:Number(volume.value)};value.textContent=volume.value+' %';ccSaveSound();};
+  file.onchange=()=>{
+   const selected=file.files?.[0];if(!selected)return;
+   if(selected.size>300*1024||!(/^audio\//i.test(selected.type)||/\.(mp3|wav|ogg|m4a)$/i.test(selected.name))){status.textContent='Bitte eine Audiodatei bis 300 KB wählen.';file.value='';return;}
+   const reader=new FileReader();reader.onerror=()=>{status.textContent='Die Audiodatei konnte nicht gelesen werden.';};
+   reader.onload=()=>{let data=String(reader.result||'');if(!/^data:audio\//i.test(data)){const ext=selected.name.split('.').pop().toLowerCase(),mime={mp3:'mpeg',wav:'wav',ogg:'ogg',m4a:'mp4'}[ext];if(mime)data=data.replace(/^data:[^;]*;base64,/, 'data:audio/'+mime+';base64,');}
+    if(!/^data:audio\/[a-z0-9.+-]+;base64,/i.test(data)){status.textContent='Dieses Audioformat wird nicht unterstützt.';return;}
+    ccSoundExtras[kind]={...ccSoundExtra(kind),custom:data,name:selected.name};ccSoundPrefs[kind]='custom';select.value='custom';
+    status.textContent=label+(ccSaveSound()?': eigene Datei lokal gespeichert.':': Datei nur für diese Sitzung gespeichert (Speicher voll).');update();file.value='';
+   };reader.readAsDataURL(selected);
+  };
+  remove.onclick=()=>{ccSoundExtras[kind]={...ccSoundExtra(kind),custom:null,name:''};ccSoundPrefs[kind]='classic';select.value='classic';ccSaveSound();update();status.textContent=label+': Originalklang wiederhergestellt.';};
+  preview.onclick=()=>{if(!sound){status.textContent='Bitte zuerst Sound einschalten.';return;}status.textContent=label+' · '+ccSoundStyles[select.value]+' · '+volume.value+' %';playMoveSound(kind);};
+  row.append(head,volumeLabel,custom);host.append(row);update();
+ }
+}
 
 let moveAudioContext=null,onlineMoveSound=null;
 function getMoveAudioContext(){
@@ -4252,19 +4296,24 @@ function getMoveAudioContext(){
  }catch(e){return null;}
 }
 function playMoveSound(kind){
- if(!Object.hasOwn(MOVE_SOUND_PATTERNS,kind))return;
+ if(!sound||!Object.hasOwn(MOVE_SOUND_PATTERNS,kind))return;
+ const extra=ccSoundExtra(kind),style=ccSoundPrefs[kind]||'classic';if(extra.volume===0||style==='silent')return;
+ if(style==='custom'&&extra.custom){try{const player=new Audio(extra.custom);player.volume=extra.volume/100;player.play().catch(()=>ccPlaySynthSound(kind,'classic',extra.volume));return;}catch{}}
+ ccPlaySynthSound(kind,style,extra.volume);
+}
+function ccPlaySynthSound(kind,style,level){
  const ctx=getMoveAudioContext();
  if(!ctx)return;
  const now=ctx.currentTime;
  try{
-  for(const tone of ccSoundPattern(MOVE_SOUND_PATTERNS[kind],ccSoundPrefs[kind])){
+  for(const tone of ccSoundPattern(MOVE_SOUND_PATTERNS[kind],style)){
    const start=now+tone.at,end=start+tone.duration;
    const oscillator=ctx.createOscillator(),volume=ctx.createGain();
    oscillator.type=tone.wave;
    oscillator.frequency.setValueAtTime(tone.from,start);
    oscillator.frequency.exponentialRampToValueAtTime(tone.to,end);
    volume.gain.setValueAtTime(.001,start);
-   volume.gain.exponentialRampToValueAtTime(tone.gain,start+.008);
+   volume.gain.exponentialRampToValueAtTime(Math.max(.001,tone.gain*level/100),start+.008);
    volume.gain.exponentialRampToValueAtTime(.001,end);
    oscillator.connect(volume);volume.connect(ctx.destination);
    oscillator.start(start);oscillator.stop(end);
@@ -4663,6 +4712,15 @@ document.addEventListener("pointermove",moveHeldPiece);
 document.addEventListener("pointerup",finishHeldPiece);
 document.addEventListener("pointercancel",event=>{if(boardPress?.id===event.pointerId)boardPress=null;if(heldPiece?.id===event.pointerId)removeHeldPiece();});
 heldBoard.addEventListener("lostpointercapture",event=>{if(heldPiece?.id===event.pointerId)removeHeldPiece();});
+function ccMovementFrames(effect,x,y,progress){
+ const start=`translate(${x}px,${y}px)`,end='translate(0,0)',remaining=1-progress;
+ if(progress>.35)return [{transform:start},{transform:end}];
+ if(effect==='bounce')return [{transform:start},{transform:`translate(${x*.45}px,${y*.45-Math.min(24,Math.hypot(x,y)*.12)}px) scale(1.09)`,offset:.55},{transform:'translate(0,0) scale(.93)',offset:.86},{transform:end}];
+ if(effect==='fade')return [{transform:start,opacity:.2},{transform:end,opacity:1}];
+ if(effect==='pulse')return [{transform:start+' scale(.82)'},{transform:`translate(${x*.2}px,${y*.2}px) scale(${1+.2*remaining})`,offset:.75},{transform:end+' scale(1)'}];
+ if(effect==='spin')return [{transform:start+' rotate(-35deg)'},{transform:end+' rotate(0deg)'}];
+ return [{transform:start},{transform:end}];
+}
 function ccAnimateLiveMove(board,state){
  const old=ccAnimationSeen,ply=history.length-1,previous=history.at(-2);
  if(old!==state){
@@ -4670,7 +4728,7 @@ function ccAnimateLiveMove(board,state){
   if(ccVisual.smooth&&!ccDragMove&&!preview&&!state.fog&&!state.atomic&&old===previous&&lastMove&&ply>0&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
    const moves=[{f:lastMove.f,t:lastMove.t}];
    if(lastMove.flag==='castle')moves.push({f:lastMove.t>lastMove.f?lastMove.f+3:lastMove.f-4,t:lastMove.t>lastMove.f?lastMove.f+1:lastMove.f-1});
-   ccAnimationRun={state,moves,start:performance.now(),duration:180};
+   ccAnimationRun={state,moves,start:performance.now(),duration:ccVisual.duration,effect:ccVisual.effect};
   }
  }
  const run=ccAnimationRun;if(!run||run.state!==state||!ccVisual.smooth)return;
@@ -4681,7 +4739,7 @@ function ccAnimateLiveMove(board,state){
   if(!source||!piece?.animate)continue;
   const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(!a.width||!b.width)continue;
   piece.classList.add('cc-piece-sliding');
-  const factor=1-progress,anim=piece.animate([{transform:`translate(${(a.left-b.left)*factor}px,${(a.top-b.top)*factor}px)`},{transform:'translate(0,0)'}],{duration:run.duration-elapsed,easing:'ease-out'});
+  const factor=1-progress,anim=piece.animate(ccMovementFrames(run.effect,(a.left-b.left)*factor,(a.top-b.top)*factor,progress),{duration:run.duration-elapsed,easing:'ease-out'});
   anim.onfinish=()=>piece.classList.remove('cc-piece-sliding');
  }
 }
@@ -5014,8 +5072,9 @@ function ccReviewBestArrow(board,state,move,kind='best'){
 }
 let ccFreeReview=null,ccFreeSfBusy=false;
 let ccReviewAutoArrows=localStorage.getItem('cc-review-autoarrows')!=='0';
+let ccReviewDrawings=new WeakMap(),ccReviewDrawingState=null,ccReviewDrag=null;
 function reviewBoard(ply){
- const retry=analysisRetry,free=ccFreeReview,s=free?.states.at(-1)||retry?.state||ccVariation?.states[ccVariation.step]||history[ply],board=$('analysisBoard');board.replaceChildren();
+ const retry=analysisRetry,free=ccFreeReview,s=free?.states.at(-1)||retry?.state||ccVariation?.states[ccVariation.step]||history[ply],board=$('analysisBoard');if(ccReviewDrawingState!==s){ccReviewDrag=null;ccReviewDrawingState=s;}board.replaceChildren();
  const last=free?free.moves.at(-1):retry?retry.solved:ccVariation?ccVariation.moves[ccVariation.step-1]:(ply>0?moveFromSavedHistory(ply-1):null);
  const targets=free?legal(s).filter(move=>move.f===free.selected):retry&&!retry.solved?legal(s).filter(move=>move.f===retry.selected):[];
  for(let r=0;r<8;r++)for(let f=0;f<8;f++){
@@ -5042,6 +5101,7 @@ function reviewBoard(ply){
   if(ccReviewAutoArrows&&played&&uci(played)!==uci(ccVariation.moves[0]))ccReviewBestArrow(board,s,played,'played');
   ccReviewBestArrow(board,s,ccVariation.moves[0]);
  }else if(ccReviewAutoArrows&&!retry&&last&&!s.fog)ccReviewBestArrow(board,s,last,'played');
+ ccReviewRenderDrawings();
 }
 function reviewScoreText(score){if(Math.abs(score)>=90000)return score>0?'Matt für Weiß':'Matt für Schwarz';return (score>=0?'+':'')+(score/100).toFixed(2).replace('.',',');}
 function showAnalysisPly(ply){
@@ -5354,7 +5414,7 @@ function startAnalysis(){
   else{analysisRunning=false;$('analysisProgress').textContent='✓ Analyse abgeschlossen · '+records.length+' Halbzüge geprüft';reviewSummary();$('analyzeBtn').disabled=false;$('analyzeBtn').textContent='↻ Neu analysieren';showAnalysisPly(analysisPly);}
  }setTimeout(batch,0);
 }
-function resetAnalysis(){if($('ccSfStart').disabled&&!ccFreeSfBusy){ccSfRunId++;ccSfDestroy();$('ccSfStart').disabled=false;$('ccSfStop').disabled=true;}ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');ccVariation=null;$('ccProVariation').classList.add('hidden');if($('ccReviewGenius'))$('ccReviewGenius').hidden=true;analysisRetry=null;$("analysisContent").classList.remove("retry-open");document.body.classList.remove('review-open');$('reviewClose').classList.add('hidden');analysisToken++;analysisRunning=false;analysisData=[];analysisPly=0;$('analysisPanel').classList.add('hidden');$('analysisContent').classList.add('hidden');$('analyzeBtn').disabled=false;$('analyzeBtn').textContent='🔍 Partie auswerten';}
+function resetAnalysis(){ccReviewDrawings=new WeakMap();ccReviewDrawingState=null;ccReviewDrag=null;if($('ccSfStart').disabled&&!ccFreeSfBusy){ccSfRunId++;ccSfDestroy();$('ccSfStart').disabled=false;$('ccSfStop').disabled=true;}ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');ccVariation=null;$('ccProVariation').classList.add('hidden');if($('ccReviewGenius'))$('ccReviewGenius').hidden=true;analysisRetry=null;$("analysisContent").classList.remove("retry-open");document.body.classList.remove('review-open');$('reviewClose').classList.add('hidden');analysisToken++;analysisRunning=false;analysisData=[];analysisPly=0;$('analysisPanel').classList.add('hidden');$('analysisContent').classList.add('hidden');$('analyzeBtn').disabled=false;$('analyzeBtn').textContent='🔍 Partie auswerten';}
 $('postgameAnalysisBtn').onclick=()=>{if(!analysisFinished())return;startAnalysis();$('analysisPanel').scrollIntoView({behavior:'smooth',block:'start'});}; $('analyzeBtn').onclick=startAnalysis; $('onlineReviewBtn').onclick=()=>{if(!onlineReviewAvailable())return;startAnalysis();$('analysisPanel').scrollIntoView({behavior:'smooth',block:'start'});}; $('reviewClose').onclick=()=>{analysisToken++;analysisRunning=false;ccFreeReview=null;$('ccFreeReviewPanel').classList.add('hidden');$('analysisContent').classList.remove('free-open');if($('ccSfStart').disabled&&!ccFreeSfBusy){ccSfRunId++;ccSfDestroy();$('ccSfStart').disabled=false;$('ccSfStop').disabled=true;}ccVariation=null;document.body.classList.remove('review-open');$('reviewClose').classList.add('hidden');$('analysisContent').classList.add('hidden');$('analyzeBtn').disabled=false;$('analyzeBtn').textContent='🔍 Partie auswerten';};
 $('analysisFirst').onclick=()=>showAnalysisPly(0);$('analysisPrev').onclick=()=>showAnalysisPly(analysisPly-1);$('analysisNext').onclick=()=>showAnalysisPly(analysisPly+1);$('analysisLast').onclick=()=>showAnalysisPly(history.length-1);
 
@@ -5563,14 +5623,60 @@ function ccReviewInspectSquare(event,showArrows){
  const point=i=>{let r=i>>4,f=i&7;if(flip){r=7-r;f=7-f;}return{x:f*100+50,y:r*100+50};};
  square.classList.add('cc-inspected-source');ccAppendMoveHints(svg,shape,point,targets,showArrows);board.append(svg);
 }
-$('analysisBoard').addEventListener('contextmenu',event=>{
+function ccReviewAnnotationPoint(i){
+ let r=i>>4,f=i&7;if(!ccReviewDrawingState?.team&&humanColor===-1){r=7-r;f=7-f;}return{x:f*100+50,y:r*100+50};
+}
+function ccReviewAnnotations(){if(!ccReviewDrawingState)return [];let list=ccReviewDrawings.get(ccReviewDrawingState);if(!list){list=[];ccReviewDrawings.set(ccReviewDrawingState,list);}return list;}
+function ccReviewRenderDrawings(){
+ const board=$('analysisBoard');board.querySelector('.cc-review-manual-layer')?.remove();
+ if(!ccReviewDrawingState)return;
+ const items=ccReviewAnnotations(),p=ccReviewDrag&&ccReviewDrag.to!==null&&ccReviewDrag.to!==ccReviewDrag.from?ccReviewDrag:null;
+ if(!items.length&&!p)return;
+ const ns='http://www.w3.org/2000/svg',shape=(name,attrs)=>{const el=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;};
+ const svg=shape('svg',{viewBox:'0 0 800 800',class:'arrow-layer cc-review-manual-layer','aria-hidden':'true'});
+ for(const item of p?[...items,p]:items){
+  const a=ccReviewAnnotationPoint(item.from),b=ccReviewAnnotationPoint(item.to),g=shape('g',{opacity:item===p?.5:.82});
+  if(item.from===item.to)g.append(shape('rect',{x:a.x-50,y:a.y-50,width:100,height:100,fill:item.color,'fill-opacity':.56}));
+  else{const geo=arrowGeometry(a,b,item===p);g.append(shape('path',{d:geo.path,fill:'none',stroke:item.color,'stroke-width':19,'stroke-linecap':'round','stroke-linejoin':'round'}),shape('polygon',{points:geo.head,fill:item.color}));}
+  svg.append(g);
+ }
+ board.append(svg);
+}
+function ccReviewToggleAnnotation(from,to,color){
+ const list=ccReviewAnnotations(),index=list.findIndex(a=>a.from===from&&a.to===to&&a.color===color);
+ if(index>=0)list.splice(index,1);else list.push({from,to,color});
+}
+function ccReviewTarget(event){
+ const board=$('analysisBoard'),el=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-review-square]');
+ return el&&board.contains(el)?Number(el.dataset.reviewSquare):null;
+}
+const ccReviewDrawBoard=$('analysisBoard');
+ccReviewDrawBoard.addEventListener('pointerdown',event=>{
+ if(event.button!==2||!ccReviewDrawingState)return;
+ const from=ccReviewTarget(event);if(from===null)return;
  event.preventDefault();
- const board=$('analysisBoard');
- board.querySelector('.cc-review-move-hints')?.remove();
- board.querySelectorAll('.cc-inspected-source').forEach(el=>el.classList.remove('cc-inspected-source'));
+ ccReviewDrawBoard.querySelector('.cc-review-move-hints')?.remove();
+ ccReviewDrawBoard.querySelectorAll('.cc-inspected-source').forEach(el=>el.classList.remove('cc-inspected-source'));
  if(ccFreeReview&&ccFreeReview.selected>=0){ccFreeReview.selected=-1;ccFreeDraw();}
  else if(analysisRetry&&!analysisRetry.solved&&analysisRetry.selected>=0){analysisRetry.selected=-1;reviewBoard(analysisPly);}
+ ccReviewDrag={id:event.pointerId,from,to:null,color:arrowColor(event),dragged:false};
+ try{ccReviewDrawBoard.setPointerCapture?.(event.pointerId);}catch{}
 });
+ccReviewDrawBoard.addEventListener('pointermove',event=>{
+ const d=ccReviewDrag;if(!d||event.pointerId!==d.id)return;
+ const to=ccReviewTarget(event);if(to!==null&&to!==d.from)d.dragged=true;
+ if(to!==d.to){d.to=to;ccReviewRenderDrawings();}
+});
+ccReviewDrawBoard.addEventListener('pointerup',event=>{
+ const d=ccReviewDrag;if(!d||event.pointerId!==d.id||event.button!==2)return;ccReviewDrag=null;
+ const to=ccReviewTarget(event);
+ if(to!==null&&to!==d.from)ccReviewToggleAnnotation(d.from,to,d.color);
+ else if(to===d.from&&!d.dragged)ccReviewToggleAnnotation(d.from,d.from,ccVisual.markColor==='auto'&&d.color==='#f39b29'?'#ed303c':d.color);
+ ccReviewRenderDrawings();
+});
+ccReviewDrawBoard.addEventListener('pointercancel',event=>{if(ccReviewDrag?.id===event.pointerId){ccReviewDrag=null;ccReviewRenderDrawings();}});
+ccReviewDrawBoard.addEventListener('contextmenu',event=>event.preventDefault());
+$('ccReviewClearDrawings').onclick=()=>{if(ccReviewDrawingState)ccReviewDrawings.delete(ccReviewDrawingState);ccReviewDrag=null;ccReviewRenderDrawings();};
 $('analysisBoard').addEventListener('click',event=>{if(!analysisRetry&&!ccFreeReview)ccReviewInspectSquare(event,false);});
 
 const ONLINE_VARIANTS={
@@ -9048,7 +9154,9 @@ for(const id of ['ccBoardWidth','ccLiveBoardWidth'])$(id).addEventListener('inpu
 $('ccDotSize').addEventListener('input',e=>{ccVisual.dotSize=Number(e.target.value);ccVisualSave();});
 $('ccDotColor').addEventListener('input',e=>{ccVisual.dotColor=e.target.value;ccVisualSave();});
 $('ccSmoothMoves').addEventListener('change',e=>{ccVisual.smooth=e.target.checked;ccVisualSave();});
-$('ccMarkColor').addEventListener('change',e=>{ccVisual.markColor=e.target.value;ccVisualSave();});
+for(const id of ['ccMarkColor','ccReviewMarkColor'])$(id).addEventListener('change',e=>{ccVisual.markColor=e.target.value;ccVisualSave();});
+$('ccMoveEffect').addEventListener('change',e=>{ccVisual.effect=e.target.value;ccVisualSave();});
+$('ccMoveSpeed').addEventListener('input',e=>{ccVisual.duration=Number(e.target.value);ccVisualSave();});
 $('ccVisualReset').onclick=()=>{ccVisual={...CC_VISUAL_DEFAULTS};ccVisualSave();};ccVisualApply();
 $("boardPalette").addEventListener("change",event=>{
  const palette=event.target.value;
