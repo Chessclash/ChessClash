@@ -12339,7 +12339,7 @@ function ccMMWatchHost(run){
     if(run!==ccMM.run){clearInterval(ccMM.hostReady);ccMM.hostReady=null;return;}
     seconds++;
     if(onlineHost&&onlineRoomFull()&&!onlineGameId){
-     const cat=eloCategory(),rating=onlineSeats[1]?.ratings?.[cat];if(ccMM.maxDiff&&(!Number.isFinite(rating)||Math.abs(rating-ccMM.rating)>ccMM.maxDiff)){void ccMMCancel('Der verbundene Gegner liegt außerhalb deiner Elo-Spanne. Bitte suche erneut.',true);return;}
+     const cat=ccMM.clock===0?'standard':ccMM.clock<=60?'bullet':'blitz',rating=onlineSeats[1]?.ratings?.[cat];if(ccMM.maxDiff&&(!Number.isFinite(rating)||Math.abs(rating-ccMM.rating)>ccMM.maxDiff)){void ccMMCancel('Der verbundene Gegner liegt außerhalb deiner Elo-Spanne. Bitte suche erneut.',true);return;}
      ccMMClearHandles();ccMM.phase='idle';ccMMUi();ccMMStatus('♟️ Gegner verbunden – die Partie startet!');
      const ticket=ccMM.ticket;ccMM.ticket=null;ccMM.ownRoom='';void ccMMDeleteTicket(ticket);
      startOnlineGame();
@@ -12399,7 +12399,7 @@ async function ccMMBegin(){
  try{if(!ccCloud)await ccCloudInit();}catch(e){ccMMStatus('Firebase noch nicht eingerichtet: '+e.message);return;}
  ccMM.run++;const run=ccMM.run;
  ccMM.phase='searching';ccMM.maxDiff=Number($('ccMMEloRange').value)||0;ccMM.variant=playVariant;ccMM.clock=playVariant==='uno'?0:Number($('timeMode').value);
- ccMM.rating=ratingOf(loadElo(),localId(),ccMM.clock>0&&ccMM.clock<=120?'bullet':ccMM.clock>0?'blitz':'standard');
+ ccMM.rating=ratingOf(loadElo(),localId(),ccMM.clock>0&&ccMM.clock<=60?'bullet':ccMM.clock>0?'blitz':'standard');
  ccMM.createdAt=0;ccMM.startedAt=Date.now();ccMM.claimedBy=null;ccMMUi();ccMMInfo();
  ccMMStatus('🔎 Suche nach Spielern mit ähnlicher Elo …');
  ccMM.stopwatch=setInterval(()=>{if(run===ccMM.run&&ccMM.phase!=='idle'){const elapsed=Date.now()-ccMM.startedAt;$('ccMMClock').textContent=Math.floor(elapsed/1000)+' s';$('ccMMRange').textContent='Elo '+ccMM.rating+' · ±'+ccMMRatingRange(elapsed);}},1000);
