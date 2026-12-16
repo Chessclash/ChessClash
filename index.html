@@ -792,6 +792,7 @@ body.live-piece-held,body.live-piece-held #board .square{cursor:grabbing}
 #analysisPanel :is(.review-good,.review-inaccuracy){--move-ink:#ffe092;--move-bg:#4a3a21;--move-edge:#ecc25a}
 #analysisPanel :is(.review-mistake,.review-blunder){--move-ink:#ffb6be;--move-bg:#532834;--move-edge:#f57d90}
 #analysisPanel .review-brilliant{--move-ink:#a6deff;--move-bg:#173659;--move-edge:#4babf2}
+#analysisPanel .review-tricky{--move-ink:#b6f6ed;--move-bg:#164744;--move-edge:#41d7c3}
 #analysisPanel .analysis-eval[class*="review-"]{color:var(--move-ink);background:var(--move-bg)}
 #analysisPanel .analysis-list .review-move[class*="review-"]{color:var(--move-ink);background:var(--move-bg);border-color:var(--move-edge)}
 #analysisPanel .analysis-list .review-move[class*="review-"].active{outline:2px solid var(--move-edge);outline-offset:-4px}
@@ -4689,6 +4690,39 @@ function isBrilliantReviewMove(before,after,move,reply,score,loss){
  if(!['n','b','r','q'].includes(moved)||after.b[move.t]!==before.b[move.f])return false;
  return values[moved]-(victim?values[victim.toLowerCase()]:0)>=180;
 }
+// Tricky: a sound practical move that leaves the opponent exactly one clearly stronger reply.
+function ccTrickyEligible(before,after,loss,genius,mate){
+ return !genius&&!mate&&Number.isFinite(loss)&&loss<=95&&before.t===-after.t&&
+ ![before,after].some(s=>s.atomic||s.dice||s.team||s.fog||s.floor||s.bets||s.bingo||s.swapRights!==undefined);
+}
+function ccTrickyDetail(after,first,second){
+ if(!first||!second||!first.m||!second.m||uci(first.m)===uci(second.m)||
+    !Number.isFinite(first.score)||!Number.isFinite(second.score)||
+    Math.abs(first.score)>450||first.score-second.score<120)return '';
+ return 'Tricky: '+notation(after,first.m)+' ist laut Analyse die einzige deutlich stärkere Antwort. Andere Antworten können die gegnerische Stellung erheblich verschlechtern. Das ist eine praktische Chance, keine Garantie.';
+}
+function ccLocalTricky(before,after,loss,genius,mate,playedCandidate){
+ if(!ccTrickyEligible(before,after,loss,genius,mate)||!playedCandidate?.pv?.[0])return '';
+ const replies=legal(after),best=playedCandidate.pv[0],bestScore=after.t*playedCandidate.score;
+ if(replies.length<2||!Number.isFinite(bestScore)||Math.abs(bestScore)>450)return '';
+ // Probe the other replies at the same depth as the original position search.
+ let second=null;
+ for(const m of replies){
+  if(uci(m)===uci(best))continue;
+  const score=after.t*reviewSearch(apply(after,m),1).score;
+  if(!Number.isFinite(score)||bestScore-score<120)return '';
+  if(!second||score>second.score)second={m,score};
+ }
+ return ccTrickyDetail(after,{m:best,score:bestScore},second);
+}
+function ccSfTricky(before,after,loss,genius,mate,afterEval){
+ if(!ccTrickyEligible(before,after,loss,genius,mate))return '';
+ const [a,b]=afterEval.lines||[];
+ if(!a||!b||a.depth<6||b.depth<6||Math.abs(a.depth-b.depth)>1)return '';
+ const replies=legal(after);
+ const first=replies.find(m=>uci(m)===a.pv?.[0]),second=replies.find(m=>uci(m)===b.pv?.[0]);
+ return ccTrickyDetail(after,{m:first,score:a.score},{m:second,score:b.score});
+}
 function analyseOne(ply){
  const before=history[ply],after=history[ply+1],rec=records[ply],moves=legal(before);
  if(!moves.length)return null;
@@ -4704,16 +4738,18 @@ function analyseOne(ply){
  const tactic=!rec?.bonusUci&&!Number.isInteger(rec?.hole)?ccTacticOfMove(before,after,played):'';
  const genius=!!brilliant||!!(tactic&&(mate||loss<=95));
  const geniusDetail=brilliant?'Starkes Figurenopfer, das laut lokaler Stellungsbewertung nahe an der besten Fortsetzung liegt.':genius?tactic:'';
- const label=genius?'✨ Genialer Zug':mate?'Schachmatt':loss<=15?'Bester Zug':loss<=45?'Sehr gut':loss<=95?'Gut':loss<=180?'Ungenauigkeit':loss<=350?'Fehler':'Grober Fehler';
- const category=genius?'brilliant':mate?'best':loss<=15?'best':loss<=95?'good':loss<=180?'inaccuracy':loss<=350?'mistake':'blunder';
+ const trickyDetail=rec?.bonusUci||Number.isInteger(rec?.hole)?'':ccLocalTricky(before,after,loss,genius,mate,playedCandidate);
+ const tricky=!!trickyDetail;
+ const label=genius?'✨ Genialer Zug':mate?'Schachmatt':tricky?'Tricky !?':loss<=15?'Bester Zug':loss<=45?'Sehr gut':loss<=95?'Gut':loss<=180?'Ungenauigkeit':loss<=350?'Fehler':'Grober Fehler';
+ const category=genius?'brilliant':mate?'best':tricky?'tricky':loss<=15?'best':loss<=95?'good':loss<=180?'inaccuracy':loss<=350?'mistake':'blunder';
  const line=[best.m,...reviewSearch(apply(before,best.m),3).pv];
  const alternatives=candidates.slice(0,3).map((candidate,i)=>{
   const pv=[candidate.m,...candidate.pv];
   return {uci:uci(candidate.m),name:notation(before,candidate.m),score:candidate.score,rank:i+1,line:reviewLine(before,pv),moves:pv};
  });
  const radar=ccRadarCandidate(before,best.m,best.pv[0],best.score,played,loss);
- const explanation=(genius?geniusDetail+' ':'')+reviewExplain(before,after,played,best.m,loss);
- return {label,category,genius,geniusDetail,radar,loss,best:notation(before,best.m),played:notation(before,played),bestUci:uci(best.m),score:actual,bestScore:best.score,bestLine:reviewLine(before,line),alternatives,explanation,isBest:uci(played)===uci(best.m)};
+ const explanation=(genius?geniusDetail+' ':tricky?trickyDetail+' ':'')+reviewExplain(before,after,played,best.m,loss);
+ return {label,category,genius,geniusDetail,trickyDetail,radar,loss,best:notation(before,best.m),played:notation(before,played),bestUci:uci(best.m),score:actual,bestScore:best.score,bestLine:reviewLine(before,line),alternatives,explanation,isBest:uci(played)===uci(best.m)};
 }
 function reviewBoard(ply){
  const retry=analysisRetry,s=retry?.state||ccVariation?.states[ccVariation.step]||history[ply],board=$('analysisBoard');board.replaceChildren();
@@ -4817,7 +4853,7 @@ function ccProChartAndMoments(){
  element('polyline',{points,fill:'none',stroke:'#f9e4a4','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'});
  for(let i=0;i<valid.length;i++){
   const r=valid[i],p=scorePoints[i+1],danger=r.category==='mistake'||r.category==='blunder';
-  const circle=element('circle',{cx:p[0],cy:p[1],r:danger?5.5:3.3,fill:danger?'#fa768f':r.genius?'#64e6fa':'#f9e4a4',stroke:'#172343','stroke-width':1.4,tabindex:0,role:'button','aria-label':'Zug '+(i+1)+': '+records[i]?.san+', '+reviewScoreText(r.score)});
+  const circle=element('circle',{cx:p[0],cy:p[1],r:danger?5.5:3.3,fill:danger?'#fa768f':r.genius?'#64e6fa':r.category==='tricky'?'#41d7c3':'#f9e4a4',stroke:'#172343','stroke-width':1.4,tabindex:0,role:'button','aria-label':'Zug '+(i+1)+': '+records[i]?.san+', '+reviewScoreText(r.score)});
   const tip=document.createElementNS(svgNS,'title');tip.textContent=(i+1)+'. '+(records[i]?.san||'?')+' · '+reviewScoreText(r.score)+' · '+r.label;circle.append(tip);
   circle.addEventListener('click',()=>showAnalysisPly(i+1));
   circle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAnalysisPly(i+1);}});
@@ -4933,7 +4969,7 @@ function reviewSummary(){
   const div=document.createElement('div');div.className='review-summary-card';
   const h=document.createElement('strong');h.textContent=title;const big=document.createElement('div');big.className='review-summary-big';big.textContent=data.length?'≈ '+approximate+' %':'–';
   const small=document.createElement('small');small.textContent='Geschätzte Zuggenauigkeit';
-  const sub=document.createElement('p');sub.textContent='✨ '+data.filter(r=>r.genius).length+' geniale Züge · '+errors+' Fehler (davon '+blunders+' grobe) · Ø '+Math.round(avg)+' cp Verlust';div.append(h,big,small,sub);root.append(div);
+  const sub=document.createElement('p');sub.textContent='✨ '+data.filter(r=>r.genius).length+' geniale Züge · !? '+data.filter(r=>r.category==='tricky').length+' Tricky · '+errors+' Fehler (davon '+blunders+' grobe) · Ø '+Math.round(avg)+' cp Verlust';div.append(h,big,small,sub);root.append(div);
  }
  const timeline=$('ccAccuracyTimeline'),bars=$('ccAccuracyBars');bars.replaceChildren();timeline.classList.toggle('hidden',!analysisData.length);
  analysisData.forEach((r,i)=>{if(!r)return;const bar=document.createElement('button');bar.type='button';bar.className='cc-accuracy-bar '+(records[i]?.player===-1?'black':'white');const percent=ccAccuracyOfLoss(r.loss);bar.style.height=Math.max(5,percent)+'px';bar.title='Zug '+(i+1)+' · '+(records[i]?.san||'?')+' · ca. '+percent+' % · '+r.label;bar.setAttribute('aria-label',bar.title);bar.onclick=()=>showAnalysisPly(i+1);bars.append(bar);});
@@ -10792,13 +10828,15 @@ function ccSfMakeRecord(ply,beforeEval,afterEval){
  const mate=check(after)&&legal(after).length===0;
  const tactic=ccTacticOfMove(before,after,played);
  const genius=!mate&&!!tactic&&loss<=30&&!beforeEval.lines.some(x=>x.depth<4);
- const label=genius?'✨ Genialer Zug':mate?'Schachmatt':loss<=15?'Bester Zug':loss<=45?'Sehr gut':loss<=95?'Gut':loss<=180?'Ungenauigkeit':loss<=350?'Fehler':'Grober Fehler';
- const category=genius?'brilliant':mate||loss<=15?'best':loss<=95?'good':loss<=180?'inaccuracy':loss<=350?'mistake':'blunder';
+ const trickyDetail=ccSfTricky(before,after,loss,genius,mate,afterEval);
+ const tricky=!!trickyDetail;
+ const label=genius?'✨ Genialer Zug':mate?'Schachmatt':tricky?'Tricky !?':loss<=15?'Bester Zug':loss<=45?'Sehr gut':loss<=95?'Gut':loss<=180?'Ungenauigkeit':loss<=350?'Fehler':'Grober Fehler';
+ const category=genius?'brilliant':mate?'best':tricky?'tricky':loss<=15?'best':loss<=95?'good':loss<=180?'inaccuracy':loss<=350?'mistake':'blunder';
  const best=first?.moves[0]||played;
  const geniusDetail=genius?tactic:'';
  const radar=ccRadarCandidate(before,best,first?.moves[1],cpBefore,played,loss);
- const explanation=(genius?geniusDetail+' ':'')+reviewExplain(before,after,played,best,loss)+' (Engine: Stockfish 19 Lite; Bewertung in Bauerneinheiten.)';
- return {label,category,genius,geniusDetail,radar,loss,best:notation(before,best),played:notation(before,played),bestUci:uci(best),score:cpAfter,bestScore:cpBefore,bestLine:first?.line||'',alternatives:choices,explanation,isBest:uci(played)===uci(best),engine:'stockfish19'};
+ const explanation=(genius?geniusDetail+' ':tricky?trickyDetail+' ':'')+reviewExplain(before,after,played,best,loss)+' (Engine: Stockfish 19 Lite; Bewertung in Bauerneinheiten.)';
+ return {label,category,genius,geniusDetail,trickyDetail,radar,loss,best:notation(before,best),played:notation(before,played),bestUci:uci(best),score:cpAfter,bestScore:cpBefore,bestLine:first?.line||'',alternatives:choices,explanation,isBest:uci(played)===uci(best),engine:'stockfish19'};
 }
 async function ccSfAnalyze(){
  if(!analysisFinished()){ccSfText('Bitte zuerst die Partie beenden.');return;}
@@ -11724,6 +11762,7 @@ function ccCoachLesson(r,ply){
  const piece=move&&before?.b?.[move.f]?.toLowerCase();
  const name={p:'Bauern',n:'Springer',b:'Läufer',r:'Turm',q:'Damen',k:'Königs'}[piece]||'Figuren';
  if(r?.category==='brilliant')return 'Starker taktischer Einfall! Prüfe die drohenden Antworten und erkläre, weshalb das Opfer funktioniert.';
+ if(r?.category==='tricky')return r.trickyDetail||'Dieser Zug stellt den Gegner vor eine schwierige Entscheidung. Prüfe, welche Antwort ihn rettet.';
  if(r?.loss>=350)return 'Großer Bewertungsverlust. Vor dem nächsten Zug: Prüfe Schachgebote, direkte Schlagzüge und ungedeckte Figuren. Vergleiche mit '+(r.best||'der besten gefundenen Alternative')+'.';
  if(r?.loss>=180)return 'Hier lohnt es sich, die gegnerische Antwort vorauszuberechnen. Trainiere mindestens zwei Halbzüge weiter und vergleiche mit '+(r.best||'der Empfehlung')+'.';
  if(r?.loss>=95)return 'Etwas ungenau: Überlege, ob du '+name+' besser entwickeln oder eine konkrete Drohung beantworten kannst. Prüfe '+(r.best||'die Alternative')+'.';
