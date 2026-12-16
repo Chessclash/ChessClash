@@ -1886,7 +1886,23 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
 @keyframes ccMateBurst{0%{opacity:0;transform:rotate(var(--angle)) translateY(0)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(var(--distance)) rotate(100deg)}}
 @keyframes ccMateImpact{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#mateSplash strong,#ccMateParticles i{animation:none!important}#ccMateParticles{display:none}}
-</style></head><body>
+</style>
+<style>
+.cc-explorer-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#ccExplorerPanel[hidden],#ccOpeningLearnPanel[hidden],#ccExplorerRetry[hidden]{display:none!important}
+.cc-explorer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.cc-explorer-board{width:100%;max-width:560px;aspect-ratio:1;margin:0 auto 10px;container-type:inline-size}
+.cc-explorer-board .square{font:inherit;border:0;padding:0;min-width:0;min-height:0;position:relative;cursor:pointer}
+.cc-explorer-board .piece{font-size:78cqh;line-height:1;pointer-events:none}
+.cc-explorer-board .cc-explorer-selected{box-shadow:inset 0 0 0 4px #f4cb69}
+.cc-explorer-board .cc-explorer-target::after{content:"";position:absolute;left:37%;top:37%;width:26%;height:26%;border-radius:100%;background:#142c2bb0;z-index:4;pointer-events:none}
+.cc-explorer-stats{min-width:0}.cc-explorer-table-wrap{overflow-x:auto}.cc-explorer-table{width:100%;border-collapse:collapse;font-size:.88rem}.cc-explorer-table th{text-align:left;color:var(--muted);font-size:.77rem;padding:8px 5px}.cc-explorer-table td{padding:9px 5px;border-top:1px solid #ffffff20;vertical-align:middle}.cc-explorer-table td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}.cc-explorer-table button{min-width:50px;padding:7px 10px}.cc-explorer-table td:last-child{min-width:140px}
+.cc-explorer-bar{width:100%;display:flex;border-radius:6px;overflow:hidden;height:17px;margin-bottom:5px;background:#ffffff16}.cc-explorer-bar i{display:block;height:100%}.cc-explorer-w{background:#75c992}.cc-explorer-d{background:#aaaec4}.cc-explorer-l{background:#e8767f}
+.cc-explorer-pct{display:flex;justify-content:space-between;font-size:.75rem;gap:4px;font-variant-numeric:tabular-nums}.cc-explorer-pct span:first-child{color:#a7e6bc}.cc-explorer-pct span:nth-child(2){color:#c4c6d6}.cc-explorer-pct span:last-child{color:#ffacb3}
+#ccExplorerOverall{background:#ffffff09;border:1px solid #ffffff15;border-radius:10px;padding:9px;margin:10px 0}#ccExplorerOverall:empty{display:none}#ccExplorerOverall strong{display:block;margin-bottom:8px}#ccExplorerLine{overflow-wrap:anywhere;min-height:2em}
+@media(max-width:850px){.cc-explorer-layout{grid-template-columns:1fr}.cc-explorer-board{max-width:480px}}
+</style>
+</head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2293,7 +2309,7 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
     <div class="practice-choices">
       <button class="choice practice-choice" type="button" data-menu-link="puzzle-rush"><strong>🧩 Puzzle Rush</strong><span>3 Minuten · 3 Leben · möglichst viele Aufgaben lösen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="tactics"><strong>♟️ Taktik</strong><span>Löse Mattaufgaben und Springergabeln.</span></button>
-      <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Sieh dir Eröffnungen Zug für Zug an.</span></button>
+      <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Eröffnungen lernen und echte Partiequoten vergleichen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="endgames"><strong>♜ Endspiel-Duelle</strong><span>Spiele eine Endspielstellung aus beiden Rollen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="race"><strong>🏁 Taktik-Rennen</strong><span>Fünf Aufgaben im Duell gegen einen Freund.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="daily"><strong>📅 Tagesaufgabe</strong><span>Jeden Tag dieselbe Stellung für alle.</span></button>
@@ -2384,7 +2400,12 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
   <div class="cc-book-practice-shortcut"><strong>📖 Dein Repertoire</strong><span>Deine eigenen Eröffnungen und Ergebnisse ansehen.</span><button type="button" class="btn" data-menu-link="my-openings">Mein Eröffnungsbuch</button></div>
     <button id="returnFromMatchOpening" type="button" class="btn practice-back hidden">← Zur Partie</button>
     <button class="btn practice-back" type="button" data-menu-link="practice">← Übungen</button>
-    <div class="openings-layout">
+    <div class="cc-explorer-tabs" role="group" aria-label="Eröffnungsbereich"><button type="button" class="btn active" id="ccOpeningLearn" aria-pressed="true">Varianten lernen</button><button type="button" class="btn" id="ccOpeningExplore" aria-pressed="false">📊 Eröffnungsdatenbank</button></div>
+    <section id="ccExplorerPanel" hidden aria-labelledby="ccExplorerTitle">
+      <h3 id="ccExplorerTitle">Eröffnungsdatenbank</h3>
+      <div class="cc-explorer-layout"><div><div class="board cc-explorer-board" id="ccExplorerBoard" role="group" aria-label="Interaktives Eröffnungsbrett"></div><div class="opening-actions"><button type="button" class="btn" id="ccExplorerReset">Anfang</button><button type="button" class="btn" id="ccExplorerBack">← Zug zurück</button></div><p id="ccExplorerLine" class="profile-tip"></p><label for="ccExplorerMove">Weiterer legaler Zug</label><select id="ccExplorerMove"><option value="">Zug auswählen</option></select></div><div class="arena-card cc-explorer-stats"><label for="ccExplorerSource">Datenquelle</label><select id="ccExplorerSource"><option value="masters">Meisterpartien · Lichess</option><option value="local">Chess Clash · lokale Partien</option></select><p id="ccExplorerStatus" role="status" aria-live="polite"></p><div id="ccExplorerOverall"></div><div class="cc-explorer-table-wrap"><table class="cc-explorer-table"><thead><tr><th scope="col">Zug</th><th scope="col">Partien</th><th scope="col">Sieg · Remis · Niederlage</th></tr></thead><tbody id="ccExplorerRows"></tbody></table></div><p class="profile-tip" id="ccExplorerHint"></p><button class="btn" type="button" id="ccExplorerRetry" hidden>Erneut laden</button><p class="profile-tip">Meisterdaten: <a href="https://lichess.org" target="_blank" rel="noopener noreferrer">Lichess</a>. Die Quoten beziehen sich auf die am Zug befindliche Farbe, nicht auf eine garantierte Gewinnchance.</p></div></div>
+    </section>
+    <div class="openings-layout" id="ccOpeningLearnPanel">
       <div>
         <label for="openingSelect">Eröffnung auswählen</label>
         <select id="openingSelect"></select>
@@ -2408,7 +2429,7 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
     <div class="cc-book-toolbar"><span id="ccBookPlayer" class="cc-book-player">Kein Profil gewählt</span><div class="cc-book-tabs" role="group" aria-label="Eröffnungsfarbe"><button type="button" class="btn active" id="ccBookBoth" aria-pressed="true">Beide</button><button type="button" class="btn" id="ccBookWhite" aria-pressed="false">⚪ Weiß</button><button type="button" class="btn" id="ccBookBlack" aria-pressed="false">⚫ Schwarz</button></div></div>
     <div class="cc-book-overview" id="ccBookOverview" aria-live="polite"></div>
     <div id="ccBookEntries" class="cc-book-entries"></div>
-    <div class="cc-book-footer"><button type="button" class="btn primary" id="ccBookPractice">♟️ Eröffnungen am Brett üben</button><button type="button" class="btn" data-menu-link="scores">📊 Zu meinen Statistiken</button></div>
+    <div class="cc-book-footer"><button type="button" class="btn primary" id="ccBookPractice">♟️ Eröffnungen am Brett üben</button><button type="button" class="btn" id="ccBookExplorer">📊 Eröffnungsdatenbank</button><button type="button" class="btn" data-menu-link="scores">📊 Zu meinen Statistiken</button></div>
     <p class="cc-book-note">Hinweis: Die Namen werden aus den Anfangszügen grob erkannt. Einige seltene Varianten sind zusammengefasst. Ältere Ergebnis-Einträge ohne gespeicherte Eröffnung können nicht zugeordnet werden. Die Daten bleiben lokal, bis ein Cloud-Profil ausdrücklich synchronisiert wird.</p>
   </section>
 
@@ -3971,7 +3992,7 @@ function recordMatch(result,winner){
  const white=shownName(1),black=shownName(-1);
  const {atomic,dice,swapRights,bets,fog,floor,bingo,chaos}=history.at(-1);
  const elo=ccHandicapActive||chaos||bingo||floor||fog||bets||atomic||dice||swapRights!==undefined||mode==='hotseat'&&(!activeWhiteId||!activeBlackId)?null:eloUpdate(winner,mode==='bot'&&botColor===1?null:activeWhiteId,mode==='bot'&&botColor===-1?null:activeBlackId,eloCategory(),activeBot.rating);lastEloChange=elo;
- const entry={handicap:ccHandicapActive||null,id:'match-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),isoDate:new Date().toISOString(),opening:ccOpeningName(records),elo,date:new Date().toLocaleDateString('de-DE'),whiteId:mode==='bot'&&botColor===1?null:activeWhiteId,blackId:mode==='bot'&&botColor===-1?null:activeBlackId,white,black,gameMode:chaos?'Chaos Clash':bingo?'Schach-Bingo':floor?'Der Boden bricht weg':fog?'Nebelkrieg':bets?'Wette vor dem Zug':swapRights!==undefined?'Figurentausch':dice?'Würfelschach':atomic?'Atomschach':timeLimit===0?'Klassisch':timeLimit/60+' Min.',winner,mode};
+ const entry={handicap:ccHandicapActive||null,id:'match-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),isoDate:new Date().toISOString(),opening:ccOpeningName(records),openingMoves:ccExplorerRecordedMoves(),elo,date:new Date().toLocaleDateString('de-DE'),whiteId:mode==='bot'&&botColor===1?null:activeWhiteId,blackId:mode==='bot'&&botColor===-1?null:activeBlackId,white,black,gameMode:chaos?'Chaos Clash':bingo?'Schach-Bingo':floor?'Der Boden bricht weg':fog?'Nebelkrieg':bets?'Wette vor dem Zug':swapRights!==undefined?'Figurentausch':dice?'Würfelschach':atomic?'Atomschach':timeLimit===0?'Klassisch':timeLimit/60+' Min.',winner,mode};
  ccLastSavedMatchId=entry.id;
  try{localStorage.setItem(MATCH_PROFILE_KEY,JSON.stringify([entry,...getProfileMatches()].slice(0,500)));}catch(e){}
  renderMatches();showEloChange();
@@ -6700,7 +6721,7 @@ function recordOnlineMatch(winner){
  const elo=onlineVariant==='classic'?eloUpdate(winner,localWhite?ownId:null,localWhite?null:ownId,eloCategory(),other?.ratings[eloCategory()]??1000):null;
  lastEloChange=elo;
  const names=color=>activeOnlineSeats().filter(seat=>seat?.color===color).map(seat=>seat.name).join(' & ');
- const entry={id:'match-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),isoDate:new Date().toISOString(),opening:ccOpeningName(records),elo,date:new Date().toLocaleDateString('de-DE'),whiteId:localWhite?ownId:null,blackId:localWhite?null:ownId,
+ const entry={id:'match-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),isoDate:new Date().toISOString(),opening:ccOpeningName(records),openingMoves:onlineVariant==='classic'?ccExplorerRecordedMoves():null,elo,date:new Date().toLocaleDateString('de-DE'),whiteId:localWhite?ownId:null,blackId:localWhite?null:ownId,
   white:names(1),black:names(-1),gameMode:ONLINE_VARIANTS[onlineVariant],winner,mode:'online'};
  ccLastSavedMatchId=entry.id;
  try{localStorage.setItem(playedKey,'1');}catch(e){}
@@ -8835,7 +8856,7 @@ $("practiceMatchOpening").onclick=()=>{
  $("start").classList.remove("hidden");
  showMenuPage("openings",true);
  $("returnFromMatchOpening").classList.remove("hidden");
- openingSelect.value=String(opening.index);
+ ccExplorerSwitch(false);openingSelect.value=String(opening.index);
  loadOpening(opening.index);
 };
 $("returnFromMatchOpening").onclick=()=>{
@@ -8904,6 +8925,124 @@ openingSelect.addEventListener('change',()=>loadOpening(Number(openingSelect.val
 $('openingReset').onclick=()=>{openingPly=0;renderOpening();};
 $('openingPrevious').onclick=()=>{if(openingPly>0){openingPly--;renderOpening();}};
 $('openingNext').onclick=()=>{if(openingPly<openingLine.moves.length){openingPly++;renderOpening();}};
+
+/* Opening explorer: independent board; actual master counts and locally recorded classical moves. */
+const CC_EXPLORER_MAX=40;
+const ccExplorer={states:[parseFen(FEN)],path:[],labels:[],selected:-1,last:null,active:false,seq:0,controller:null,timer:null,cache:new Map(),blockedUntil:0};
+function ccExplorerRecordedMoves(){
+ const start=history[0];
+ if(!start||endgameSession||ccHandicapActive||start.atomic||start.chaos||start.dice||start.team||start.swapRights!==undefined||start.bets||start.fog||start.floor||start.bingo||start.t!==1||start.full!==1||start.c!==15||start.b.join('')!==parseFen(FEN).b.join(''))return null;
+ const steps=records.slice(0,CC_EXPLORER_MAX).map(r=>r.uci);return steps.every(x=>typeof x==='string'&&/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(x))?steps:null;
+}
+function ccExplorerLocalCounts(matches,path){
+ const totals={white:0,draws:0,black:0,moves:[]},rows=new Map();
+ for(const m of matches){
+  if(!m||![1,0,-1].includes(m.winner)||m.handicap)continue;
+  const classical=m.gameMode==='Klassisch'||m.gameMode==='Klassisches Schach'||/^\d+(?:\.\d+)? Min\.$/.test(m.gameMode||'');
+  const steps=Array.isArray(m.openingMoves)?m.openingMoves:classical&&Array.isArray(m.cinema?.moves)&&m.cinema.frames?.[0]==='rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'?m.cinema.moves.map(x=>x.uci):null;
+  if(!steps||!steps.length||path.length>steps.length||!path.every((x,i)=>x===steps[i]))continue;
+  const k=m.winner===1?'white':m.winner===-1?'black':'draws';totals[k]++;
+  const next=steps[path.length];if(!next||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(next))continue;
+  if(!rows.has(next))rows.set(next,{uci:next,white:0,draws:0,black:0});rows.get(next)[k]++;
+ }
+ totals.moves=[...rows.values()];return totals;
+}
+function ccExplorerTotal(r){return ['white','draws','black'].reduce((n,k)=>n+(Number.isSafeInteger(r?.[k])&&r[k]>=0?r[k]:0),0);}
+function ccExplorerPercents(r,color){
+ const n=ccExplorerTotal(r);if(!n)return [0,0,0];
+ const a=(color===1?[r.white,r.draws,r.black]:[r.black,r.draws,r.white]).map(x=>100*(Number.isSafeInteger(x)&&x>=0?x:0)/n);
+ const p=a.map(Math.floor);for(const i of [0,1,2].sort((x,y)=>(a[y]-p[y])-(a[x]-p[x])).slice(0,100-p.reduce((x,y)=>x+y,0)))p[i]++;
+ return p;
+}
+function ccExplorerBar(r,color){
+ const box=document.createElement('div'),bar=document.createElement('div'),labels=document.createElement('div');bar.className='cc-explorer-bar';labels.className='cc-explorer-pct';
+ const pct=ccExplorerPercents(r,color);bar.setAttribute('role','img');bar.setAttribute('aria-label',pct.map((n,i)=>['Sieg','Remis','Niederlage'][i]+' '+n+' %').join(', '));
+ pct.forEach((v,i)=>{const segment=document.createElement('i');segment.className=['cc-explorer-w','cc-explorer-d','cc-explorer-l'][i];segment.style.width=v+'%';bar.append(segment);const label=document.createElement('span');label.textContent=v+' %';label.title=['Sieg','Remis','Niederlage'][i];labels.append(label);});
+ box.append(bar,labels);return box;
+}
+function ccExplorerNormalizeMove(state,code){
+ const moves=legal(state);return moves.find(m=>uci(m)===code)||moves.find(m=>m.flag==='castle'&&sq(m.f)+sq(m.t>m.f?m.f+3:m.f-4)===code);
+}
+function ccExplorerNode(tag,txt){const el=document.createElement(tag);el.textContent=txt;return el;}
+function ccExplorerDraw(){
+ const state=ccExplorer.states.at(-1),legalMoves=legal(state),board=$('ccExplorerBoard'),fragment=document.createDocumentFragment(),targets=new Set(legalMoves.filter(m=>m.f===ccExplorer.selected).map(m=>m.t));
+ for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+  const square=row*16+col,piece=state.b[square],cell=document.createElement('button');cell.type='button';cell.className='square '+((row+col)%2?'dark':'light');cell.setAttribute('aria-label',sq(square)+' '+(piece==='.'?'leer':piece));cell.dataset.square=square;
+  if(square===ccExplorer.selected)cell.classList.add('cc-explorer-selected');
+  if(square===ccExplorer.last?.f||square===ccExplorer.last?.t)cell.classList.add('opening-from');
+  if(targets.has(square))cell.classList.add('cc-explorer-target');
+  if(piece!=='.'){const icon=document.createElement('span');icon.className='piece '+(side(piece)===1?'whitepiece':'blackpiece');paintPiece(icon,piece);cell.append(icon);}
+  addBoardCoordinates(cell,square,row,col);fragment.append(cell);
+ }
+ board.replaceChildren(fragment);
+ $('ccExplorerLine').textContent=(ccExplorer.labels.length?ccExplorer.labels.map((x,i)=>(i%2?'':(Math.floor(i/2)+1)+'. ')+x).join(' '):'Ausgangsstellung')+' · '+(state.t===1?'Weiß':'Schwarz')+' am Zug';
+ $('ccExplorerReset').disabled=$('ccExplorerBack').disabled=!ccExplorer.path.length;
+ const select=$('ccExplorerMove');select.replaceChildren(new Option('Zug auswählen',''));
+ if(ccExplorer.path.length<CC_EXPLORER_MAX)for(const m of legalMoves)select.add(new Option(notation(state,m),uci(m)));
+ select.disabled=ccExplorer.path.length>=CC_EXPLORER_MAX||!legalMoves.length;
+}
+function ccExplorerPlay(code){
+ if(ccExplorer.path.length>=CC_EXPLORER_MAX)return;
+ const state=ccExplorer.states.at(-1),move=ccExplorerNormalizeMove(state,code);if(!move)return;
+ ccExplorer.labels.push(notation(state,move));ccExplorer.path.push(uci(move));ccExplorer.states.push(apply(state,move));ccExplorer.last=move;ccExplorer.selected=-1;ccExplorerDraw();ccExplorerRefresh();
+}
+function ccExplorerBack(reset=false){
+ if(reset){ccExplorer.states=[parseFen(FEN)];ccExplorer.path=[];ccExplorer.labels=[];}else if(ccExplorer.path.length){ccExplorer.states.pop();ccExplorer.path.pop();ccExplorer.labels.pop();}
+ ccExplorer.selected=-1;ccExplorer.last=ccExplorer.path.length?ccExplorerNormalizeMove(ccExplorer.states.at(-2),ccExplorer.path.at(-1)):null;ccExplorerDraw();ccExplorerRefresh();
+}
+function ccExplorerShowData(data,kind){
+ const state=ccExplorer.states.at(-1),color=state.t,rows=$('ccExplorerRows'),overall=$('ccExplorerOverall'),n=ccExplorerTotal(data);
+ rows.replaceChildren();overall.replaceChildren();$('ccExplorerRetry').hidden=true;
+ $('ccExplorerStatus').textContent=(color===1?'Weiß':'Schwarz')+' am Zug · '+n.toLocaleString('de-DE')+' Partien'+(data.opening?.name?' · '+data.opening.name:'');
+ if(n){overall.append(ccExplorerNode('strong','Alle Partien dieser Stellung'),ccExplorerBar(data,color));}
+ const moves=(Array.isArray(data.moves)?data.moves:[]).filter(r=>ccExplorerTotal(r)>0).map(r=>({r,move:ccExplorerNormalizeMove(state,r.uci)})).filter(x=>x.move).sort((a,b)=>ccExplorerTotal(b.r)-ccExplorerTotal(a.r));
+ const atLimit=ccExplorer.path.length>=CC_EXPLORER_MAX;
+ for(const {r,move} of moves){const tr=document.createElement('tr'),cell=document.createElement('td'),button=ccExplorerNode('button',notation(state,move));button.className='btn';button.type='button';button.disabled=atLimit;button.onclick=()=>ccExplorerPlay(uci(move));cell.append(button);const count=ccExplorerNode('td',ccExplorerTotal(r).toLocaleString('de-DE')),bar=document.createElement('td');bar.append(ccExplorerBar(r,color));tr.append(cell,count,bar);rows.append(tr);}
+ $('ccExplorerHint').textContent=(kind==='local'?'Abgeschlossene klassische Partien dieses Geräts mit derselben Zugfolge, einschließlich Bot-Partien. Ältere Spiele ohne Zugliste fehlen. ':'Meisterpartien mit dieser Stellung; häufigste Fortsetzungen zuerst. ')+(atLimit?'Grenze: 20 volle Eröffnungszüge.':!moves.length?'Keine gespeicherten Fortsetzungen – du kannst trotzdem legal weiterspielen.':'Klicke auf einen Zug, um die nächste Stellung zu untersuchen.');
+}
+function ccExplorerRefresh(){
+ clearTimeout(ccExplorer.timer);ccExplorer.controller?.abort();const id=++ccExplorer.seq;
+ if(!ccExplorer.active||$('menuOpenings').hidden)return;
+ const local=$('ccExplorerSource').value==='local';
+ $('ccExplorerRows').replaceChildren();$('ccExplorerOverall').replaceChildren();$('ccExplorerRetry').hidden=true;$('ccExplorerHint').textContent='';
+ if(local){ccExplorerShowData(ccExplorerLocalCounts(getProfileMatches(),ccExplorer.path),'local');return;}
+ const key=ccExplorer.path.join(','),cached=ccExplorer.cache.get(key);
+ if(cached){ccExplorerShowData(cached,'masters');return;}
+ if(Date.now()<ccExplorer.blockedUntil){$('ccExplorerStatus').textContent='Meisterdaten vorübergehend begrenzt. Bitte warte eine Minute oder wähle lokale Partien.';$('ccExplorerRetry').hidden=false;return;}
+ $('ccExplorerStatus').textContent='Meisterpartien werden geladen …';
+ ccExplorer.timer=setTimeout(async()=>{
+  const controller=new AbortController();ccExplorer.controller=controller;
+  const timeout=setTimeout(()=>controller.abort(),9000);
+  try{
+   const url=new URL('https://explorer.lichess.org/masters');url.searchParams.set('play',key);url.searchParams.set('moves','20');url.searchParams.set('topGames','0');
+   const res=await fetch(url,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/json'}});
+   if(res.status===429)ccExplorer.blockedUntil=Date.now()+60000;
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const data=await res.json();if(!Array.isArray(data.moves)||!['white','draws','black'].every(k=>Number.isSafeInteger(data[k])&&data[k]>=0))throw Error('Ungültige Antwort');
+   if(ccExplorer.cache.size>=100)ccExplorer.cache.delete(ccExplorer.cache.keys().next().value);ccExplorer.cache.set(key,data);
+   if(id===ccExplorer.seq&&ccExplorer.active)ccExplorerShowData(data,'masters');
+  }catch(err){
+   if(id!==ccExplorer.seq)return;
+   $('ccExplorerStatus').textContent='Meisterdaten gerade nicht erreichbar. Erneut versuchen oder lokale Partien auswählen.';$('ccExplorerRetry').hidden=false;
+  }finally{clearTimeout(timeout);if(ccExplorer.controller===controller)ccExplorer.controller=null;}
+ },240);
+}
+function ccExplorerSwitch(active){
+ ccExplorer.active=active;$('ccExplorerPanel').hidden=!active;$('ccOpeningLearnPanel').hidden=active;
+ for(const [id,on] of [['ccOpeningExplore',active],['ccOpeningLearn',!active]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on));}
+ if(active){ccExplorerDraw();ccExplorerRefresh();}else{clearTimeout(ccExplorer.timer);ccExplorer.controller?.abort();ccExplorer.seq++;}
+}
+$('ccOpeningExplore').onclick=()=>ccExplorerSwitch(true);$('ccOpeningLearn').onclick=()=>ccExplorerSwitch(false);
+$('ccExplorerReset').onclick=()=>ccExplorerBack(true);$('ccExplorerBack').onclick=()=>ccExplorerBack();
+$('ccExplorerMove').onchange=e=>{if(e.target.value)ccExplorerPlay(e.target.value);};$('ccExplorerSource').onchange=ccExplorerRefresh;$('ccExplorerRetry').onclick=ccExplorerRefresh;
+$('ccExplorerBoard').addEventListener('click',e=>{
+ const cell=e.target.closest('button[data-square]');if(!cell)return;
+ const square=Number(cell.dataset.square),state=ccExplorer.states.at(-1),choices=legal(state).filter(m=>m.f===ccExplorer.selected&&m.t===square);
+ if(choices.length===1){ccExplorerPlay(uci(choices[0]));return;}if(choices.length>1){$('ccExplorerStatus').textContent='Wähle die Umwandlungsfigur im Menü „Weiterer legaler Zug“. ';$('ccExplorerMove').focus();return;}
+ ccExplorer.selected=ccExplorer.selected===square?-1:side(state.b[square])===state.t?square:-1;ccExplorerDraw();
+});
+$('ccBookExplorer').onclick=()=>{showMenuPage('openings',true);ccExplorerSwitch(true);};
+
 const BOARD_PALETTES={classic:["#f0efd5","#799a5a"],ocean:["#d5e7f3","#527d9f"],wood:["#ecd4aa","#9d6547"],orchid:["#e8d7ef","#8c66a6"]};
 const APPEARANCE_KEY="chess-clash-appearance-v1";
 const PIXEL_FIGURES={
@@ -9394,6 +9533,7 @@ function showMenuPage(page,moveFocus=false){
   else{renderPracticePicker();loadTactic(nextRandomTactic(tactic?.index));}
  }
  for(const panel of menuPanels)panel.hidden=panel.dataset.menuPanel!==panelPage;
+ if(panelPage==='openings'){if(ccExplorer.active){ccExplorerDraw();ccExplorerRefresh();}}else if(ccExplorer.active){clearTimeout(ccExplorer.timer);ccExplorer.controller?.abort();ccExplorer.seq++;}
  for(const button of menuButtons){
   const currentPage=practicePage||page==='openings'||page==='endgames'||page==='puzzle-rush'?'practice':page;
   const selected=button.dataset.menuPage===currentPage;
