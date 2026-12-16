@@ -1902,6 +1902,18 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
 #ccExplorerOverall{background:#ffffff09;border:1px solid #ffffff15;border-radius:10px;padding:9px;margin:10px 0}#ccExplorerOverall:empty{display:none}#ccExplorerOverall strong{display:block;margin-bottom:8px}#ccExplorerLine{overflow-wrap:anywhere;min-height:2em}
 @media(max-width:850px){.cc-explorer-layout{grid-template-columns:1fr}.cc-explorer-board{max-width:480px}}
 </style>
+<style>
+body:not([data-cc-pointer="default"]) #board,body:not([data-cc-pointer="default"]) #board .square,body:not([data-cc-pointer="default"]) #board .live-grabbable{cursor:var(--cc-cursor,pointer)!important}
+body[data-cc-hero="on"] .arena-piece-hero{animation:ccHeroHover 3.2s ease-in-out infinite alternate;will-change:translate}body[data-cc-hero="on"] .hero-black{animation-delay:-1.6s}body[data-cc-hero="off"] .arena-piece-hero{animation:none!important}
+@keyframes ccHeroHover{from{translate:0 3px;filter:drop-shadow(0 10px 12px #0008)}to{translate:0 -12px;filter:drop-shadow(0 15px 20px #0009) brightness(1.13)}}
+#board .square.last:not(.selected):not(.premove-from):not(.premove-to){background-image:linear-gradient(color-mix(in srgb,var(--cc-last-color,#f6cf62) 48%,transparent),color-mix(in srgb,var(--cc-last-color,#f6cf62) 48%,transparent))!important;box-shadow:inset 0 0 0 2px var(--cc-last-color,#f6cf62)!important}
+body[data-cc-frame="gold"]{--cc-frame-fill:linear-gradient(130deg,#fff1ad,#bd7b24,#ffe5a0);--cc-frame-edge:#fff0aa}body[data-cc-frame="neon"]{--cc-frame-fill:linear-gradient(130deg,#50e7f6,#2d2375,#e663fd);--cc-frame-edge:#5ae7f5}body[data-cc-frame="wood"]{--cc-frame-fill:repeating-linear-gradient(5deg,#6e3d25 0 5px,#9e6843 5px 9px,#79472e 9px 14px);--cc-frame-edge:#b68955}body[data-cc-frame="custom"]{--cc-frame-fill:var(--cc-frame-color);--cc-frame-edge:var(--cc-frame-color)}
+body:is([data-cc-frame="gold"],[data-cc-frame="neon"],[data-cc-frame="wood"],[data-cc-frame="custom"]) :is(#mainBoardRim,#appearanceBoard){background:var(--cc-frame-fill)!important;padding:var(--cc-frame-width)!important;border:2px solid var(--cc-frame-edge)!important;box-shadow:0 0 18px color-mix(in srgb,var(--cc-frame-edge) 45%,transparent)!important}
+body[data-cc-frame="none"] #mainBoardRim,body[data-cc-frame="none"] #appearanceBoard{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease-out both}body[data-cc-genius="wave"] .cc-review-genius{animation:ccGeniusWave 1s ease-out both}body[data-cc-genius="bounce"] .cc-review-genius .cc-review-genius-icon{animation:ccGeniusBounce .75s ease-out both}body[data-cc-genius="none"] .cc-review-genius{animation:none!important}
+@keyframes ccGeniusSpark{0%{scale:.85;filter:brightness(1.9);box-shadow:0 0 44px #f7de8d}65%{scale:1.04}100%{scale:1;filter:brightness(1)}}@keyframes ccGeniusWave{0%{box-shadow:0 0 0 0 #7ae9ffb0}100%{box-shadow:0 0 0 18px #7ae9ff00}}@keyframes ccGeniusBounce{0%{transform:translateY(-28px) rotate(-35deg)}55%{transform:translateY(6px) rotate(12deg)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.arena-piece-hero,.cc-review-genius,.cc-review-genius-icon{animation:none!important}}
+</style>
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2060,7 +2072,7 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
 <section id="ccMatchmaker" class="cc-mm-box" aria-labelledby="ccMMTitle">
   <div class="cc-mm-heading"><span class="cc-mm-badge" aria-hidden="true">🌍</span><div><h3 id="ccMMTitle">Automatische Spielersuche</h3><p>Finde einen angemeldeten Spieler mit ähnlicher Elo – ohne Raumcode.</p></div></div>
   <div class="cc-mm-meter"><span class="cc-mm-orb" aria-hidden="true"></span><span id="ccMMMode">Spielmodus und Zeitkontrolle werden aus deiner Auswahl übernommen.</span></div>
-  <p id="ccMMStatus" role="status" aria-live="polite">Zum Suchen bitte mit deinem Online-Konto anmelden.</p>
+  <label for="ccMMEloRange">Gewünschter Elo-Abstand</label><select id="ccMMEloRange"><option value="0">Automatisch erweitern</option><option value="100">Maximal ±100 Elo</option><option value="200">Maximal ±200 Elo</option><option value="400">Maximal ±400 Elo</option><option value="750">Maximal ±750 Elo</option></select><p class="profile-tip">Spielvariante und Zeitmodus oben auswählen. Nur passende Kombinationen werden gesucht.</p><p id="ccMMStatus" role="status" aria-live="polite">Zum Suchen bitte mit deinem Online-Konto anmelden.</p>
   <div class="cc-mm-actions"><button class="btn primary" id="ccMMFind" type="button">🌍 Gegner finden</button><button class="btn cc-mm-cancel hidden" id="ccMMCancel" type="button">✕ Suche abbrechen</button><span id="ccMMClock" aria-live="off"></span><span id="ccMMRange" aria-live="off"></span></div>
   <button type="button" class="btn cc-mm-cloud-link" data-menu-link="cloud">☁️ Online-Konto einrichten / anmelden</button>
   <p class="cc-mm-hint">Voraussetzung: Firebase-Online-Konto und Firestore-Regeln aus der neuen ZIP. Zunächst für Zwei-Spieler-Modi; Vier-Spieler-Schach, Teamchaos und Nebelkrieg bleiben über private Räume spielbar.</p>
@@ -2212,6 +2224,10 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
   <section id="menuFriends" data-menu-panel="friends" class="menu-content cc-feature-page" hidden>
    <h2 tabindex="-1">👥 Freunde &amp; Herausforderungen</h2>
    <p class="cc-feature-intro">Speichere deine Freunde für schnelle Duelle. Die Liste liegt lokal auf diesem Gerät. Online-Einladungen schickst du weiterhin als Raumlink oder Code.</p>
+<section class="cc-feature-card" id="ccStudySection"><h3>♟️ Privater Schachraum</h3><p class="cc-mini-note">Trainiert oder analysiert gemeinsam auf einem synchronisierten Brett. Ohne Elo-Wertung, bis zu acht Personen. Der Gastgeber muss online bleiben.</p>
+<div id="ccStudySetup"><div class="cc-cup-setup-grid"><div><label for="ccStudyMode">Raumtyp</label><select id="ccStudyMode"><option value="training">Gemeinsames Training</option><option value="analysis">Gemeinsame Analyse</option></select></div><div><label for="ccStudyPreset">Startstellung</label><select id="ccStudyPreset"><option value="start">Grundstellung</option><option value="puzzle">Zufällige Taktikstellung</option><option value="fen">Eigene FEN-Stellung</option></select></div></div><label for="ccStudyFen">FEN (bei eigener Stellung)</label><input id="ccStudyFen" maxlength="180" placeholder="FEN einfügen"><label for="ccStudyNick">Anzeigename</label><input id="ccStudyNick" maxlength="24" placeholder="Dein Name"><div class="cc-inline"><button type="button" class="btn primary" id="ccStudyCreate">Raum erstellen</button></div><label for="ccStudyCode">Einladungscode</label><div class="cc-inline"><input id="ccStudyCode" maxlength="16" placeholder="16-stelliger Raumcode" autocomplete="off"><button type="button" class="btn" id="ccStudyJoin">Beitreten</button></div></div>
+<p role="status" aria-live="polite" id="ccStudyStatus" class="cc-mini-note">Noch nicht verbunden.</p><button class="btn hidden" type="button" id="ccStudyReturn">← Zur ursprünglichen Partieanalyse</button>
+<div id="ccStudyRoom" hidden><div class="cc-inline"><strong id="ccStudyTitle"></strong><button class="btn" id="ccStudyCopy" type="button">Einladungslink kopieren</button><button type="button" class="btn" id="ccStudyLeave">Verlassen</button></div><p id="ccStudyMembers" class="cc-mini-note"></p><div class="cc-explorer-layout"><div><div class="board cc-explorer-board" id="ccStudyBoard" role="group" aria-label="Gemeinsames Schachbrett"></div><div class="cc-inline"><button type="button" class="btn" id="ccStudyUndo">← Zug zurück</button><button type="button" class="btn" id="ccStudyReset">Startstellung</button><button type="button" class="btn" id="ccStudyClear">Markierungen löschen</button></div><label for="ccStudyMove">Legalen Zug auswählen</label><select id="ccStudyMove"></select><p class="profile-tip">Linksklick: Figur und Ziel. Rechtsklick: gemeinsame Feldmarkierung.</p></div><div><p id="ccStudyEval"></p><p id="ccStudyMoves" style="overflow-wrap:anywhere"></p><h4>Gemeinsame Notizen</h4><div id="ccStudyNotes" aria-live="polite" style="max-height:210px;overflow:auto;overflow-wrap:anywhere"></div><label for="ccStudyNote">Notiz hinzufügen</label><input id="ccStudyNote" maxlength="240" placeholder="Deine Idee zur Stellung"><button class="btn" id="ccStudyPost" type="button">Notiz senden</button></div></div></div></section>
    <div class="cc-feature-grid">
     <section class="cc-feature-card"><h3>＋ Freund hinzufügen</h3>
       <p id="ccFriendOwner" class="cc-mini-note"></p>
@@ -2267,14 +2283,14 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
        <div><label for="ccCupName">Turniername</label><input id="ccCupName" maxlength="44" placeholder="Royal Online Cup" value="Royal Online Cup"></div>
        <div><label for="ccCupNick">Dein Spielername</label><input id="ccCupNick" maxlength="24" placeholder="Dein Name"></div>
        <div><label for="ccCupSize">Plätze</label><select id="ccCupSize"><option value="4">4 Spieler</option><option value="8">8 Spieler</option><option value="16">16 Spieler</option></select></div>
-       <div><label for="ccCupTime">Spielzeit je Spieler</label><select id="ccCupTime"><option value="600">10 Minuten</option><option value="300">5 Minuten</option><option value="0">Ohne Uhr</option></select></div>
+       <div><label for="ccCupTime">Spielzeit je Spieler</label><select id="ccCupTime"><option value="600">10 Minuten</option><option value="300">5 Minuten</option><option value="180">3 Minuten</option><option value="60">1 Minute</option><option value="0">Ohne Uhr</option></select></div><div><label for="ccCupVariant">Spielregeln</label><select id="ccCupVariant"><option value="classic">Klassisch</option><option value="atomic">Atomschach</option><option value="dice">Würfelschach</option><option value="swap">Figurentausch</option></select></div><div><label for="ccCupSeed">Paarungen</label><select id="ccCupSeed"><option value="random">Zufällige Auslosung</option><option value="join">Reihenfolge der Anmeldung</option></select></div><p class="cc-mini-note">Privat per Code · K.-o.-System · Remis wird wiederholt.</p>
      </div>
      <button id="ccCupHostButton" class="btn primary" type="button">🏆 Online-Turnier erstellen</button>
      <div class="cc-cup-join cc-inline"><label for="ccCupJoinCode">Oder einem Turnier beitreten</label><div class="cc-cup-join-controls"><input id="ccCupJoinCode" maxlength="10" placeholder="Turniercode" autocomplete="off" autocapitalize="characters"><button id="ccCupJoinButton" type="button" class="btn cyan">🔗 Beitreten</button></div></div>
      <p id="ccCupStatus" class="cc-mini-note" role="status" aria-live="polite">Noch kein Online-Turnier verbunden.</p>
      <div id="ccCupLobby" class="cc-cup-lobby hidden">
        <div class="cc-cup-room-top"><div><small>DEIN TURNIERCODE</small><strong id="ccCupCode">—</strong></div><div class="cc-cup-join-controls"><button class="btn" id="ccCupCopyCode" type="button">📋 Code kopieren</button><button class="btn cyan" id="ccCupCopyLink" type="button">💌 Link kopieren</button></div></div>
-       <p id="ccCupRosterStatus" class="cc-mini-note"></p>
+       <p id="ccCupRosterStatus" class="cc-mini-note"></p><p id="ccCupRuleSummary" class="cc-mini-note"></p>
        <div id="ccCupRoster" class="cc-cup-roster"></div>
        <div class="cc-cup-join-controls"><button class="btn primary" id="ccCupStartButton" type="button">⚔️ Turnier starten</button><button class="btn" id="ccCupLeaveButton" type="button">← Turnierraum verlassen</button></div>
        <p class="cc-mini-note">Alle treten mit ihrem eigenen Gerät bei. Der Gastgeber muss die App und diesen Turnierraum geöffnet lassen. Die Partien verbinden sich über den vorhandenen Online-Modus.</p>
@@ -2309,7 +2325,7 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
     <div class="practice-choices">
       <button class="choice practice-choice" type="button" data-menu-link="puzzle-rush"><strong>🧩 Puzzle Rush</strong><span>3 Minuten · 3 Leben · möglichst viele Aufgaben lösen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="tactics"><strong>♟️ Taktik</strong><span>Löse Mattaufgaben und Springergabeln.</span></button>
-      <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Eröffnungen lernen und echte Partiequoten vergleichen.</span></button>
+      <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Eröffnungen lernen und echte Partiequoten vergleichen.</span></button><button class="choice practice-choice" type="button" id="ccStudyTrainingLink"><strong>👥 Online-Training</strong><span>Gemeinsames Brett mit Freunden.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="endgames"><strong>♜ Endspiel-Duelle</strong><span>Spiele eine Endspielstellung aus beiden Rollen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="race"><strong>🏁 Taktik-Rennen</strong><span>Fünf Aufgaben im Duell gegen einen Freund.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="daily"><strong>📅 Tagesaufgabe</strong><span>Jeden Tag dieselbe Stellung für alle.</span></button>
@@ -2471,6 +2487,11 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
 <label for="ccMateEffect">Schachmatt-Effekt</label><select id="ccMateEffect"><option value="classic">Klassisch</option><option value="gold">Goldregen</option><option value="burst">Funkenexplosion</option><option value="neon">Neon-Welle</option><option value="minimal">Minimal</option><option value="none">Aus</option></select><button type="button" class="btn" id="ccMatePreview">Schachmatt-Effekt testen</button>
 <label for="ccArenaTheme">Arena-Hintergrund</label><select id="ccArenaTheme"><option value="classic">Royal Dark</option><option value="nebula">Nebelgalaxie</option><option value="forest">Smaragdwald</option><option value="gold">Goldarena</option><option value="ocean">Tiefsee</option><option value="custom">Eigenes Bild</option></select>
 <div id="ccArenaImageBox" hidden><label for="ccArenaImageInput">Hintergrundbild (PNG, JPG, WebP · bis 800 KB)</label><input id="ccArenaImageInput" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" type="button" id="ccArenaImageRemove">Eigenes Bild entfernen</button><p class="profile-tip" id="ccArenaImageStatus" role="status"></p></div>
+<label for="ccPointerStyle">Mauszeiger im Spiel</label><select id="ccPointerStyle"><option value="default">Standard</option><option value="crosshair">Fadenkreuz</option><option value="crown">Krone</option><option value="diamond">Diamant</option><option value="arrow">Pfeil</option></select><label for="ccPointerColor">Mauszeiger-Farbe</label><input id="ccPointerColor" type="color" value="#f6ce69">
+<label><input id="ccHeroMotion" type="checkbox" checked> Animierte Figuren im Hauptmenü</label>
+<label for="ccGeniusMotion">Animation bei genialem Zug (Analyse)</label><select id="ccGeniusMotion"><option value="classic">Klassisch</option><option value="spark">Kristall-Funken</option><option value="wave">Leuchtwelle</option><option value="bounce">Diamant-Sprung</option><option value="none">Ohne Animation</option></select><button id="ccGeniusPreview" type="button" class="btn">Vorschau</button><div id="ccGeniusSample" class="cc-review-genius hidden"><div class="cc-review-genius-icon">💎</div><strong>Genialer Zug!</strong></div>
+<label for="ccLastColor">Farbe des letzten Zuges</label><input id="ccLastColor" type="color" value="#f6cf62">
+<label for="ccFrameStyle">Brettrahmen</label><select id="ccFrameStyle"><option value="classic">Original</option><option value="gold">Gold</option><option value="neon">Neon</option><option value="wood">Holz</option><option value="custom">Eigene Farbe</option><option value="none">Ohne Rahmen</option></select><label for="ccFrameColor">Eigene Rahmenfarbe</label><input id="ccFrameColor" type="color" value="#8c68df"><label for="ccFrameWidth">Rahmendicke <output id="ccFrameWidthValue"></output></label><input id="ccFrameWidth" type="range" min="2" max="18" step="1" value="7">
 <button type="button" class="btn" id="ccVisualReset">Brettsteuerung zurücksetzen</button></section>
 <button type="button" class="btn" id="appearanceReset">Standard wiederherstellen</button>
         <section aria-labelledby="settingsSoundTitle"><h3 id="settingsSoundTitle">Sounds</h3><button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details></section>
@@ -2536,7 +2557,7 @@ body[data-cc-arena=custom]{background-image:linear-gradient(#09142666,#09142699)
   </div>
 </section><div id="swapTurnBar" class="hidden"><button class="btn primary" id="swapTurnButton" type="button">🔄 Figuren tauschen</button><span id="swapTurnStatus" role="status" aria-atomic="true"></span></div><div id="teamTurnBar" class="hidden" role="status" aria-atomic="true"></div><div id="diceTurnBar" class="hidden"><button id="rollDice" class="btn primary" type="button">🎲 Würfeln</button><span id="diceTurnStatus" role="status" aria-atomic="true"></span></div><div class="clocks"><div id="whiteClockBox" class="clock"><small>⚪ WEISS</small><strong id="whiteClock">10:00</strong></div><div id="blackClockBox" class="clock"><small>⚫ SCHWARZ</small><strong id="blackClock">10:00</strong></div></div><div id="previewBanner" class="banner hidden">🔮 TESTMODUS · <span id="previewCount">0</span>/5 Halbzüge — echte Uhr läuft weiter!</div><p id="chessSeries" class="series-score hidden" aria-live="polite"></p><p id="endgameMatchGoal" class="hidden"></p><div class="match-rematch"><button type="button" id="postgameAnalysisBtn" class="btn postgame-analysis-btn hidden" aria-label="Partie nach dem Spiel analysieren">🔍 Analyse</button><button type="button" id="ccCinemaCurrent" class="btn hidden">🎬 Partien-Kino</button><button type="button" id="rematchBtn" class="btn primary hidden">🔁 Rückkampf</button></div><div id="previewActions" class="actions hidden"><button id="confirmBtn" class="btn primary">✓ Ersten Zug spielen</button><button id="previewUndoBtn" class="btn cyan">↶ Testzug zurück</button><button id="discardBtn" class="btn">✕ Verwerfen</button></div><section class="captured-panel" id="capturedChess" aria-label="Geschlagene Figuren"></section><div id="feedReplayBar" class="hidden"><span id="feedReplayStatus" role="status"></span><button class="btn cyan" id="feedResume" type="button">Zur Live-Partie</button></div><div id="ccActiveIncrement" class="profile-tip hidden"></div><div id="ccSaveStatus" class="profile-tip hidden" role="status"></div><div id="ccChaosEventBar" class="cc-chaos-event hidden" role="status" aria-live="polite"></div><div class="arena-board-rim" id="mainBoardRim"><div aria-label="Schachbrett" class="board" id="board" role="group"></div></div><div class="arrow-tools"><span>Linksklick: Zugpunkte an/aus · Zielfeld anklicken oder Figur ziehen · Rechtsklick: Markierung · Rechts ziehen: eigener Pfeil · Shift: Rot · Strg: Blau · Alt: Grün</span><div class="cc-hint-tools"><label class="cc-mark-label" for="ccMarkColor">Markierung<select id="ccMarkColor"><option value="auto">Standard</option><option value="#ed494f">Rot</option><option value="#2684df">Blau</option><option value="#27b376">Grün</option><option value="#f5d14c">Gelb</option><option value="#ad75ed">Lila</option><option value="#f39b29">Orange</option><option value="#2bd9e7">Türkis</option></select></label><label class="cc-board-live-size" for="ccLiveBoardWidth" title="Auch mit dem Mausrad über dem Brett anpassen">Brettgröße<input id="ccLiveBoardWidth" type="range" min="280" max="960" step="20" value="740"></label><button type="button" class="btn" id="ccHintArrowMode" aria-pressed="false" title="Automatische Zugpfeile zusätzlich zu den Punkten anzeigen">Zugpfeile: aus</button><button type="button" class="btn" id="clearArrows">✕ Zeichnungen</button></div></div>
 <div id="onlineGameBar" class="online-game-bar hidden"><span id="onlineGameStatus">🌐 Online verbunden</span><button type="button" id="onlineReviewBtn" class="btn primary hidden">🔍 Online-Partie analysieren</button><span id="onlineReviewTip" class="online-review-tip hidden">Die Analyse bleibt privat und beeinflusst weder deine Elo noch die Revanche.</span></div>
-<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · unbegrenzt pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">CHESS CLASH · PROFI-REVIEW</span><h3>🧠 Profi-Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="cc-review-board-rack"><div id="reviewEvalTrack" class="review-eval-track" role="img" aria-label="Stellung ausgeglichen"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div><div class="cc-review-board-actions"><button type="button" class="btn" id="ccReviewBestArrow" disabled>Beste Fortsetzung zeigen</button><button type="button" class="btn" id="ccReviewNextError" disabled>Nächster Fehler</button><button type="button" class="btn" id="ccReviewFreeBtn" disabled>Freie Analyse</button><button type="button" class="btn" id="ccReviewArrowToggle" aria-pressed="true" title="Türkis: gespielter Zug · Gold: empfohlener Zug">Zugpfeile: an</button></div><div class="cc-review-draw-controls"><label for="ccReviewMarkColor">Zeichenfarbe<select id="ccReviewMarkColor"><option value="auto">Standard</option><option value="#ed494f">Rot</option><option value="#2684df">Blau</option><option value="#27b376">Grün</option><option value="#f5d14c">Gelb</option><option value="#ad75ed">Lila</option><option value="#f39b29">Orange</option><option value="#2bd9e7">Türkis</option></select></label><button type="button" class="btn" id="ccReviewClearDrawings">✕ Eigene Zeichnungen</button></div><div class="cc-review-arrow-legend">Linksklick: Zugpunkte · Rechtsklick: Markierung · Rechts ziehen: eigener Pfeil · Shift: Rot · Strg: Blau · Alt: Grün<br>Automatisch: Türkis = gespielt, Gold = Empfehlung</div><section id="ccFreeReviewPanel" class="cc-free-review hidden" aria-label="Freie Analyse"><strong>Freie Variante</strong><p id="ccFreeReviewInfo" role="status"></p><div id="ccFreeReviewLine"></div><div class="cc-free-actions"><button type="button" class="btn" id="ccFreeUndo">↶ Zurück</button><button type="button" class="btn" id="ccFreeReset">Zur Ausgangsstellung</button><button type="button" class="btn" id="ccFreeLocal">Lokal analysieren</button><button type="button" class="btn" id="ccFreeStockfish">Stockfish prüfen</button></div><div id="ccFreePromote" class="cc-free-actions"></div><div id="ccFreeCandidates" class="cc-pro-candidates"></div></section><div id="reviewRetryPanel" class="hidden"><button id="reviewRetry" type="button" class="btn">Fehler nochmal spielen</button><p id="reviewRetryStatus" role="status"></p><div id="reviewRetryPromotions" class="actions"></div></div><div class="cc-pro-card" id="ccProGraphCard"><h4>📈 Stellungsverlauf</h4><p>Weiß oben, Schwarz unten. Tippe auf einen Punkt, um direkt zu diesem Zug zu springen.</p><div id="ccProGraph" class="cc-pro-graph"><p>Nach der Analyse erscheint hier der Bewertungsverlauf.</p></div><div class="cc-pro-legend"><span>◯ Helle Linie: Stellung aus Sicht von Weiß</span><span id="ccProChartStatus">Noch keine Daten</span></div></div></div><div class="review-detail"><div id="reviewSummary" class="review-summary"></div><div id="ccReviewQualityTable" class="cc-review-quality"></div><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="ccReviewGenius" class="cc-review-genius" hidden aria-live="polite"><div class="cc-review-genius-icon" aria-hidden="true">💎</div><div><strong>✨ GENIALER ZUG!</strong><p id="ccReviewGeniusDetail"></p></div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="cc-coach-move" id="ccCoachMove" role="status">💡 Wähle einen analysierten Zug, um einen konkreten Trainingstipp zu sehen.</div><button type="button" class="btn" id="ccReviewWhy" aria-expanded="false" disabled>Warum diese Bewertung?</button><p id="ccReviewWhyDetail" class="review-explanation hidden"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="cc-pro-card"><h4>♜ Top-3-Zugalternativen</h4><p class="cc-pro-accuracy-hint">Wähle eine Variante, um die Zugfolge auf dem Analysebrett anzusehen. Die Originalpartie bleibt unverändert.</p><div id="ccProCandidates" class="cc-pro-candidates"></div><div id="ccProVariation" class="cc-pro-variation hidden"><span id="ccProVariationText"></span><div class="actions"><button type="button" id="ccVarPrev" class="btn">◀ Variante zurück</button><button type="button" id="ccVarNext" class="btn">Variante weiter ▶</button><button type="button" id="ccVarBack" class="btn primary">↩ Originalpartie</button></div></div></div></div></div><details class="cc-review-extra"><summary>Engine & Analyseoptionen</summary><div class="cc-pro-toolbar"><label for="ccProDepth">🔬 Analyse-Tiefe</label><select id="ccProDepth"><option value="quick">Schnell · Grundanalyse</option><option value="tactical" selected>Taktisch · weitere Schlagzüge prüfen</option></select><button type="button" class="btn" id="ccCopyPgn">📋 Partie als PGN kopieren</button></div><div class="cc-sf-controls" id="ccSfControls"><label class="cc-review-engine-speed" for="ccSfStrength">Engine-Stärke <select id="ccSfStrength" aria-label="Stockfish-Analysezeit"><option value="120">⚡ Schnell</option><option value="300" selected>♟️ Gründlich</option><option value="650">🧠 Tief</option></select></label><button type="button" class="btn" id="ccSfStart">🧠 Mit Stockfish 19 analysieren</button><button type="button" class="btn" id="ccSfStop" disabled>■ Stoppen</button><p><strong>Stockfish Lite</strong> · echte Schachengine für normale Schachpartien, inklusive Online-Schach. Die Engine läuft im Hintergrund und benötigt beim ersten Mal Internet. <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener" style="color:#ffe49e">Stockfish.js · GPL-3.0</a></p><div id="ccSfStatus" class="cc-sf-status" role="status" aria-live="polite">Bereit. Die bisherige lokale Analyse funktioniert auch offline.</div></div></details><details class="cc-review-extra"><summary>Ausführlicher Analysebericht und Training</summary><section id="ccReviewInsights" class="cc-review-insights" aria-labelledby="ccReviewInsightsTitle"><div class="cc-insights-heading"><h4 id="ccReviewInsightsTitle">🎯 Dein Analyse-Bericht</h4><span id="ccReviewSource">Noch nicht analysiert</span></div><div id="ccReviewPhaseStats" class="cc-insights-phases"></div><div id="ccReviewCritical" class="cc-insights-critical"><p>Nach der Analyse erscheinen hier deine kritischsten Züge.</p></div></section><section class="cc-coach" id="ccCoachPanel" aria-label="Persönlicher Schachtrainer"><div class="cc-coach-title"><div><small>CHESS CLASH · TRAINER</small><h4>🧠 Dein Schachtrainer</h4></div><span class="cc-coach-tag">Nach der Analyse</span></div><p id="ccCoachLead" class="cc-coach-lead">Analysiere die Partie, damit dein Trainer die wichtigsten Lernmomente erkennt.</p><div id="ccCoachMoments" class="cc-coach-moments"></div><p class="cc-coach-note">Schachtrainer auf Basis der lokalen Analyse beziehungsweise Stockfish-Bewertungen – keine externe generative KI. Empfehlungen sind keine garantierten besten Züge.</p></section><section class="cc-pro-review" aria-label="Profi-Analyse"><div class="cc-pro-card" id="ccProMomentsCard"><h4>⚡ Entscheidende Wendepunkte</h4><div id="ccProMoments" class="cc-pro-moments"><span>Nach der Analyse siehst du die wichtigsten Fehler und taktischen Wendungen.</span></div></div></section><div id="ccAccuracyTimeline" class="cc-accuracy-timeline hidden"><h4>🎯 Genauigkeit pro Zug</h4><p>Tippe auf einen Balken, um den Zug im Review anzusehen.</p><div id="ccAccuracyBars" class="cc-accuracy-bars"></div></div></details><p class="analysis-note review-disclaimer">⚠️ Standardmäßig lokale Schätzungen. Bei aktivierter Stockfish-Analyse stammen Stellungsbewertungen und Alternativen von Stockfish Lite 19; Genauigkeitsprozent und Genial-Kriterien sind weiterhin eigene Näherungen. Bewertung, taktische Varianten, Genauigkeit und „geniale Züge“ sind Schätzungen. Bei komplizierten Stellungen und Sonderregeln können die Ergebnisse ungenau sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
+<div id="botPauseBar" class="bot-pause-bar hidden"><button type="button" id="botPauseBtn" class="btn cyan">⏸ Bot pausieren</button><span id="botPauseInfo">Während der Bot pausiert, kannst du Premoves setzen. Beide Uhren stehen still.</span></div><div id="premoveStrip" class="premove-strip hidden"><span id="premoveText">🔴 Premoves · unbegrenzt pro Spieler · je 0,1 s</span><button type="button" id="undoPremove">↶ Letzten löschen</button><button type="button" id="cancelPremove">✕ Alle löschen</button></div><section id="analysisPanel" class="analysis-panel hidden"><div class="review-heading"><div><span class="review-eyebrow">CHESS CLASH · PROFI-REVIEW</span><h3>🧠 Profi-Partienanalyse</h3><p id="reviewScope">Erkenne Wendepunkte, taktische Ideen und bessere Fortsetzungen.</p></div><div class="review-heading-actions"><button id="analyzeBtn" class="btn primary">🔍 Partie auswerten</button><button type="button" id="reviewClose" class="btn hidden">✕ Review schließen</button></div></div><div id="analysisContent" class="hidden"><div id="analysisProgress" class="analysis-note" role="status"></div><div class="review-workspace"><div class="review-board-area"><div class="review-board-top"><span id="reviewPosition">Ausgangsstellung</span><strong id="reviewScore">0,00</strong></div><div class="cc-review-board-rack"><div id="reviewEvalTrack" class="review-eval-track" role="img" aria-label="Stellung ausgeglichen"><div id="reviewEvalFill" class="review-eval-fill"></div></div><div id="analysisBoard" class="analysis-board" aria-label="Schachbrett der Partienanalyse"></div></div><div class="analysis-controls"><button id="analysisFirst" class="btn" title="Zum Anfang">⏮</button><button id="analysisPrev" class="btn" title="Vorheriger Zug">◀</button><button id="analysisNext" class="btn" title="Nächster Zug">▶</button><button id="analysisLast" class="btn" title="Zum Ende">⏭</button></div><div class="cc-review-board-actions"><button type="button" class="btn" id="ccReviewBestArrow" disabled>Beste Fortsetzung zeigen</button><button type="button" class="btn" id="ccReviewNextError" disabled>Nächster Fehler</button><button type="button" class="btn" id="ccReviewFreeBtn" disabled>Freie Analyse</button><button type="button" class="btn" id="ccReviewArrowToggle" aria-pressed="true" title="Türkis: gespielter Zug · Gold: empfohlener Zug">Zugpfeile: an</button></div><div class="cc-review-draw-controls"><label for="ccReviewMarkColor">Zeichenfarbe<select id="ccReviewMarkColor"><option value="auto">Standard</option><option value="#ed494f">Rot</option><option value="#2684df">Blau</option><option value="#27b376">Grün</option><option value="#f5d14c">Gelb</option><option value="#ad75ed">Lila</option><option value="#f39b29">Orange</option><option value="#2bd9e7">Türkis</option></select></label><button type="button" class="btn" id="ccReviewClearDrawings">✕ Eigene Zeichnungen</button></div><div class="cc-review-arrow-legend">Linksklick: Zugpunkte · Rechtsklick: Markierung · Rechts ziehen: eigener Pfeil · Shift: Rot · Strg: Blau · Alt: Grün<br>Automatisch: Türkis = gespielt, Gold = Empfehlung</div><section id="ccFreeReviewPanel" class="cc-free-review hidden" aria-label="Freie Analyse"><strong>Freie Variante</strong><p id="ccFreeReviewInfo" role="status"></p><div id="ccFreeReviewLine"></div><div class="cc-free-actions"><button type="button" class="btn" id="ccFreeUndo">↶ Zurück</button><button type="button" class="btn" id="ccFreeReset">Zur Ausgangsstellung</button><button type="button" class="btn" id="ccFreeLocal">Lokal analysieren</button><button type="button" class="btn" id="ccFreeStockfish">Stockfish prüfen</button></div><div id="ccFreePromote" class="cc-free-actions"></div><div id="ccFreeCandidates" class="cc-pro-candidates"></div></section><div id="reviewRetryPanel" class="hidden"><button id="reviewRetry" type="button" class="btn">Fehler nochmal spielen</button><p id="reviewRetryStatus" role="status"></p><div id="reviewRetryPromotions" class="actions"></div></div><div class="cc-pro-card" id="ccProGraphCard"><h4>📈 Stellungsverlauf</h4><p>Weiß oben, Schwarz unten. Tippe auf einen Punkt, um direkt zu diesem Zug zu springen.</p><div id="ccProGraph" class="cc-pro-graph"><p>Nach der Analyse erscheint hier der Bewertungsverlauf.</p></div><div class="cc-pro-legend"><span>◯ Helle Linie: Stellung aus Sicht von Weiß</span><span id="ccProChartStatus">Noch keine Daten</span></div></div></div><div class="review-detail"><button type="button" class="btn" id="ccStudyAnalysisLink">👥 Diese Stellung gemeinsam analysieren</button><div id="reviewSummary" class="review-summary"></div><div id="ccReviewQualityTable" class="cc-review-quality"></div><div id="analysisEval" class="analysis-eval">Ausgangsstellung</div><div id="ccReviewGenius" class="cc-review-genius" hidden aria-live="polite"><div class="cc-review-genius-icon" aria-hidden="true">💎</div><div><strong>✨ GENIALER ZUG!</strong><p id="ccReviewGeniusDetail"></p></div></div><div class="review-moves-title">Zugliste <small>Zum Springen anklicken</small></div><div id="analysisMoves" class="analysis-list"></div><div id="reviewMetrics" class="review-metrics"></div><h4>🧠 Was ist auf dem Brett passiert?</h4><p id="analysisSuggestion" class="review-explanation"></p><div class="cc-coach-move" id="ccCoachMove" role="status">💡 Wähle einen analysierten Zug, um einen konkreten Trainingstipp zu sehen.</div><button type="button" class="btn" id="ccReviewWhy" aria-expanded="false" disabled>Warum diese Bewertung?</button><p id="ccReviewWhyDetail" class="review-explanation hidden"></p><div class="review-alternative"><strong>💡 Bessere Fortsetzung</strong><div id="reviewBestLine">–</div></div><div class="cc-pro-card"><h4>♜ Top-3-Zugalternativen</h4><p class="cc-pro-accuracy-hint">Wähle eine Variante, um die Zugfolge auf dem Analysebrett anzusehen. Die Originalpartie bleibt unverändert.</p><div id="ccProCandidates" class="cc-pro-candidates"></div><div id="ccProVariation" class="cc-pro-variation hidden"><span id="ccProVariationText"></span><div class="actions"><button type="button" id="ccVarPrev" class="btn">◀ Variante zurück</button><button type="button" id="ccVarNext" class="btn">Variante weiter ▶</button><button type="button" id="ccVarBack" class="btn primary">↩ Originalpartie</button></div></div></div></div></div><details class="cc-review-extra"><summary>Engine & Analyseoptionen</summary><div class="cc-pro-toolbar"><label for="ccProDepth">🔬 Analyse-Tiefe</label><select id="ccProDepth"><option value="quick">Schnell · Grundanalyse</option><option value="tactical" selected>Taktisch · weitere Schlagzüge prüfen</option></select><button type="button" class="btn" id="ccCopyPgn">📋 Partie als PGN kopieren</button></div><div class="cc-sf-controls" id="ccSfControls"><label class="cc-review-engine-speed" for="ccSfStrength">Engine-Stärke <select id="ccSfStrength" aria-label="Stockfish-Analysezeit"><option value="120">⚡ Schnell</option><option value="300" selected>♟️ Gründlich</option><option value="650">🧠 Tief</option></select></label><button type="button" class="btn" id="ccSfStart">🧠 Mit Stockfish 19 analysieren</button><button type="button" class="btn" id="ccSfStop" disabled>■ Stoppen</button><p><strong>Stockfish Lite</strong> · echte Schachengine für normale Schachpartien, inklusive Online-Schach. Die Engine läuft im Hintergrund und benötigt beim ersten Mal Internet. <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener" style="color:#ffe49e">Stockfish.js · GPL-3.0</a></p><div id="ccSfStatus" class="cc-sf-status" role="status" aria-live="polite">Bereit. Die bisherige lokale Analyse funktioniert auch offline.</div></div></details><details class="cc-review-extra"><summary>Ausführlicher Analysebericht und Training</summary><section id="ccReviewInsights" class="cc-review-insights" aria-labelledby="ccReviewInsightsTitle"><div class="cc-insights-heading"><h4 id="ccReviewInsightsTitle">🎯 Dein Analyse-Bericht</h4><span id="ccReviewSource">Noch nicht analysiert</span></div><div id="ccReviewPhaseStats" class="cc-insights-phases"></div><div id="ccReviewCritical" class="cc-insights-critical"><p>Nach der Analyse erscheinen hier deine kritischsten Züge.</p></div></section><section class="cc-coach" id="ccCoachPanel" aria-label="Persönlicher Schachtrainer"><div class="cc-coach-title"><div><small>CHESS CLASH · TRAINER</small><h4>🧠 Dein Schachtrainer</h4></div><span class="cc-coach-tag">Nach der Analyse</span></div><p id="ccCoachLead" class="cc-coach-lead">Analysiere die Partie, damit dein Trainer die wichtigsten Lernmomente erkennt.</p><div id="ccCoachMoments" class="cc-coach-moments"></div><p class="cc-coach-note">Schachtrainer auf Basis der lokalen Analyse beziehungsweise Stockfish-Bewertungen – keine externe generative KI. Empfehlungen sind keine garantierten besten Züge.</p></section><section class="cc-pro-review" aria-label="Profi-Analyse"><div class="cc-pro-card" id="ccProMomentsCard"><h4>⚡ Entscheidende Wendepunkte</h4><div id="ccProMoments" class="cc-pro-moments"><span>Nach der Analyse siehst du die wichtigsten Fehler und taktischen Wendungen.</span></div></div></section><div id="ccAccuracyTimeline" class="cc-accuracy-timeline hidden"><h4>🎯 Genauigkeit pro Zug</h4><p>Tippe auf einen Balken, um den Zug im Review anzusehen.</p><div id="ccAccuracyBars" class="cc-accuracy-bars"></div></div></details><p class="analysis-note review-disclaimer">⚠️ Standardmäßig lokale Schätzungen. Bei aktivierter Stockfish-Analyse stammen Stellungsbewertungen und Alternativen von Stockfish Lite 19; Genauigkeitsprozent und Genial-Kriterien sind weiterhin eigene Näherungen. Bewertung, taktische Varianten, Genauigkeit und „geniale Züge“ sind Schätzungen. Bei komplizierten Stellungen und Sonderregeln können die Ergebnisse ungenau sein.</p></div></section><div id="message" class="info" aria-live="polite">Wähle eine Figur und ihr Zielfeld.</div><div class="info">⏱️ Jeder hat seine eigene Uhr. Deine Zeit läuft auch im Testmodus weiter. Wer auf Zeit verliert, verliert die Partie — sofern der Gegner noch mattsetzen kann.</div></section>
 <aside class="panel arena-side-panel"><section id="matchOpening" class="match-opening hidden" aria-label="Eröffnung"><span>Eröffnung</span><strong id="matchOpeningName"></strong><button id="practiceMatchOpening" type="button" class="btn cyan hidden">Diese Eröffnung üben</button></section><section id="bingoPanel" class="match-opening hidden" aria-label="Bingo-Karten">
 <strong>Schach-Bingo</strong><div class="bingo-tabs"><button id="bingoWhite" type="button" class="btn" aria-pressed="true">Weiß</button><button id="bingoBlack" type="button" class="btn" aria-pressed="false">Schwarz</button></div><ul id="bingoGrid"></ul>
 </section><div id="gameMoveFeed"><details id="matchFeedDetails" open><summary class="match-disclosure">Move Feed</summary><div id="chat" class="chat"></div></details></div>
@@ -2801,16 +2822,22 @@ const CHESS_BOTS = {
 };
 function botLabel(bot){return bot.name+' ('+bot.rating+' Elo)';}
 let activeBot=CHESS_BOTS.mira;
-const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto',effect:'slide',duration:180,wheel:true,arrowWidth:19,arrowOpacity:80,mateEffect:'classic',arenaTheme:'classic'};
+const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto',effect:'slide',duration:180,wheel:true,arrowWidth:19,arrowOpacity:80,mateEffect:'classic',arenaTheme:'classic',pointerStyle:'default',pointerColor:'#f6ce69',heroMotion:true,geniusMotion:'classic',lastColor:'#f6cf62',frameStyle:'classic',frameColor:'#8c68df',frameWidth:7};
 function ccLoadVisual(){
  let raw={};try{raw=JSON.parse(localStorage.getItem('cc-board-controls-v1')||'{}')||{};}catch{}
  const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
- return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto',effect:['slide','bounce','fade','pulse','spin'].includes(raw.effect)?raw.effect:'slide',duration:Math.min(450,Math.max(90,Number(raw.duration)||180)),wheel:raw.wheel!==false,arrowWidth:Math.min(36,Math.max(6,Number(raw.arrowWidth)||19)),arrowOpacity:Math.min(100,Math.max(15,Number(raw.arrowOpacity)||80)),mateEffect:['classic','gold','burst','neon','minimal','none'].includes(raw.mateEffect)?raw.mateEffect:'classic',arenaTheme:['classic','nebula','forest','gold','ocean','custom'].includes(raw.arenaTheme)?raw.arenaTheme:'classic'};
+ return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto',effect:['slide','bounce','fade','pulse','spin'].includes(raw.effect)?raw.effect:'slide',duration:Math.min(450,Math.max(90,Number(raw.duration)||180)),wheel:raw.wheel!==false,arrowWidth:Math.min(36,Math.max(6,Number(raw.arrowWidth)||19)),arrowOpacity:Math.min(100,Math.max(15,Number(raw.arrowOpacity)||80)),mateEffect:['classic','gold','burst','neon','minimal','none'].includes(raw.mateEffect)?raw.mateEffect:'classic',arenaTheme:['classic','nebula','forest','gold','ocean','custom'].includes(raw.arenaTheme)?raw.arenaTheme:'classic',pointerStyle:['default','crosshair','crown','diamond','arrow'].includes(raw.pointerStyle)?raw.pointerStyle:'default',pointerColor:hex(raw.pointerColor)?raw.pointerColor:'#f6ce69',heroMotion:raw.heroMotion!==false,geniusMotion:['classic','spark','wave','bounce','none'].includes(raw.geniusMotion)?raw.geniusMotion:'classic',lastColor:hex(raw.lastColor)?raw.lastColor:'#f6cf62',frameStyle:['classic','gold','neon','wood','custom','none'].includes(raw.frameStyle)?raw.frameStyle:'classic',frameColor:hex(raw.frameColor)?raw.frameColor:'#8c68df',frameWidth:Math.min(18,Math.max(2,Number(raw.frameWidth)||7))};
 }
 let ccVisual=ccLoadVisual(),ccAnimationSeen=null,ccAnimationRun=null,ccDragMove=false;
 let ccArenaImage='';try{const saved=localStorage.getItem('cc-arena-image-v1')||'';if(saved.length<1100000&&/^data:image\/(png|jpeg|webp);base64,/i.test(saved))ccArenaImage=saved;}catch{}
 function ccVisualApply(){
  const root=document.documentElement.style;
+ for(const [id,key] of [['ccPointerStyle','pointerStyle'],['ccPointerColor','pointerColor'],['ccGeniusMotion','geniusMotion'],['ccLastColor','lastColor'],['ccFrameStyle','frameStyle'],['ccFrameColor','frameColor'],['ccFrameWidth','frameWidth']])$(id).value=ccVisual[key];
+ $('ccHeroMotion').checked=ccVisual.heroMotion;$('ccFrameWidthValue').textContent=ccVisual.frameWidth+' px';
+ document.body.dataset.ccPointer=ccVisual.pointerStyle;document.body.dataset.ccHero=ccVisual.heroMotion?'on':'off';document.body.dataset.ccGenius=ccVisual.geniusMotion;document.body.dataset.ccFrame=ccVisual.frameStyle;
+ root.setProperty('--cc-last-color',ccVisual.lastColor);root.setProperty('--cc-frame-color',ccVisual.frameColor);root.setProperty('--cc-frame-width',ccVisual.frameWidth+'px');
+ const paths={crosshair:'M16 2v28M2 16h28M11 16a5 5 0 1 0 10 0a5 5 0 1 0 -10 0',crown:'M3 9l8 7 5-12 5 12 8-7-4 17H7z',diamond:'M16 2l12 14-12 14L4 16z',arrow:'M3 2l23 18-11 1-4 9z'};
+ const path=paths[ccVisual.pointerStyle];if(path){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="'+path+'" fill="'+(ccVisual.pointerStyle==='crosshair'?'none':ccVisual.pointerColor)+'" stroke="#151b28" stroke-width="4" stroke-linejoin="round"/><path d="'+path+'" fill="'+(ccVisual.pointerStyle==='crosshair'?'none':ccVisual.pointerColor)+'" stroke="'+ccVisual.pointerColor+'" stroke-width="1.7" stroke-linejoin="round"/></svg>';root.setProperty('--cc-cursor','url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+(ccVisual.pointerStyle==='arrow'?'3 2':'16 16')+', crosshair');}else root.removeProperty('--cc-cursor');
  root.setProperty('--cc-user-board-width',ccVisual.width+'px');root.setProperty('--cc-dot-size',ccVisual.dotSize+'%');root.setProperty('--cc-dot-color',ccVisual.dotColor);
  for(const id of ['ccBoardWidth','ccLiveBoardWidth'])$(id).value=ccVisual.width;
  $('ccBoardWidthValue').textContent=ccVisual.width+' px';$('ccDotSize').value=ccVisual.dotSize;$('ccDotSizeValue').textContent=ccVisual.dotSize+' %';
@@ -5950,6 +5977,7 @@ function showOnlineRoster(){
 }
 function changeOnlineVariant(variant){
  if(!onlineHost||onlineGameId)return;
+ if(typeof ccCupMatchCurrent!=='undefined'&&ccCupMatchCurrent?.roomCode===onlineRoomCode&&ccCupLive&&variant!==(ccCupLive.variant||'classic'))return;
  onlineVariant=variant;
  const colors=onlineSeatColors(variant,humanColor);
  onlineSeats=onlineSeats.map((seat,index)=>seat?{...seat,color:colors[index]??null}:null);
@@ -6478,6 +6506,7 @@ function joinOnlineRoom(){return openOnlineRoom(false);}
 
 function startOnlineGame(){
  if(!onlineHost||!onlineRoomFull())return;
+ if(typeof ccCupMatchCurrent!=='undefined'&&ccCupMatchCurrent?.roomCode===onlineRoomCode&&ccCupLive){const v=ccCupLive.variant||'classic';if(onlineVariant!==v){onlineStatus('Turnierregeln: Wähle '+ONLINE_VARIANTS[v]+'.');return;}$('timeMode').value=String(ccCupLive.time);$('bestOfThree').checked=false;setPlayerColor(1);}
  const playingAgain=!!onlineGameId;
  if(onlineVariant!=='team'&&onlineVariant!=='four'){const colors=onlineSeatColors(onlineVariant,onlineGameId?-onlineSeats[0].color:humanColor);onlineSeats=onlineSeats.map((seat,index)=>seat?{...seat,color:colors[index]??null}:null);}
  onlineGameId=onlineNewId();onlineRevision=0;onlineReady.clear();onlineAwaitingMove=false;ccOnlinePaused=false;ccOnlineClockWasActive=false;
@@ -9331,6 +9360,10 @@ $('ccSmoothMoves').addEventListener('change',e=>{ccVisual.smooth=e.target.checke
 for(const id of ['ccMarkColor','ccReviewMarkColor'])$(id).addEventListener('change',e=>{ccVisual.markColor=e.target.value;ccVisualSave();});
 $('ccMoveEffect').addEventListener('change',e=>{ccVisual.effect=e.target.value;ccVisualSave();});
 $('ccMoveSpeed').addEventListener('input',e=>{ccVisual.duration=Number(e.target.value);ccVisualSave();});
+for(const [id,key] of [['ccPointerStyle','pointerStyle'],['ccPointerColor','pointerColor'],['ccGeniusMotion','geniusMotion'],['ccLastColor','lastColor'],['ccFrameStyle','frameStyle'],['ccFrameColor','frameColor']])$(id).oninput=e=>{ccVisual[key]=e.target.value;ccVisualSave();};
+$('ccFrameWidth').oninput=e=>{ccVisual.frameWidth=Number(e.target.value);ccVisualSave();};
+$('ccHeroMotion').onchange=e=>{ccVisual.heroMotion=e.target.checked;ccVisualSave();};
+$('ccGeniusPreview').onclick=()=>{const el=$('ccGeniusSample');el.classList.remove('hidden');el.style.animation='none';void el.offsetWidth;el.style.animation='';};
 $('ccWheelZoom').onchange=e=>{ccVisual.wheel=e.target.checked;ccVisualSave();};
 for(const [id,key] of [['ccArrowWidth','arrowWidth'],['ccArrowOpacity','arrowOpacity']])$(id).oninput=e=>{ccVisual[key]=Number(e.target.value);ccVisualSave();};
 $('ccMateEffect').onchange=e=>{ccVisual.mateEffect=e.target.value;ccVisualSave();};
@@ -11405,7 +11438,7 @@ async function ccCupOpen(host){
   if(!id||!/^[-\w]{12,90}$/.test(id)){id=ccCupId();try{sessionStorage.setItem('chess-clash-cup-id:'+code,id);}catch{}}
  }
  ccCupMeId=id;
- if(host)ccCupLive={code,name:$('ccCupName').value.trim().slice(0,44)||'Royal Online Cup',size,time:Number($('ccCupTime').value),started:false,members:[{id,name,online:true}],rounds:[],champion:null};
+ if(host)ccCupLive={code,name:$('ccCupName').value.trim().slice(0,44)||'Royal Online Cup',size,time:Number($('ccCupTime').value),variant:$('ccCupVariant').value,seed:$('ccCupSeed').value,started:false,members:[{id,name,online:true}],rounds:[],champion:null};
  try{ccCupPeer=host?new Peer(ccCupPeerId(code)):new Peer();}catch(error){ccCupPeerError(error);ccCupStop({silent:true});return;}
  const peer=ccCupPeer;
  const timer=setTimeout(()=>{if(session===ccCupSession&&ccCupPeer===peer&&!ccCupLive){ccCupMessage('⚠️ Zeitüberschreitung beim Verbinden.');ccCupStop({silent:true});}},18000);
@@ -11431,14 +11464,14 @@ async function ccCupOpen(host){
 function ccCupStart(){
  if(!ccCupHostMode||!ccCupLive||ccCupLive.started)return;
  if(ccCupLive.members.length!==ccCupLive.size||ccCupLive.members.some(m=>!m.online)){ccCupMessage('Es müssen alle '+ccCupLive.size+' Spieler verbunden sein.');return;}
- ccCupLive.rounds=ccCupRoundCreate(ccCupLive.size,ccCupLive.members);
+ const roster=[...ccCupLive.members];if(ccCupLive.seed==='random'){for(let i=roster.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roster[i],roster[j]]=[roster[j],roster[i]];}}ccCupLive.rounds=ccCupRoundCreate(ccCupLive.size,roster);
  ccCupLive.started=true;ccCupBroadcast();ccCupMessage('🏆 Turnier gestartet! Öffnet eure jeweilige Begegnung.');
 }
 function ccCupRender(){
  const cup=ccCupLive,root=$('ccCupLobby');root.classList.toggle('hidden',!cup);
  $('ccCupHostButton').disabled=!!ccCupPeer;$('ccCupJoinButton').disabled=!!ccCupPeer;
  if(!cup)return;
- $('ccCupCode').textContent=cup.code;
+ $('ccCupCode').textContent=cup.code;$('ccCupRuleSummary').textContent=(ONLINE_VARIANTS[cup.variant||'classic']||'Klassisch')+' · '+(cup.time?cup.time/60+' min':'ohne Uhr')+' · '+(cup.seed==='random'?'Zufallsauslosung':'Anmeldereihenfolge')+' · Remis: Wiederholung';
  $('ccCupRosterStatus').textContent=(cup.started?'⚔️ Turnier läuft · ':'⏳ Warteraum · ')+cup.members.length+' / '+cup.size+' Teilnehmer';
  const list=$('ccCupRoster');list.replaceChildren();
  for(const member of cup.members){
@@ -11478,7 +11511,7 @@ async function ccCupPlay(r,i){
  const host=ccCupMeId===m.a.id;
  ccCupMatchCurrent={cupCode:cup.code,r,i,roomCode:m.roomCode};
  if(onlinePeer||onlineConnecting)leaveOnline();
- selectOpponent('online');selectPlayVariant('classic');setPlayerColor(host?1:-1);
+ selectOpponent('online');selectPlayVariant(['classic','atomic','dice','swap'].includes(cup.variant)?cup.variant:'classic');setPlayerColor(host?1:-1);
  $('onlineNickname').value=ccCupNick();$('timeMode').value=String(cup.time);
  showMenuPage('play',false);
  ccCupMessage(host?'Online-Partie wird eröffnet …':'Verbinde mit dem Gegner …');
@@ -11487,7 +11520,7 @@ async function ccCupPlay(r,i){
 }
 function ccCupResultReport(winner){
  const link=ccCupMatchCurrent,cup=ccCupLive;
- if(!link||!cup||!cup.started||link.cupCode!==cup.code||mode!=='online'||onlineVariant!=='classic')return;
+ if(!link||!cup||!cup.started||link.cupCode!==cup.code||mode!=='online'||onlineVariant!==(cup.variant||'classic'))return;
  if(onlineRoomCode!==link.roomCode||!onlineGameId||![1,-1].includes(winner))return;
  const m=ccCupLinkMatch(link.r,link.i);if(!m||m.winner)return;
  const key=link.cupCode+':'+link.r+':'+link.i+':'+onlineGameId;
@@ -12199,7 +12232,7 @@ renderMatches();
 const CC_MM_COLLECTION='chessClashMatchmaking';
 const CC_MM_VARIANTS=new Set(['classic','uno','atomic','dice','swap','bet','floor','bingo']);
 const CC_MM_TTL=120000;
-let ccMM={run:0,phase:'idle',ticket:null,ownRoom:'',variant:'classic',clock:600,rating:1000,createdAt:0,
+let ccMM={run:0,phase:'idle',ticket:null,ownRoom:'',variant:'classic',clock:600,rating:1000,maxDiff:0,createdAt:0,
   ticks:null,watch:null,hostReady:null,stopwatch:null,startedAt:0,polling:false,claimedBy:null};
 function ccMMStatus(message){$('ccMMStatus').textContent=message;}
 function ccMMInfo(){
@@ -12212,7 +12245,7 @@ function ccMMUi(){
  $('ccMatchmaker').classList.toggle('searching',active);
  $('ccMMFind').classList.toggle('hidden',active);
  $('ccMMCancel').classList.toggle('hidden',!active);
- $('ccMMFind').disabled=active;
+ $('ccMMFind').disabled=active;$('ccMMEloRange').disabled=active;
  if(!active){$('ccMMClock').textContent='';$('ccMMRange').textContent='';ccMMInfo();}
 }
 function ccMMClearHandles(){
@@ -12236,14 +12269,14 @@ async function ccMMCancel(announcement='Gegnersuche abgebrochen.',closeRoom=true
  await ccMMDeleteTicket(ticket);
 }
 function ccMMTicketRef(uid){return ccCloud.firestore.doc(ccCloud.db,CC_MM_COLLECTION,uid);}
-function ccMMRatingRange(elapsed){return Math.min(750,200+Math.floor(Math.max(0,elapsed)/20000)*100);}
+function ccMMRatingRange(elapsed){return ccMM.maxDiff||Math.min(750,200+Math.floor(Math.max(0,elapsed)/20000)*100);}
 function ccMMCompatible(candidate,elapsed){
  if(!candidate||candidate.status!=='waiting'||candidate.ownerUid===ccCloudUser?.uid||candidate.variant!==ccMM.variant||candidate.clock!==ccMM.clock)return false;
  const now=Date.now();
  if(!Number.isFinite(candidate.expiresAt)||candidate.expiresAt<now+5000||!Number.isFinite(candidate.createdAt)||candidate.createdAt>now+30000)return false;
  if(!/^[A-Z0-9]{6,10}$/.test(candidate.roomCode||''))return false;
  const maxDiff=ccMMRatingRange(elapsed);
- return Number.isFinite(candidate.rating)&&candidate.rating>=0&&candidate.rating<=10000&&Math.abs(candidate.rating-ccMM.rating)<=maxDiff;
+ return Number.isFinite(candidate.rating)&&candidate.rating>=0&&candidate.rating<=10000&&Math.abs(candidate.rating-ccMM.rating)<=Math.min(maxDiff,[100,200,400,750].includes(candidate.maxDiff)?candidate.maxDiff:750);
 }
 async function ccMMClaimCandidates(run,onlyOlder=false){
  if(run!==ccMM.run||!ccCloudUser)return null;
@@ -12306,6 +12339,7 @@ function ccMMWatchHost(run){
     if(run!==ccMM.run){clearInterval(ccMM.hostReady);ccMM.hostReady=null;return;}
     seconds++;
     if(onlineHost&&onlineRoomFull()&&!onlineGameId){
+     const cat=eloCategory(),rating=onlineSeats[1]?.ratings?.[cat];if(ccMM.maxDiff&&(!Number.isFinite(rating)||Math.abs(rating-ccMM.rating)>ccMM.maxDiff)){void ccMMCancel('Der verbundene Gegner liegt außerhalb deiner Elo-Spanne. Bitte suche erneut.',true);return;}
      ccMMClearHandles();ccMM.phase='idle';ccMMUi();ccMMStatus('♟️ Gegner verbunden – die Partie startet!');
      const ticket=ccMM.ticket;ccMM.ticket=null;ccMM.ownRoom='';void ccMMDeleteTicket(ticket);
      startOnlineGame();
@@ -12336,7 +12370,8 @@ async function ccMMHostQueue(run){
  const payload={ownerUid:ccCloudUser.uid,name:(onlineName()||'Spieler').slice(0,24),status:'waiting',
   variant:ccMM.variant,clock:ccMM.clock,rating:ccMM.rating,roomCode:ccMM.ownRoom,
   createdAt:ccMM.createdAt,expiresAt:Date.now()+CC_MM_TTL};
- await ccCloud.firestore.setDoc(ccMM.ticket,payload);
+ if(ccMM.maxDiff)payload.maxDiff=ccMM.maxDiff;
+ try{await ccCloud.firestore.setDoc(ccMM.ticket,payload);}catch(e){if(!ccMM.maxDiff||!String(e.code).includes('permission-denied'))throw e;delete payload.maxDiff;await ccCloud.firestore.setDoc(ccMM.ticket,payload);}
  if(run!==ccMM.run){await ccMMDeleteTicket(ccMM.ticket);return;}
  ccMM.phase='waiting';ccMMUi();ccMMStatus('🌍 Suche läuft! Raum bereit. Warte auf einen passenden Gegner …');ccMMWatchHost(run);
  ccMM.ticks=setInterval(async()=>{
@@ -12363,7 +12398,7 @@ async function ccMMBegin(){
  if(!ccCloudUser){ccMMStatus('Bitte zuerst unter „☁️ Online-Konto“ mit Firebase anmelden.');return;}
  try{if(!ccCloud)await ccCloudInit();}catch(e){ccMMStatus('Firebase noch nicht eingerichtet: '+e.message);return;}
  ccMM.run++;const run=ccMM.run;
- ccMM.phase='searching';ccMM.variant=playVariant;ccMM.clock=playVariant==='uno'?0:Number($('timeMode').value);
+ ccMM.phase='searching';ccMM.maxDiff=Number($('ccMMEloRange').value)||0;ccMM.variant=playVariant;ccMM.clock=playVariant==='uno'?0:Number($('timeMode').value);
  ccMM.rating=ratingOf(loadElo(),localId(),ccMM.clock>0&&ccMM.clock<=120?'bullet':ccMM.clock>0?'blitz':'standard');
  ccMM.createdAt=0;ccMM.startedAt=Date.now();ccMM.claimedBy=null;ccMMUi();ccMMInfo();
  ccMMStatus('🔎 Suche nach Spielern mit ähnlicher Elo …');
@@ -12381,6 +12416,7 @@ const ccMMOriginalLeaveHandler=$('onlineLeaveRoom').onclick;
 $('onlineLeaveRoom').onclick=function(...args){if(ccMM.phase!=='idle')void ccMMCancel('Öffentlichen Raum verlassen.',false);ccMMOriginalLeaveHandler?.apply(this,args);};
 const ccMMOriginalRenderPlaySelection=renderPlaySelection;
 renderPlaySelection=function(...args){const result=ccMMOriginalRenderPlaySelection(...args);
+ if(typeof ccCupMatchCurrent!=='undefined'&&ccCupMatchCurrent?.roomCode===onlineRoomCode&&ccCupLive){for(const id of Object.values(PLAY_VARIANT_BUTTONS))$(id).disabled=true;$('timeMode').disabled=true;return result;}
  if(ccMM.phase!=='idle'){
   for(const id of Object.values(PLAY_VARIANT_BUTTONS))$(id).disabled=true;
   for(const id of Object.values(PLAY_OPPONENT_BUTTONS))$(id).disabled=true;
@@ -13373,4 +13409,116 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 })();
 </script>
 <script defer src="./menu-ui.js?v=24"></script>
+
+<script id="ccSharedStudyScript">
+(function(){
+ const $s=id=>document.getElementById(id);
+ const room=$s('ccStudyRoom'),setup=$s('ccStudySetup'),status=$s('ccStudyStatus');
+ let peer=null,conn=null,host=false,model=null,clients=new Map(),session=0,timer=null,selected=-1,original=false,busy=false;
+ const say=t=>status.textContent=t;
+ const tx=(c,m)=>{try{if(c?.open){c.send(m);return true;}}catch{}return false;};
+ const name=()=>($s('ccStudyNick').value.trim()||onlineName()||'Gast').slice(0,24);
+ const validCode=x=>/^[A-F0-9]{16}$/.test(x||'');
+ const roomPeer=code=>'chessclash-study-v1-'+code.toLowerCase();
+ function replay(fen,moves){
+  if(!Array.isArray(moves)||moves.length>180)throw Error('Zu viele Züge');
+  const states=[parseFen(fen)],labels=[];
+  for(const code of moves){if(typeof code!=='string')throw Error('Ungültiger Zug');const p=states.at(-1),m=legal(p).find(x=>uci(x)===code);if(!m)throw Error('Ungültiger Zug');labels.push(notation(p,m));states.push(apply(p,m));}
+  return {states,labels,state:states.at(-1)};
+ }
+ function validState(m){
+  if(!m||!validCode(m.code)||!['training','analysis'].includes(m.kind)||!Number.isSafeInteger(m.rev)||m.rev<0||typeof m.fen!=='string'||!Array.isArray(m.notes)||m.notes.length>50||!m.notes.every(n=>n&&typeof n.name==='string'&&n.name.length<=24&&typeof n.text==='string'&&n.text.length<=240)||!Array.isArray(m.marks)||m.marks.length>64||!m.marks.every(i=>Number.isInteger(i)&&i>=0&&i<128&&on(i))||!Array.isArray(m.members)||m.members.length>8||!m.members.every(n=>typeof n==='string'&&n.length<=24))return false;
+  try{replay(m.fen,m.moves);return true;}catch{return false;}
+ }
+ function show(){
+  setup.hidden=!!model;room.hidden=!model;for(const id of ['ccStudyCreate','ccStudyJoin'])$s(id).disabled=busy||!!peer;
+  if(!model)return;
+  const {state,labels}=replay(model.fen,model.moves),moves=legal(state),target=new Set(moves.filter(x=>x.f===selected).map(x=>x.t)),board=$s('ccStudyBoard'),frag=document.createDocumentFragment();
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){const i=r*16+f,p=state.b[i],cell=document.createElement('button');cell.type='button';cell.dataset.square=i;cell.className='square '+((r+f)%2?'dark':'light');cell.setAttribute('aria-label',sq(i)+' '+p);if(i===selected)cell.classList.add('cc-explorer-selected');if(target.has(i))cell.classList.add('cc-explorer-target');if(model.marks.includes(i))cell.style.boxShadow='inset 0 0 0 5px #f4a44b';if(p!=='.'){const icon=document.createElement('span');icon.className='piece '+(side(p)===1?'whitepiece':'blackpiece');paintPiece(icon,p);cell.append(icon);}addBoardCoordinates(cell,i,r,f);frag.append(cell);}
+  board.replaceChildren(frag);$s('ccStudyTitle').textContent=(model.kind==='training'?'Training':'Analyse')+' · '+model.code;
+  $s('ccStudyMembers').textContent=model.members.length+' verbunden · '+model.members.join(', ');
+  $s('ccStudyEval').textContent=(state.t===1?'Weiß':'Schwarz')+' am Zug · lokale Bewertung: '+reviewScoreText(reviewScore(state));
+  $s('ccStudyMoves').textContent=labels.length?labels.map((v,i)=>(i%2?'':(Math.floor(i/2)+1)+'. ')+v).join(' '):'Startstellung';
+  const select=$s('ccStudyMove');select.replaceChildren(new Option('Zug wählen',''));if(model.moves.length<180)for(const m of moves)select.add(new Option(notation(state,m),uci(m)));select.disabled=model.moves.length>=180||!moves.length;
+  $s('ccStudyUndo').disabled=!model.moves.length;$s('ccStudyReset').disabled=!model.moves.length;$s('ccStudyClear').disabled=!model.marks.length;
+  const notes=$s('ccStudyNotes');notes.replaceChildren();for(const n of model.notes){const p=document.createElement('p');p.textContent=n.name+': '+n.text;notes.append(p);}
+ }
+ function broadcast(){
+  if(!host||!model)return;model.members=[name(),...[...clients.values()].filter(x=>x.ready&&x.conn.open).map(x=>x.name)];for(const c of clients.values())if(c.ready)tx(c.conn,{type:'state',room:model});show();
+ }
+ function action(who,msg){
+  if(!host||!model||!msg||msg.rev!==model.rev)return false;
+  const {state}=replay(model.fen,model.moves);
+  switch(msg.action){
+   case 'move':if(model.moves.length>=180||typeof msg.uci!=='string'||!legal(state).some(m=>uci(m)===msg.uci))return false;model.moves.push(msg.uci);model.marks=[];break;
+   case 'undo':if(!model.moves.length)return false;model.moves.pop();model.marks=[];break;
+   case 'reset':model.moves=[];model.marks=[];break;
+   case 'mark':if(!Number.isInteger(msg.square)||msg.square<0||msg.square>=128||!on(msg.square))return false;model.marks=model.marks.includes(msg.square)?model.marks.filter(x=>x!==msg.square):[...model.marks,msg.square];break;
+   case 'clear':model.marks=[];break;
+   case 'note':if(typeof msg.text!=='string'||!msg.text.trim()||msg.text.length>240)return false;model.notes.push({name:who,text:msg.text.trim()});if(model.notes.length>50)model.notes.shift();break;
+   default:return false;
+  }
+  selected=-1;model.rev++;broadcast();return true;
+ }
+ function send(actionName,extra={}){
+  if(!model)return;const msg={type:'action',action:actionName,rev:model.rev,...extra};
+  if(host){action(name(),msg);return;}
+  if(!tx(conn,msg))say('Verbindung getrennt. Bitte erneut beitreten.');
+ }
+ function stop(message='Raum verlassen.'){
+  session++;clearTimeout(timer);for(const c of clients.values()){tx(c.conn,{type:'closed'});try{c.conn.close();}catch{}}
+  clients.clear();try{conn?.close();peer?.destroy();}catch{}peer=conn=null;model=null;host=false;busy=false;selected=-1;show();say(message);
+ }
+ function attach(c,run){
+  if(clients.size>=7){c.on('open',()=>{tx(c,{type:'error',text:'Raum voll.'});setTimeout(()=>c.close(),300);});return;}
+  const entry={conn:c,ready:false,name:''};clients.set(c.peer,entry);
+  const helloTimer=setTimeout(()=>{if(!entry.ready)c.close();},8000);
+  c.on('data',msg=>{
+   if(run!==session||!host||!model||!msg||typeof msg!=='object')return;
+   if(!entry.ready){if(msg.type!=='hello'||typeof msg.name!=='string'||!msg.name.trim()||msg.name.length>24)return;entry.name=msg.name.trim();entry.ready=true;clearTimeout(helloTimer);broadcast();return;}
+   if(msg.type==='action'){if(!action(entry.name,msg))tx(c,{type:'state',room:model});}
+  });
+  c.on('close',()=>{clearTimeout(helloTimer);if(run===session){clients.delete(c.peer);broadcast();}});c.on('error',()=>c.close());
+ }
+ async function start(isHost){
+  if(peer||busy)return;
+  let fen=FEN,code=isHost?randomRoomToken().slice(0,16).toUpperCase():$s('ccStudyCode').value.trim().toUpperCase(),kind=$s('ccStudyMode').value;
+  if(!validCode(code)){say('Bitte einen gültigen 16-stelligen Raumcode eingeben.');return;}
+  if(isHost){try{const preset=$s('ccStudyPreset').value;if(preset==='fen')fen=$s('ccStudyFen').value.trim();else if(preset==='puzzle')fen=TACTICS_PUZZLES[Math.floor(Math.random()*TACTICS_PUZZLES.length)].fen;parseFen(fen);}catch{say('Die FEN-Stellung ist ungültig.');return;}}
+  host=isHost;busy=true;const run=++session;show();say(isHost?'Raum wird erstellt …':'Verbindung wird aufgebaut …');
+  if(!await loadPeerLibrary()){if(run===session)stop('Online-Dienst nicht erreichbar.');return;}if(run!==session)return;
+  try{peer=isHost?new Peer(roomPeer(code)):new Peer();}catch{stop('Raum konnte nicht geöffnet werden.');return;}
+  timer=setTimeout(()=>{if(run===session&&busy)stop('Zeitüberschreitung. Prüfe Code und Internetverbindung.');},18000);
+  peer.on('error',e=>{if(run===session)stop('Verbindungsfehler: '+(e?.type==='peer-unavailable'?'Raum nicht gefunden':String(e?.type||'Online-Dienst')));});
+  if(isHost)peer.on('connection',c=>{if(run===session)attach(c,run);});
+  peer.on('open',()=>{
+   if(run!==session)return;
+   if(isHost){model={code,kind,fen,moves:[],marks:[],notes:[],members:[name()],rev:0};busy=false;clearTimeout(timer);show();say('Raum bereit. Teile den Einladungslink.');return;}
+   conn=peer.connect(roomPeer(code),{reliable:true});
+   conn.on('open',()=>tx(conn,{type:'hello',name:name()}));
+   conn.on('data',msg=>{
+    if(run!==session||!msg||typeof msg!=='object')return;
+    if(msg.type==='state'&&validState(msg.room)&&msg.room.code===code&&(!model||msg.room.rev>=model.rev)){model=msg.room;selected=-1;busy=false;clearTimeout(timer);show();say('Verbunden · alle Änderungen werden geteilt.');}
+    else if(msg.type==='closed'||msg.type==='error')stop(msg.type==='closed'?'Gastgeber hat den Raum geschlossen.':String(msg.text||'Zugang abgelehnt.'));
+   });
+   conn.on('close',()=>{if(run===session)stop('Verbindung zum Gastgeber getrennt.');});conn.on('error',()=>{if(run===session)stop('Verbindung fehlgeschlagen.');});
+  });
+ }
+ function go(){ $s('start').classList.remove('hidden');showMenuPage('friends',true);$s('ccStudySection').scrollIntoView({block:'start'});}
+ $s('ccStudyTrainingLink').onclick=()=>{$s('ccStudyMode').value='training';go();};
+ $s('ccStudyAnalysisLink').onclick=()=>{if(!analysisFinished())return;const state=history[analysisPly];if(!ccReviewStandard(state)||state.chaos){notice='Gemeinsame Analyse nur für klassische Stellungen.';render();return;}if(model){go();return;}original=true;$s('ccStudyReturn').classList.remove('hidden');$s('ccStudyMode').value='analysis';$s('ccStudyPreset').value='fen';$s('ccStudyFen').value=ccSfFen(state);go();};
+ $s('ccStudyReturn').onclick=()=>{if(!original)return;original=false;$s('ccStudyReturn').classList.add('hidden');$s('start').classList.add('hidden');};
+ $s('ccStudyCreate').onclick=()=>void start(true);$s('ccStudyJoin').onclick=()=>void start(false);$s('ccStudyLeave').onclick=()=>stop();
+ $s('ccStudyCopy').onclick=()=>{if(!model)return;const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('study',model.code);ccCupCopy(url.href,'Trainingsraum-Link');say('Einladungslink: '+url.href);};
+ $s('ccStudyUndo').onclick=()=>send('undo');$s('ccStudyReset').onclick=()=>send('reset');$s('ccStudyClear').onclick=()=>send('clear');
+ $s('ccStudyMove').onchange=e=>{if(e.target.value)send('move',{uci:e.target.value});};
+ $s('ccStudyPost').onclick=()=>{const text=$s('ccStudyNote').value.trim();if(text){send('note',{text});$s('ccStudyNote').value='';}};
+ $s('ccStudyBoard').addEventListener('click',e=>{const cell=e.target.closest('button[data-square]');if(!cell||!model)return;const square=Number(cell.dataset.square),{state}=replay(model.fen,model.moves),moves=legal(state).filter(m=>m.f===selected&&m.t===square);if(moves.length===1){send('move',{uci:uci(moves[0])});return;}if(moves.length>1){say('Wähle die Umwandlungsfigur im Zugmenü.');$s('ccStudyMove').focus();return;}selected=selected===square?-1:side(state.b[square])===state.t?square:-1;show();});
+ $s('ccStudyBoard').addEventListener('contextmenu',e=>{const c=e.target.closest('button[data-square]');if(!c||!model)return;e.preventDefault();send('mark',{square:Number(c.dataset.square)});});
+ window.addEventListener('pagehide',()=>{if(peer)stop();});
+ try{const code=new URLSearchParams(location.search).get('study')?.toUpperCase();if(validCode(code)){ $s('ccStudyCode').value=code;go();say('Einladung erkannt. Gib deinen Namen ein und tritt bei.');}}catch{}
+ show();
+})();
+</script>
+
 </body></html>
