@@ -1916,7 +1916,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 </style>
 <style>
 /* Settings categories: one visible panel, all existing setting IDs retained. */
-#menuSettings .cc-settings-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+#menuSettings .cc-settings-categories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0 18px}
 #menuSettings .cc-settings-category{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:76px;padding:8px 5px;background:#1a2b47;color:#bbcadc;border:1px solid #536e92;border-radius:12px;font-size:.81rem;font-weight:750;line-height:1.2;text-align:center;overflow-wrap:anywhere;transition:background .16s,border-color .16s}
 #menuSettings .cc-settings-category-icon{font-size:1.5rem;line-height:1.1;color:#e3c88a}
 #menuSettings .cc-settings-category.active{border-color:#e9c777;background:linear-gradient(145deg,#334b70,#24334e);color:#fff4d8;box-shadow:inset 0 -3px #e8c879,0 4px 12px #0003}
@@ -2002,6 +2002,17 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 @media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}#ccTrapBoard{max-width:510px}}
 @media(max-width:480px){#menuOpeningTraps .cc-training-toolbar,#menuChessQuiz .cc-training-toolbar{padding:12px;gap:10px}.cc-training-toolbar label{min-width:100%}.cc-quiz-card{gap:12px}.cc-quiz-answers .cc-quiz-answer{padding:12px}}
 </style>
+<style id="ccLanguageStyle">
+.cc-language-quick{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.cc-language-quick label{font-size:.87rem;font-weight:650;margin:0}
+.cc-language-quick select{width:auto;min-width:132px;max-width:100%;margin:0;padding:7px 10px}
+#ccSetting_language {overflow-wrap:anywhere}
+#ccSetting_language select{max-width:100%}
+#ccSetting_language .cc-language-help,#ccLangStatus{font-size:.88rem;line-height:1.55;opacity:.86;margin:12px 0}
+#ccLangAuto[hidden]{display:none!important}
+@media(max-width:1020px){#menuSettings .cc-settings-categories{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){#menuSettings .cc-settings-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2077,6 +2088,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
     </section>
   </nav>
   <section id="menuHome" data-menu-panel="home" aria-label="Start">
+  <div class="cc-language-quick"><label for="ccLanguageQuick"><span aria-hidden="true">🌐</span> Sprache</label><select id="ccLanguageQuick" data-cc-no-translate aria-label="Language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="pl" lang="pl">Polski</option><option value="tr" lang="tr">Türkçe</option><option value="nl" lang="nl">Nederlands</option></select></div>
   <section class="arena-hero" aria-label="Chess Clash Arena">
     <div class="arena-hero-copy">
       <div class="logo">♛ CHESS<br/>CLASH</div>
@@ -2640,6 +2652,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
       <button type="button" class="cc-settings-category" data-cc-setting="marks" aria-pressed="false" aria-controls="ccSetting_marks"><span class="cc-settings-category-icon" aria-hidden="true">↗</span><span>Markierungen</span></button>
       <button type="button" class="cc-settings-category" data-cc-setting="motion" aria-pressed="false" aria-controls="ccSetting_motion"><span class="cc-settings-category-icon" aria-hidden="true">✦</span><span>Animationen</span></button>
       <button type="button" class="cc-settings-category" data-cc-setting="sound" aria-pressed="false" aria-controls="ccSetting_sound"><span class="cc-settings-category-icon" aria-hidden="true">♫</span><span>Sounds</span></button>
+      <button type="button" class="cc-settings-category" data-cc-setting="language" aria-pressed="false" aria-controls="ccSetting_language"><span class="cc-settings-category-icon" aria-hidden="true">🌐</span><span>Sprache</span></button>
     </nav>
     <div class="appearance-layout cc-settings-layout">
       <form class="arena-card appearance-controls cc-settings-card" id="ccSettingsForm">
@@ -2670,6 +2683,14 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
         </section>
         <section class="cc-settings-panel" id="ccSetting_sound" data-cc-setting-panel="sound" aria-labelledby="settingsSoundTitle" hidden><h3 id="settingsSoundTitle">Sounds</h3>
 <button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><details><summary>🎧 Sound-Werkstatt</summary><p class="profile-tip">Wähle für jedes Ereignis einen eigenen Klang.</p><div id="ccSoundWorkshopRows"></div><p id="ccSoundWorkshopStatus" role="status"></p></details>
+        </section>
+        <section class="cc-settings-panel" id="ccSetting_language" data-cc-setting-panel="language" aria-labelledby="ccSettingTitle_language" hidden>
+          <h3 id="ccSettingTitle_language">Sprache</h3>
+          <label for="ccLanguageSelect">Sprache der App</label>
+          <select id="ccLanguageSelect" data-cc-no-translate aria-label="Language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt">Português</option><option value="pl" lang="pl">Polski</option><option value="tr" lang="tr">Türkçe</option><option value="nl" lang="nl">Nederlands</option></select>
+          <p id="ccLangStatus" role="status" data-cc-no-translate>Deutsch ist die Originalsprache.</p>
+          <button type="button" id="ccLangAuto" class="btn" hidden>Weitere Texte übersetzen</button>
+          <p id="ccLangHelp" class="cc-language-help" data-cc-no-translate>Längere Texte zusätzlich automatisch übersetzen (Sprachmodell des Browsers).</p>
         </section>
       </form>
       <div id="ccSettingsPreview" class="cc-settings-preview"><h3>Brettvorschau</h3><div id="appearanceBoard" class="board" role="img" aria-label="Vorschau der Brettfarben und Figuren"></div><div class="cc-dot-sample" id="ccSettingsDotPreview" hidden><span class="cc-dot-sample-square"><i></i></span><span>Vorschau der Zugpunkte</span></div></div>
@@ -2803,6 +2824,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
   </div>
  </div>
 </section>
+<script src="./language-ui.js"></script>
 <script src="./firebase-config.js"></script>
 <script defer>
 'use strict';
@@ -9030,8 +9052,9 @@ function announceRookSacrifice(){
  const speech=window.speechSynthesis;
  const Utterance=window.SpeechSynthesisUtterance;
  if(!sound||!$("settingsVoice").checked||!speech||!Utterance)return;
- const line=new Utterance("I sacrifice my rook!");
- line.lang="en-US";
+ const phrase=window.ccLangVoice?.()||{text:"I sacrifice my rook!",lang:"en-US"};
+ const line=new Utterance(phrase.text);
+ line.lang=phrase.lang;
  speech.speak(line);
 }
 function playTacticMove(move){

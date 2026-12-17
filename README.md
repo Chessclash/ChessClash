@@ -64,3 +64,10 @@ Prüfstatus: JavaScript-Syntax aller Inline-Skripte, Service Worker und eindeuti
 
 - **Training → Eröffnungsfallen:** 11 Übungen (Angriff und Verteidigung) mit legalen Zügen auf dem Brett, auswählbaren Trainingsstellungen, gestuften Hinweisen, Musterantworten und Lösungen. Alle vorgegebenen Zugfolgen sowie Mattstellungen wurden mit der vorhandenen Schachengine geprüft. Andere legale Züge können außerhalb der gewählten Musterfortsetzung sinnvoll sein. Der lokale Fortschritt unterscheidet gelöst und ohne Hilfe gelöst.
 - **Training → Schach-Quiz:** 30 Fragen in Regeln, Strategie und Taktik; zehn Fragen pro Runde, gemischte Antwortreihenfolge, direkte Erklärungen, Abschlussauswertung und gezielte Wiederholung der Fehler. Bestleistungen und Fallenfortschritt werden pro Profil auf dem Gerät gespeichert; keine zusätzliche Online-Anbindung nötig.
+
+
+## Update: Sprachauswahl (17.12.2026)
+
+- Auf der Startseite und unter **Einstellungen → Sprache** stehen Deutsch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch, Polnisch, Türkisch und Niederländisch zur Auswahl. Die Wahl wird lokal gespeichert; Deutsch bleibt die Standardeinstellung.
+- Häufige Menütexte, Schachbegriffe, Spielaktionen, Einstellungen und Statusanzeigen haben eingebaute Übersetzungen. Längere Texte und einzelne Spezialbereiche können noch Deutsch sein. Die Schachregeln, Zugnotation, Profile und gespeicherten Partien bleiben unverändert.
+- Optional kann ein unterstützter Browser weitere fest vorgegebene Texte mit seinem lokalen Sprachmodell übersetzen. Die Funktion erfordert eine ausdrückliche Aktivierung; Profilnamen und Chat werden nicht automatisch übersetzt. Ohne Sprachmodell funktionieren die eingebauten Übersetzungen weiterhin offline.
