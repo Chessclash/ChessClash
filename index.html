@@ -1968,6 +1968,40 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-poll-meter{height:8px;border-radius:99px;background:#ffffff20;overflow:hidden}.cc-poll-meter span{display:block;height:100%;background:#76d8e3;border-radius:99px;transition:width .25s ease}.cc-poll-footer{display:flex;gap:10px;flex-wrap:wrap}
 #ccPollStatus,#ccRecapStatus{min-height:1.5em;color:#d8e6f4}
 </style>
+<style id="ccTrainingExtrasStyles">
+#menuOpeningTraps .cc-training-toolbar,#menuChessQuiz .cc-training-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0;padding:16px}
+.cc-training-toolbar label{display:grid;gap:7px;flex:1;min-width:min(100%,160px)}
+.cc-training-toolbar select,#ccTrapMove{width:100%;min-width:0;max-width:100%}
+.cc-training-stat{display:grid;gap:5px;flex:1;min-width:min(100%,130px)}.cc-training-stat small,.cc-training-topic{font-size:.87rem;font-weight:750;color:#c9deef}.cc-training-stat strong{font-size:1.04rem;color:#ffe4a3}
+.cc-trap-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+.cc-trap-board-card,.cc-trap-info{min-width:0;display:grid;gap:10px;padding:clamp(10px,2.4vw,18px)}
+#ccTrapBoard{width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1}
+#ccTrapBoard .square{position:relative;cursor:pointer;font:inherit;min-width:0;min-height:0;display:grid;place-items:center}
+#ccTrapBoard .square:focus-visible{outline:3px solid #68deeb;outline-offset:-3px;z-index:5}
+#ccTrapBoard .piece{font-size:78cqh;line-height:1;pointer-events:none}
+#ccTrapBoard .cc-trap-last{box-shadow:inset 0 0 0 999px #f4c55a44}
+#ccTrapBoard .cc-trap-hint{box-shadow:inset 0 0 0 4px #f5bc47}
+#ccTrapBoard .cc-trap-hint-to{outline:4px dashed #35c9df;outline-offset:-5px}
+#ccTrapBoard .square.target::after,#ccTrapBoard .square.capture::after{content:"";position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--cc-dot-size,26%);height:var(--cc-dot-size,26%);background:var(--cc-dot-color,#243c35);opacity:.7;border-radius:50%;pointer-events:none;z-index:3}
+#ccTrapBoard .square.capture::after{width:80%;height:80%;background:transparent;border:4px solid var(--cc-dot-color,#243c35)}
+.cc-trap-turn,.cc-trap-info h3,.cc-quiz-card h3{margin:0;color:#ffe4a3;overflow-wrap:anywhere}
+.cc-trap-info p{margin:0;line-height:1.5}.cc-training-actions{display:flex;gap:8px;flex-wrap:wrap}.cc-training-actions .btn{flex:1;min-width:min(100%,112px)}
+.cc-training-feedback{padding:12px;border:1px solid #6b8eb680;background:#172b47;border-radius:10px;color:#e4edf8;margin:0;line-height:1.5}
+.cc-training-feedback[data-tone="success"]{border-color:#76dfab;background:#173d35}.cc-training-feedback[data-tone="warning"]{border-color:#f6bf7d;background:#472f32}
+.cc-trap-lesson{border-left:3px solid #e8c879;padding:10px 12px;background:#1a2945;border-radius:8px}
+.cc-trap-info details{border:1px solid #a9bad333;padding:10px;border-radius:8px}.cc-trap-info summary{cursor:pointer;font-weight:700}.cc-trap-moves{margin-top:8px!important;line-height:1.65!important;overflow-wrap:anywhere}
+.cc-quiz-card{max-width:800px;margin:16px auto;display:grid;gap:16px;padding:clamp(14px,3vw,26px)}
+#menuChessQuiz [hidden],#menuOpeningTraps [hidden]{display:none!important}
+.cc-quiz-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d9e9fa}
+#ccQuizProgress{height:12px;width:100%;accent-color:#e7c56e}
+.cc-quiz-answers{display:grid;gap:10px}.cc-quiz-answers .cc-quiz-answer{text-align:left;white-space:normal;line-height:1.4;padding:14px;min-height:48px;display:block;overflow-wrap:anywhere;background:#203653;border:1px solid #7591b675;color:#f5f8ff}
+.cc-quiz-answer:disabled{opacity:1;cursor:default}.cc-quiz-answer.cc-quiz-correct{background:#1b493b;border-color:#76dba8;color:#e5fff1}.cc-quiz-answer.cc-quiz-wrong{background:#502f36;border-color:#eaa0a3;color:#ffe9e9}
+.cc-quiz-final{display:grid;gap:5px;text-align:center;padding:24px;border-radius:16px;background:radial-gradient(ellipse at 75% 0%,#6e54ab70,transparent 65%),#172c49;border:1px solid #f1ce7b77}
+.cc-quiz-final strong{font-size:clamp(2.2rem,7vw,4rem);line-height:1;color:#ffdd85}.cc-quiz-final small{color:#d8e6fa;font-size:1rem}
+.cc-quiz-mistakes{display:grid;gap:10px}.cc-quiz-mistake{padding:12px;background:#172a44;border-radius:10px;border:1px solid #7791ae55}.cc-quiz-mistake p{margin:5px 0}.cc-quiz-mistake small{color:#d2dfef;font-size:.88rem}
+@media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}#ccTrapBoard{max-width:510px}}
+@media(max-width:480px){#menuOpeningTraps .cc-training-toolbar,#menuChessQuiz .cc-training-toolbar{padding:12px;gap:10px}.cc-training-toolbar label{min-width:100%}.cc-quiz-card{gap:12px}.cc-quiz-answers .cc-quiz-answer{padding:12px}}
+</style>
 </head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2015,6 +2049,8 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
         <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice"><strong>🎯 Alle Übungen</strong><small>Taktik, Tagesaufgabe und mehr</small></button>
         <button class="btn" type="button" data-menu-page="puzzle-rush" aria-controls="menuPuzzleRush"><strong>🧩 Puzzle Rush</strong><small>3 Minuten · 3 Leben</small></button>
         <button class="btn" type="button" data-menu-page="openings" aria-controls="menuOpenings"><strong>📖 Eröffnungen</strong><small>Die ersten Züge verstehen</small></button>
+        <button class="btn" type="button" data-menu-page="opening-traps" aria-controls="menuOpeningTraps"><strong>🪤 Eröffnungsfallen</strong><small>Fallen erkennen, ausnutzen und abwehren</small></button>
+        <button class="btn" type="button" data-menu-page="chess-quiz" aria-controls="menuChessQuiz"><strong>🧠 Schach-Quiz</strong><small>Regeln, Strategie und Taktik testen</small></button>
         <button class="btn" type="button" data-menu-page="endgames" aria-controls="menuEndgames"><strong>♜ Endspiele</strong><small>Stellungen gezielt trainieren</small></button>
       </div>
     </section>
@@ -2384,11 +2420,63 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
       <button class="choice practice-choice" type="button" data-menu-link="tactics"><strong>♟️ Taktik</strong><span>Löse Mattaufgaben und Springergabeln.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Eröffnungen lernen und echte Partiequoten vergleichen.</span></button><button class="choice practice-choice" type="button" id="ccStudyTrainingLink"><strong>👥 Online-Training</strong><span>Gemeinsames Brett mit Freunden.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="endgames"><strong>♜ Endspiel-Duelle</strong><span>Spiele eine Endspielstellung aus beiden Rollen.</span></button>
+      <button class="choice practice-choice" type="button" data-menu-link="opening-traps"><strong>🪤 Eröffnungsfallen</strong><span>Interaktive Angriffsmuster und Verteidigungen.</span></button>
+      <button class="choice practice-choice" type="button" data-menu-link="chess-quiz"><strong>🧠 Schach-Quiz</strong><span>Teste dein Wissen in 10 Fragen pro Runde.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="race"><strong>🏁 Taktik-Rennen</strong><span>Fünf Aufgaben im Duell gegen einen Freund.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="daily"><strong>📅 Tagesaufgabe</strong><span>Jeden Tag dieselbe Stellung für alle.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="brilliant"><strong>💎 Brillante Züge</strong><span>Finde das Opfer und setze danach matt.</span></button>
     </div>
   </section>
+<section id="menuOpeningTraps" data-menu-panel="opening-traps" class="menu-content cc-feature-page" hidden aria-labelledby="ccTrapHeading">
+ <div class="cc-scores-titlebar"><h2 id="ccTrapHeading" tabindex="-1">🪤 Eröffnungsfallen-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div>
+ <div class="arena-card cc-training-toolbar">
+  <label for="ccTrapFilter">Aufgabentyp<select id="ccTrapFilter"><option value="all">Alle Fallen</option><option value="attack">Fallen ausnutzen</option><option value="defend">Fallen abwehren</option></select></label>
+  <label for="ccTrapSelect">Eröffnungsfalle<select id="ccTrapSelect"></select></label>
+  <div class="cc-training-stat"><small>DEIN FORTSCHRITT</small><strong id="ccTrapProgress" aria-live="polite">0 / 11 gelöst</strong></div>
+ </div>
+ <div class="cc-trap-layout">
+  <div class="arena-card cc-trap-board-card">
+   <h3 id="ccTrapTurn" class="cc-trap-turn"></h3>
+   <div id="ccTrapBoard" class="board" role="group" aria-label="Interaktives Eröffnungsfallen-Schachbrett"></div>
+   <label for="ccTrapMove">Alternativ: Zug in Notation wählen</label><select id="ccTrapMove"></select>
+  </div>
+  <aside class="arena-card cc-trap-info">
+   <small id="ccTrapType" class="cc-training-topic"></small>
+   <h3 id="ccTrapTitle"></h3><p id="ccTrapGoal"></p>
+   <p class="cc-training-feedback" id="ccTrapFeedback" data-tone="neutral" role="status" aria-live="polite"></p>
+   <div class="cc-training-actions">
+    <button class="btn" id="ccTrapHint" type="button">💡 Hinweis</button><button class="btn" id="ccTrapSolve" type="button">Lösung ansehen</button><button class="btn" id="ccTrapRetry" type="button">Wiederholen</button><button class="btn primary" id="ccTrapNext" type="button" disabled>Nächste Falle</button>
+   </div>
+   <p id="ccTrapLesson" class="cc-trap-lesson" hidden></p>
+   <details><summary>Gespielte Zugfolge</summary><p id="ccTrapPosition" class="cc-trap-moves"></p></details>
+   <p class="cc-mini-note">Trainiert werden konkrete Musterfortsetzungen. Andere legale Züge können ebenfalls spielbar sein. Gegnerantworten sind Teil der Beispielvariante.</p>
+  </aside>
+ </div>
+</section>
+<section id="menuChessQuiz" data-menu-panel="chess-quiz" class="menu-content cc-feature-page" hidden aria-labelledby="ccQuizHeading">
+ <div class="cc-scores-titlebar"><h2 id="ccQuizHeading" tabindex="-1">🧠 Schach-Quiz</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div>
+ <div class="arena-card cc-training-toolbar">
+  <label for="ccQuizCategory">Kategorie<select id="ccQuizCategory"><option value="mix">Gemischt</option><option value="rules">Regeln</option><option value="strategy">Strategie</option><option value="tactics">Taktik</option></select></label>
+  <div class="cc-training-stat"><small>BESTLEISTUNG</small><strong id="ccQuizBest">–</strong></div>
+  <button class="btn primary" type="button" id="ccQuizStart">Neue Runde starten</button>
+ </div>
+ <p class="cc-mini-note">Zehn zufällig ausgewählte Fragen pro Runde. Antworten werden gemischt; nach jeder Frage erhältst du eine Erklärung. Deine Bestleistung wird pro Profil auf diesem Gerät gespeichert.</p>
+ <div id="ccQuizPlay" class="arena-card cc-quiz-card" hidden>
+  <div class="cc-quiz-top"><strong id="ccQuizCount"></strong><strong id="ccQuizScore" aria-live="polite"></strong></div>
+  <progress id="ccQuizProgress" max="10" value="0" aria-label="Quizfortschritt"></progress>
+  <small id="ccQuizTopic" class="cc-training-topic"></small><h3 id="ccQuizQuestion" tabindex="-1"></h3>
+  <div id="ccQuizAnswers" class="cc-quiz-answers"></div>
+  <p id="ccQuizFeedback" class="cc-training-feedback" role="status" aria-live="polite" hidden></p>
+  <button type="button" id="ccQuizNext" class="btn primary" hidden>Nächste Frage</button>
+ </div>
+ <div id="ccQuizSummary" class="arena-card cc-quiz-card" hidden>
+  <h3 id="ccQuizSummaryTitle" tabindex="-1">Dein Quiz-Ergebnis</h3>
+  <div class="cc-quiz-final"><strong id="ccQuizFinalScore"></strong><small id="ccQuizFinalLabel"></small></div>
+  <div class="cc-quiz-mistakes" id="ccQuizMistakes"></div>
+  <button id="ccQuizReview" type="button" class="btn" hidden>Falsche Antworten erneut üben</button>
+ </div>
+</section>
+
   <section id="menuPuzzleRush" data-menu-panel="puzzle-rush" class="menu-content" aria-labelledby="ccRushTitle" hidden>
     <h2 id="ccRushTitle" tabindex="-1">🧩 Puzzle Rush</h2>
     <button class="btn practice-back" type="button" data-menu-link="practice">← Übungen</button>
@@ -13501,7 +13589,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 <script id="ccAdaptiveController">
 (function(){
  'use strict';
- const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community','feature-vote':'community','year-recap':'account',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
+ const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community','feature-vote':'community','year-recap':'account',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','opening-traps':'learn','chess-quiz':'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  const isSmall=()=>window.matchMedia('(max-width: 700px)').matches;
  const nav=document.querySelector('.cc-organized-menu');
@@ -13550,8 +13638,8 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  const trail=document.getElementById('ccNavigationTrail');
  const here=document.getElementById('ccNavCurrent');
  if(!back||!home||!trail||typeof showMenuPage!=='function')return;
- const titles={home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans','feature-vote':'Community-Abstimmungen','year-recap':'Jahresrückblick',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
- const parent={tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
+ const titles={home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans','feature-vote':'Community-Abstimmungen','year-recap':'Jahresrückblick',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','opening-traps':'Eröffnungsfallen','chess-quiz':'Schach-Quiz','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
+ const parent={tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice','opening-traps':'practice','chess-quiz':'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
  let current='home',stack=[],goingBack=false;
  function paint(){
   const active=current!=='home';
@@ -13868,4 +13956,5 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  paintPoll();
 })();
 </script>
+<script src="./training-extras.js" defer></script>
 </body></html>

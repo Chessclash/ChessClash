@@ -58,3 +58,9 @@ Die App basiert auf der früheren reparierten Version (Perft 20/400/8902 und and
 - **Wichtig:** Die in diesem Update ergänzten Firestore-Regeln in der Firebase-Konsole veröffentlichen, damit Abstimmen und Abrufen der Ergebnisse funktionieren. Wenn andere Regeln bereits live geändert wurden, nur den neuen Block `chessClashFeaturePolls/next-feature-2026-12/votes/{uid}` ergänzen und bestehende Regeln erhalten.
 
 Prüfstatus: JavaScript-Syntax aller Inline-Skripte, Service Worker und eindeutige HTML-IDs geprüft; mit Node und simulierten Daten wurden Jahresfilter/Statistik/Teilen, Auswahl aller Siegeseffekte, reduzierte Bewegung und die Stimmabgabe/Änderung/Rücknahme mit simuliertem Firestore erfolgreich getestet. Eine Live-Browser- und Firebase-End-to-End-Prüfung steht noch aus.
+
+
+## Update: Eröffnungsfallen-Trainer und Schach-Quiz (17.12.2026)
+
+- **Training → Eröffnungsfallen:** 11 Übungen (Angriff und Verteidigung) mit legalen Zügen auf dem Brett, auswählbaren Trainingsstellungen, gestuften Hinweisen, Musterantworten und Lösungen. Alle vorgegebenen Zugfolgen sowie Mattstellungen wurden mit der vorhandenen Schachengine geprüft. Andere legale Züge können außerhalb der gewählten Musterfortsetzung sinnvoll sein. Der lokale Fortschritt unterscheidet gelöst und ohne Hilfe gelöst.
+- **Training → Schach-Quiz:** 30 Fragen in Regeln, Strategie und Taktik; zehn Fragen pro Runde, gemischte Antwortreihenfolge, direkte Erklärungen, Abschlussauswertung und gezielte Wiederholung der Fehler. Bestleistungen und Fallenfortschritt werden pro Profil auf dem Gerät gespeichert; keine zusätzliche Online-Anbindung nötig.
