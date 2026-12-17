@@ -1941,7 +1941,34 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 @media(max-width:370px){#menuSettings .cc-settings-category{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){#menuSettings .cc-settings-category{transition:none}}
 </style>
-<style>.cc-quality-arrow-key{margin-top:5px;text-align:center}.cc-quality-arrow-key summary,.cc-error-panel summary{cursor:pointer;font-weight:700}.cc-quality-arrow-key div{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px}.cc-quality-arrow-key span{display:inline-flex;align-items:center;gap:4px}.cc-quality-arrow-key i{display:inline-block;width:12px;height:7px;border-radius:4px;border:1px solid #18243a}.cc-error-panel{max-width:920px;margin-bottom:12px;padding:14px}.cc-error-panel summary{font-size:1.04rem}.cc-error-panel p{margin:8px 0;font-size:.86rem}.cc-error-panel small{display:block;color:var(--muted);margin-top:8px}.cc-error-item{border:1px solid #4d6488;border-radius:10px;padding:12px;margin:9px 0;background:#142039}.cc-error-count{color:#ffd184;font-size:.83rem;margin-top:3px}.cc-error-item .btn{font-size:.8rem;margin-top:4px}</style><style>.cc-material-plus{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:2.1em;padding:2px 6px;margin-inline-start:auto;border-radius:6px;border:1px solid #70b86b70;background:#193f31;color:#c5f8a5;font-size:.81rem;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}.cc-material-plus.cc-material-even{border-color:#657f9b80;background:#263a51;color:#c0ccdf;font-weight:600}</style></head><body>
+<style>.cc-quality-arrow-key{margin-top:5px;text-align:center}.cc-quality-arrow-key summary,.cc-error-panel summary{cursor:pointer;font-weight:700}.cc-quality-arrow-key div{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px}.cc-quality-arrow-key span{display:inline-flex;align-items:center;gap:4px}.cc-quality-arrow-key i{display:inline-block;width:12px;height:7px;border-radius:4px;border:1px solid #18243a}.cc-error-panel{max-width:920px;margin-bottom:12px;padding:14px}.cc-error-panel summary{font-size:1.04rem}.cc-error-panel p{margin:8px 0;font-size:.86rem}.cc-error-panel small{display:block;color:var(--muted);margin-top:8px}.cc-error-item{border:1px solid #4d6488;border-radius:10px;padding:12px;margin:9px 0;background:#142039}.cc-error-count{color:#ffd184;font-size:.83rem;margin-top:3px}.cc-error-item .btn{font-size:.8rem;margin-top:4px}</style><style>.cc-material-plus{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:2.1em;padding:2px 6px;margin-inline-start:auto;border-radius:6px;border:1px solid #70b86b70;background:#193f31;color:#c5f8a5;font-size:.81rem;font-weight:800;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}.cc-material-plus.cc-material-even{border-color:#657f9b80;background:#263a51;color:#c0ccdf;font-weight:600}</style><style id="ccCelebrationRecapPollStyles">
+#ccVictorySample{position:relative;min-height:130px;overflow:hidden;border:1px solid #e8c87966;border-radius:12px;background:linear-gradient(145deg,#172e4e,#0d1930);display:grid;place-items:center;isolation:isolate;text-align:center;padding:10px}
+#ccVictorySample strong{position:relative;z-index:1;font-size:1.55rem;color:#ffe4a3}
+#ccVictorySampleParticles{position:absolute;inset:0;overflow:hidden;pointer-events:none;--cc-fall-distance:145px}
+.cc-victory-particle{position:absolute;pointer-events:none;animation:ccVictoryFall var(--duration) var(--delay) ease-in both;top:-18px;left:var(--left);width:10px;height:13px;border-radius:2px;background:var(--color)}
+.cc-victory-particle[data-style="gold"]{border-radius:50%;box-shadow:0 0 11px #ffd36b;width:12px;height:12px}
+.cc-victory-particle[data-style="stars"]{background:transparent;color:var(--color);font-size:23px;width:auto;height:auto;text-shadow:0 0 8px currentColor}
+.cc-victory-particle[data-style="fireworks"]{top:50%;left:50%;width:7px;height:7px;border-radius:50%;box-shadow:0 0 11px var(--color);animation:ccVictoryBurst var(--duration) var(--delay) ease-out both}
+.cc-victory-particle[data-style="neon"]{top:50%;left:50%;border:2px solid var(--color);background:transparent;width:50px;height:50px;border-radius:50%;box-shadow:0 0 15px var(--color);animation:ccVictoryRing var(--duration) var(--delay) ease-out both}
+@keyframes ccVictoryFall{0%{opacity:0;transform:translate(0,-12px)}15%{opacity:1}100%{opacity:0;transform:translate(var(--drift),var(--cc-fall-distance,106vh)) rotate(var(--spin))}}
+@keyframes ccVictoryBurst{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}10%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.25);opacity:0}}
+@keyframes ccVictoryRing{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}15%{opacity:.9}100%{transform:translate(-50%,-50%) scale(10);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cc-victory-particle{display:none!important;animation:none!important}}
+#menuYearRecap .cc-recap-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 8%,#8763b04d,transparent 58%),linear-gradient(135deg,#203f62,#10203e 65%,#261e43);border:1px solid #e4c47d70;border-radius:19px;padding:clamp(16px,4vw,36px);margin:14px 0;color:#e5efff}
+#menuYearRecap .cc-recap-hero h3{margin:4px 0 8px;font-size:clamp(1.7rem,5vw,3rem);color:#ffe4a3;overflow-wrap:anywhere}
+.cc-recap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:18px 0}
+.cc-recap-stat{background:#101d35b8;border:1px solid #8797bd45;border-radius:14px;padding:15px;display:grid;gap:7px;min-width:0}
+.cc-recap-stat strong{font-size:clamp(1.1rem,3vw,2rem);color:#f9d878;overflow-wrap:anywhere;line-height:1.2}
+.cc-recap-stat small{color:#c3d6e8;font-size:.88rem}
+.cc-recap-results{display:flex;overflow:hidden;height:13px;border-radius:99px;background:#ffffff20;margin-top:8px}.cc-recap-results span{height:100%}
+.cc-recap-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;color:#d9e7f7;font-size:.9rem}
+.cc-recap-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.cc-recap-controls label{display:grid;gap:7px;flex:1;min-width:min(100%,150px)}
+#ccPollOptions{display:grid;gap:12px;margin:16px 0}.cc-poll-choice{border:1px solid #8da6c44d;background:#142742;padding:14px;border-radius:12px;display:grid;gap:8px}
+.cc-poll-choice.selected{border-color:#f6d681;background:#283a51}.cc-poll-choice label{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:750}.cc-poll-choice input{width:18px;height:18px;accent-color:#f6d681}
+.cc-poll-meter{height:8px;border-radius:99px;background:#ffffff20;overflow:hidden}.cc-poll-meter span{display:block;height:100%;background:#76d8e3;border-radius:99px;transition:width .25s ease}.cc-poll-footer{display:flex;gap:10px;flex-wrap:wrap}
+#ccPollStatus,#ccRecapStatus{min-height:1.5em;color:#d8e6f4}
+</style>
+</head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -1998,6 +2025,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
         <button class="btn" type="button" data-menu-page="global-ranking" aria-controls="menuGlobalRanking"><strong>🌍 Weltrangliste</strong><small>Veröffentlichte Online-Elo ansehen</small></button>
         <button class="btn" type="button" data-menu-page="friends" aria-controls="menuFriends"><strong>👥 Freunde</strong><small>Freundesliste und Einladungen</small></button>
         <button class="btn" type="button" data-menu-page="clans" aria-controls="menuClans"><strong>🛡️ Clans</strong><small>Mit einer Gruppe Erfolge sammeln</small></button>
+        <button class="btn" type="button" data-menu-page="feature-vote" aria-controls="menuFeatureVote"><strong>🗳️ Community-Abstimmung</strong><small>Entscheide mit, was als Nächstes kommt</small></button>
       </div>
     </section>
     <section class="cc-menu-category" id="ccCategoryAccount" data-cc-group="account" aria-label="Mein Bereich">
@@ -2005,6 +2033,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
       <div class="cc-menu-category-actions">
         <button class="btn" type="button" data-menu-page="profiles" aria-controls="menuProfiles"><strong>👤 Meine Profile</strong><small>Spieler erstellen oder wechseln</small></button>
         <button class="btn" type="button" data-menu-page="scores" aria-controls="menuScores"><strong>📊 Meine Statistiken</strong><small>Elo, Spielverlauf und Analysen</small></button>
+        <button class="btn" type="button" data-menu-page="year-recap" aria-controls="menuYearRecap"><strong>✨ Mein Jahresrückblick</strong><small>Dein Schachjahr in Zahlen</small></button>
         <button class="btn" type="button" data-menu-page="collections" aria-controls="menuCollections"><strong>📚 Gespeicherte Partien</strong><small>Sammlungen und Partien-Kino</small></button>
         <button class="btn" type="button" data-menu-page="cloud" aria-controls="menuCloud"><strong>☁️ Online-Konto</strong><small>Anmelden und Cloud-Synchronisierung</small></button>
         <button class="btn" type="button" data-menu-page="settings" aria-controls="menuSettings"><strong>⚙️ Einstellungen</strong><small>Design, Sound und Spielhilfen</small></button>
@@ -2493,6 +2522,27 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
     <div id="ccClanCurrent" class="cc-new-card" hidden><div class="cc-clan-badge">🛡️</div><h3 id="ccClanCurrentName"></h3><p id="ccClanCurrentCode" class="cc-clan-pill"></p><p id="ccClanScore"></p><div class="cc-clan-toolbar"><button class="btn" id="ccClanSync" type="button">🔄 Punkte aktualisieren</button><button class="btn" id="ccClanRefresh" type="button">👥 Mitglieder neu laden</button><button class="btn" id="ccClanLeave" type="button">🚪 Clan verlassen</button><button class="btn" id="ccClanDisband" type="button" hidden>🗑️ Clan auflösen</button></div><div id="ccClanMembers" class="cc-clan-members"></div></div>
     <p id="ccClanStatus" class="cc-new-status" role="status" aria-live="polite"></p>
   </section>
+<section id="menuYearRecap" data-menu-panel="year-recap" class="menu-content cc-feature-page" hidden aria-labelledby="ccRecapTitle">
+ <h2 id="ccRecapTitle" tabindex="-1">✨ Mein Chess Clash Jahresrückblick</h2>
+ <div class="cc-feature-card">
+  <div class="cc-recap-controls"><label>Profil<select id="ccRecapProfile" aria-label="Profil für Rückblick"></select></label><label>Jahr<select id="ccRecapYear" aria-label="Jahr für Rückblick"></select></label></div>
+  <div class="cc-recap-hero"><small>DEIN SCHACHJAHR</small><h3 id="ccRecapHeadline"></h3><div id="ccRecapIntro"></div><div class="cc-recap-grid" id="ccRecapStats"></div><div id="ccRecapBreakdown"></div></div>
+  <div class="cc-poll-footer"><button class="btn primary" type="button" id="ccRecapShare">Rückblick teilen</button><button class="btn" type="button" data-menu-link="profiles">Profile</button></div>
+  <p id="ccRecapStatus" role="status" aria-live="polite"></p>
+  <p class="cc-mini-note">Aus vorhandenen gespeicherten Profilpartien (maximal 500 lokal). Frühere oder nicht gespeicherte Spiele fehlen. Analysewerte beruhen nur auf vollständig ausgewerteten Partien.</p>
+ </div>
+</section>
+<section id="menuFeatureVote" data-menu-panel="feature-vote" class="menu-content cc-feature-page" hidden aria-labelledby="ccPollTitle">
+ <h2 id="ccPollTitle" tabindex="-1">🗳️ Community-Abstimmungen</h2>
+ <section class="cc-feature-card">
+  <h3>Welches Feature soll als Nächstes kommen?</h3>
+  <p>Wähle deinen Favoriten. Die Ergebnisse sind für angemeldete Spieler sichtbar; pro Online-Konto zählt genau eine Stimme. Du kannst sie bis auf Weiteres ändern.</p>
+  <div id="ccPollOptions" role="radiogroup" aria-label="Nächstes Chess Clash Feature"></div>
+  <div class="cc-poll-footer"><button class="btn primary" type="button" id="ccPollVote" disabled>Abstimmen</button><button class="btn" type="button" id="ccPollRemove" disabled>Stimme zurückziehen</button><button class="btn" type="button" id="ccPollRefresh">Aktualisieren</button><button class="btn" type="button" data-menu-link="cloud">Online-Konto</button></div>
+  <p id="ccPollStatus" role="status" aria-live="polite">Verbinde dich mit deinem Online-Konto.</p>
+  <p class="cc-mini-note">Es werden keine Namen oder E-Mail-Adressen mit Stimmen gespeichert. Angemeldete Nutzer können die Stimmendokumente einschließlich Konto-ID abrufen; die Abstimmung ist daher nicht vollständig anonym.</p>
+ </section>
+</section>
   <section id="menuSettings" data-menu-panel="settings" class="menu-content" aria-labelledby="menuSettingsTitle" hidden>
     <h2 id="menuSettingsTitle" tabindex="-1">Einstellungen</h2>
     <nav class="cc-settings-categories" aria-label="Einstellungskategorien">
@@ -2527,6 +2577,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 <label><input id="ccSmoothMoves" type="checkbox" checked> Figurenanimationen</label>
 <label for="ccMoveEffect">Bewegungseffekt</label><select id="ccMoveEffect"><option value="slide">Gleiten</option><option value="bounce">Sprung</option><option value="fade">Einblenden</option><option value="pulse">Impuls</option><option value="spin">Drehung</option></select>
 <label for="ccMoveSpeed">Animationsdauer <output id="ccMoveSpeedValue"></output></label><input id="ccMoveSpeed" type="range" min="90" max="450" step="30" value="180"><label for="ccMateEffect">Schachmatt-Effekt</label><select id="ccMateEffect"><option value="classic">Klassisch</option><option value="gold">Goldregen</option><option value="burst">Funkenexplosion</option><option value="neon">Neon-Welle</option><option value="minimal">Minimal</option><option value="none">Aus</option></select><button type="button" class="btn" id="ccMatePreview">Schachmatt-Effekt testen</button><label><input id="ccHeroMotion" type="checkbox" checked> Animierte Figuren im Hauptmenü</label>
+<label for="ccVictoryEffect">Siegeseffekt nach einer gewonnenen Partie</label><select id="ccVictoryEffect"><option value="classic">Buntes Konfetti</option><option value="gold">Goldregen</option><option value="fireworks">Feuerwerk</option><option value="stars">Sternenregen</option><option value="neon">Neon-Wellen</option><option value="none">Nur Siegesmeldung (ohne Effekt)</option></select><button class="btn" type="button" id="ccVictoryPreview">Siegeseffekt testen</button><div id="ccVictorySample" role="img" aria-label="Siegeseffekt-Vorschau"><div id="ccVictorySampleParticles" aria-hidden="true"></div><strong>♛ GEWONNEN!</strong></div>
 <label for="ccGeniusMotion">Animation bei genialem Zug (Analyse)</label><select id="ccGeniusMotion"><option value="classic">Klassisch</option><option value="spark">Kristall-Funken</option><option value="wave">Leuchtwelle</option><option value="bounce">Diamant-Sprung</option><option value="none">Ohne Animation</option></select><button id="ccGeniusPreview" type="button" class="btn">Vorschau</button><div id="ccGeniusSample" class="cc-review-genius hidden"><div class="cc-review-genius-icon">💎</div><strong>Genialer Zug!</strong></div>
         </section>
         <section class="cc-settings-panel" id="ccSetting_sound" data-cc-setting-panel="sound" aria-labelledby="settingsSoundTitle" hidden><h3 id="settingsSoundTitle">Sounds</h3>
@@ -2860,11 +2911,11 @@ const CHESS_BOTS = {
 };
 function botLabel(bot){return bot.name+' ('+bot.rating+' Elo)';}
 let activeBot=CHESS_BOTS.mira;
-const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto',effect:'slide',duration:180,wheel:true,arrowWidth:19,arrowOpacity:80,mateEffect:'classic',arenaTheme:'classic',pointerStyle:'default',pointerColor:'#f6ce69',heroMotion:true,geniusMotion:'classic',lastColor:'#f6cf62',frameStyle:'classic',frameColor:'#8c68df',frameWidth:7};
+const CC_VISUAL_DEFAULTS={width:740,dotSize:26,dotColor:'#243c35',smooth:true,markColor:'auto',effect:'slide',duration:180,wheel:true,arrowWidth:19,arrowOpacity:80,mateEffect:'classic',victoryEffect:'classic',arenaTheme:'classic',pointerStyle:'default',pointerColor:'#f6ce69',heroMotion:true,geniusMotion:'classic',lastColor:'#f6cf62',frameStyle:'classic',frameColor:'#8c68df',frameWidth:7};
 function ccLoadVisual(){
  let raw={};try{raw=JSON.parse(localStorage.getItem('cc-board-controls-v1')||'{}')||{};}catch{}
  const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
- return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto',effect:['slide','bounce','fade','pulse','spin'].includes(raw.effect)?raw.effect:'slide',duration:Math.min(450,Math.max(90,Number(raw.duration)||180)),wheel:raw.wheel!==false,arrowWidth:Math.min(36,Math.max(6,Number(raw.arrowWidth)||19)),arrowOpacity:Math.min(100,Math.max(15,Number(raw.arrowOpacity)||80)),mateEffect:['classic','gold','burst','neon','minimal','none'].includes(raw.mateEffect)?raw.mateEffect:'classic',arenaTheme:['classic','nebula','forest','gold','ocean','custom'].includes(raw.arenaTheme)?raw.arenaTheme:'classic',pointerStyle:['default','crosshair','crown','diamond','arrow'].includes(raw.pointerStyle)?raw.pointerStyle:'default',pointerColor:hex(raw.pointerColor)?raw.pointerColor:'#f6ce69',heroMotion:raw.heroMotion!==false,geniusMotion:['classic','spark','wave','bounce','none'].includes(raw.geniusMotion)?raw.geniusMotion:'classic',lastColor:hex(raw.lastColor)?raw.lastColor:'#f6cf62',frameStyle:['classic','gold','neon','wood','custom','none'].includes(raw.frameStyle)?raw.frameStyle:'classic',frameColor:hex(raw.frameColor)?raw.frameColor:'#8c68df',frameWidth:Math.min(18,Math.max(2,Number(raw.frameWidth)||7))};
+ return {width:Math.min(960,Math.max(280,Number(raw.width)||740)),dotSize:Math.min(42,Math.max(12,Number(raw.dotSize)||26)),dotColor:hex(raw.dotColor)?raw.dotColor:CC_VISUAL_DEFAULTS.dotColor,smooth:raw.smooth!==false,markColor:hex(raw.markColor)?raw.markColor:'auto',effect:['slide','bounce','fade','pulse','spin'].includes(raw.effect)?raw.effect:'slide',duration:Math.min(450,Math.max(90,Number(raw.duration)||180)),wheel:raw.wheel!==false,arrowWidth:Math.min(36,Math.max(6,Number(raw.arrowWidth)||19)),arrowOpacity:Math.min(100,Math.max(15,Number(raw.arrowOpacity)||80)),mateEffect:['classic','gold','burst','neon','minimal','none'].includes(raw.mateEffect)?raw.mateEffect:'classic',victoryEffect:['classic','gold','fireworks','stars','neon','none'].includes(raw.victoryEffect)?raw.victoryEffect:'classic',arenaTheme:['classic','nebula','forest','gold','ocean','custom'].includes(raw.arenaTheme)?raw.arenaTheme:'classic',pointerStyle:['default','crosshair','crown','diamond','arrow'].includes(raw.pointerStyle)?raw.pointerStyle:'default',pointerColor:hex(raw.pointerColor)?raw.pointerColor:'#f6ce69',heroMotion:raw.heroMotion!==false,geniusMotion:['classic','spark','wave','bounce','none'].includes(raw.geniusMotion)?raw.geniusMotion:'classic',lastColor:hex(raw.lastColor)?raw.lastColor:'#f6cf62',frameStyle:['classic','gold','neon','wood','custom','none'].includes(raw.frameStyle)?raw.frameStyle:'classic',frameColor:hex(raw.frameColor)?raw.frameColor:'#8c68df',frameWidth:Math.min(18,Math.max(2,Number(raw.frameWidth)||7))};
 }
 let ccVisual=ccLoadVisual(),ccAnimationSeen=null,ccAnimationRun=null,ccDragMove=false;
 let ccArenaImage='';try{const saved=localStorage.getItem('cc-arena-image-v1')||'';if(saved.length<1100000&&/^data:image\/(png|jpeg|webp);base64,/i.test(saved))ccArenaImage=saved;}catch{}
@@ -2879,7 +2930,7 @@ function ccVisualApply(){
  root.setProperty('--cc-user-board-width',ccVisual.width+'px');root.setProperty('--cc-dot-size',ccVisual.dotSize+'%');root.setProperty('--cc-dot-color',ccVisual.dotColor);
  for(const id of ['ccBoardWidth','ccLiveBoardWidth'])$(id).value=ccVisual.width;
  $('ccBoardWidthValue').textContent=ccVisual.width+' px';$('ccDotSize').value=ccVisual.dotSize;$('ccDotSizeValue').textContent=ccVisual.dotSize+' %';
- $('ccDotColor').value=ccVisual.dotColor;$('ccSmoothMoves').checked=ccVisual.smooth;$('ccMarkColor').value=ccVisual.markColor;$('ccReviewMarkColor').value=ccVisual.markColor;$('ccMoveEffect').value=ccVisual.effect;$('ccMoveSpeed').value=ccVisual.duration;$('ccMoveSpeedValue').textContent=ccVisual.duration+' ms';$('ccWheelZoom').checked=ccVisual.wheel;$('ccArrowWidth').value=ccVisual.arrowWidth;$('ccArrowWidthValue').textContent=ccVisual.arrowWidth+' %';$('ccArrowOpacity').value=ccVisual.arrowOpacity;$('ccArrowOpacityValue').textContent=ccVisual.arrowOpacity+' %';$('ccMateEffect').value=ccVisual.mateEffect;$('ccArenaTheme').value=ccVisual.arenaTheme;$('ccArenaImageBox').hidden=ccVisual.arenaTheme!=='custom';$('ccArenaImageRemove').disabled=!ccArenaImage;document.body.dataset.ccArena=ccVisual.arenaTheme;root.setProperty('--cc-arena-custom',ccArenaImage?'url("'+ccArenaImage+'")':'none');
+ $('ccDotColor').value=ccVisual.dotColor;$('ccSmoothMoves').checked=ccVisual.smooth;$('ccMarkColor').value=ccVisual.markColor;$('ccReviewMarkColor').value=ccVisual.markColor;$('ccMoveEffect').value=ccVisual.effect;$('ccMoveSpeed').value=ccVisual.duration;$('ccMoveSpeedValue').textContent=ccVisual.duration+' ms';$('ccWheelZoom').checked=ccVisual.wheel;$('ccArrowWidth').value=ccVisual.arrowWidth;$('ccArrowWidthValue').textContent=ccVisual.arrowWidth+' %';$('ccArrowOpacity').value=ccVisual.arrowOpacity;$('ccArrowOpacityValue').textContent=ccVisual.arrowOpacity+' %';$('ccMateEffect').value=ccVisual.mateEffect;$('ccVictoryEffect').value=ccVisual.victoryEffect;$('ccArenaTheme').value=ccVisual.arenaTheme;$('ccArenaImageBox').hidden=ccVisual.arenaTheme!=='custom';$('ccArenaImageRemove').disabled=!ccArenaImage;document.body.dataset.ccArena=ccVisual.arenaTheme;root.setProperty('--cc-arena-custom',ccArenaImage?'url("'+ccArenaImage+'")':'none');
 }
 function ccVisualSave(){try{localStorage.setItem('cc-board-controls-v1',JSON.stringify(ccVisual));}catch{}ccVisualApply();if(typeof renderArrows==='function')renderArrows();if(typeof ccReviewRenderDrawings==='function')ccReviewRenderDrawings();}
 let chaosSelected=false;
@@ -4520,6 +4571,21 @@ function hideWinSplash(){
  $("winSplash").classList.add("hidden");
  $("winConfetti").replaceChildren();
 }
+function ccPaintVictory(host,style){
+ host.replaceChildren();
+ if(style==='none'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ const palette=style==='gold'?['#ffe9a3','#ffc857','#f8ae43']:style==='neon'?['#68f3ff','#bc8bff','#ff7fb9']:['#ffd36b','#64d9ff','#abed83','#fa94bc','#bb9dff'];
+ const count=style==='neon'?5:style==='fireworks'?40:32;
+ const preview=host.id==='ccVictorySampleParticles';
+ for(let i=0;i<count;i++){
+  const p=document.createElement('span');p.className='cc-victory-particle';p.dataset.style=style;
+  if(style==='stars')p.textContent='✦';
+  const angle=i*2*Math.PI/count,r=(preview?35:100)+Math.random()*(preview?75:Math.min(innerWidth,innerHeight)*.37);
+  const vars={'--left':(i+.5)*100/count+'%','--color':palette[i%palette.length],'--duration':(1.2+Math.random()*.8)+'s','--delay':(style==='neon'?i*.18:Math.random()*.36)+'s','--drift':(Math.random()*110-55)+'px','--spin':(360+i*45)+'deg','--x':Math.cos(angle)*r+'px','--y':Math.sin(angle)*r+'px'};
+  for(const [k,v] of Object.entries(vars))p.style.setProperty(k,v);
+  host.append(p);
+ }
+}
 function showWinSplash(detail,source="chess",lost=false,title=null){
  hideMateSplash();hideWinSplash();
  $("winSplashDetail").textContent=detail;
@@ -4558,14 +4624,7 @@ function showWinSplash(detail,source="chess",lost=false,title=null){
   else if(uno)unoReturnMenu(true);
   else performExit("switch");
  };
- const colors=["#ffd36b","#64d9ff","#abed83","#fa94bc","#bb9dff"];
- const confetti=$("winConfetti");
- for(let i=0;i<(lost?0:32);i++){
-  const piece=document.createElement("span");
-  piece.className="win-confetti-piece";
-  piece.style.cssText="left:"+(i+.5)*100/32+"%;background:"+colors[i%colors.length]+";--fall-time:"+(1.4+Math.random())+"s;--fall-delay:"+Math.random()*.45+"s;--drift:"+(Math.random()*140-70)+"px;--spin:"+(360+i*45)+"deg";
-  confetti.append(piece);
- }
+ ccPaintVictory($("winConfetti"),lost?'none':practice?'classic':ccVisual.victoryEffect);
  $("winSplash").classList.remove("hidden");
  again.focus({preventScroll:true});
  if(practice)practiceWinTimer=setTimeout(hideWinSplash,1000);
@@ -9495,6 +9554,8 @@ $('ccWheelZoom').onchange=e=>{ccVisual.wheel=e.target.checked;ccVisualSave();};
 for(const [id,key] of [['ccArrowWidth','arrowWidth'],['ccArrowOpacity','arrowOpacity']])$(id).oninput=e=>{ccVisual[key]=Number(e.target.value);ccVisualSave();};
 $('ccMateEffect').onchange=e=>{ccVisual.mateEffect=e.target.value;ccVisualSave();};
 $('ccMatePreview').onclick=()=>showMateSplash();
+$('ccVictoryEffect').onchange=e=>{ccVisual.victoryEffect=e.target.value;ccVisualSave();ccPaintVictory($('ccVictorySampleParticles'),ccVisual.victoryEffect);};
+$('ccVictoryPreview').onclick=()=>ccPaintVictory($('ccVictorySampleParticles'),ccVisual.victoryEffect);
 $('ccArenaTheme').onchange=e=>{ccVisual.arenaTheme=e.target.value;ccVisualSave();};
 $('ccArenaImageInput').onchange=e=>{
  const file=e.target.files?.[0];if(!file)return;const status=$('ccArenaImageStatus');if(file.size>800*1024||!/^image\/(png|jpeg|webp)$/i.test(file.type)){status.textContent='Bitte PNG, JPG oder WebP bis 800 KB wählen.';e.target.value='';return;}
@@ -11945,7 +12006,7 @@ async function ccCloudInit(){
   try{await auth.setPersistence(a,auth.browserLocalPersistence);}catch(e){console.warn('Persistente Anmeldung nicht möglich:',e);}
   ccCloud={auth,firestore,db,a};
   auth.onAuthStateChanged(a,async user=>{
-   ccCloudUser=user||null;
+   ccCloudUser=user||null;document.dispatchEvent(new Event("ccVoteAuthChanged"));
    ccCloudUpdateUi();
    if(user){ccCloudStatus('✅ Angemeldet als '+(user.email||'Spieler')+'. Cloud-Profil wird geprüft …');
     if(ccCloudAutoSyncedUid!==user.uid){ccCloudAutoSyncedUid=user.uid;
@@ -13440,7 +13501,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 <script id="ccAdaptiveController">
 (function(){
  'use strict';
- const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
+ const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community','feature-vote':'community','year-recap':'account',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  const isSmall=()=>window.matchMedia('(max-width: 700px)').matches;
  const nav=document.querySelector('.cc-organized-menu');
@@ -13489,7 +13550,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  const trail=document.getElementById('ccNavigationTrail');
  const here=document.getElementById('ccNavCurrent');
  if(!back||!home||!trail||typeof showMenuPage!=='function')return;
- const titles={home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
+ const titles={home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans','feature-vote':'Community-Abstimmungen','year-recap':'Jahresrückblick',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
  const parent={tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
  let current='home',stack=[],goingBack=false;
  function paint(){
@@ -13663,6 +13724,148 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  for(const button of buttons)button.addEventListener('click',()=>choose(button.dataset.ccSetting));
  document.getElementById('ccSettingsForm').addEventListener('submit',e=>e.preventDefault());
  choose('board');
+})();
+</script>
+<script id="ccYearRecapCommunityVote">
+(function(){
+ 'use strict';
+ const el=id=>document.getElementById(id);
+ const node=(tag,text,klass)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(klass)n.className=klass;return n;};
+ const fmt=n=>n.toLocaleString('de-DE');
+ function matchDate(m){
+  if(typeof m.isoDate==='string'){const d=new Date(m.isoDate);if(Number.isFinite(d.getTime()))return d;}
+  const a=String(m.date||'').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if(a){const d=new Date(+a[3],+a[2]-1,+a[1]);if(d.getFullYear()===+a[3]&&d.getMonth()===+a[2]-1&&d.getDate()===+a[1])return d;}
+  return null;
+ }
+ function highestFrequency(values){
+  const tally=new Map();
+  for(const v of values)if(typeof v==='string'&&v.trim()&&v!=='Keine Züge')tally.set(v,(tally.get(v)||0)+1);
+  return [...tally].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de'))[0]||null;
+ }
+ function recapOf(matches,id,year){
+  const used=new Set();
+  const items=matches.filter(m=>m&&[1,0,-1].includes(m.winner)&&(m.whiteId===id||m.blackId===id)&&matchDate(m)?.getFullYear()===year&&(!m.id||(!used.has(m.id)&&used.add(m.id)))).sort((a,b)=>matchDate(a)-matchDate(b));
+  const result=m=>m.winner===0?'draw':(m.winner===1?m.whiteId:m.blackId)===id?'win':'loss';
+  let wins=0,draws=0,losses=0,streak=0,bestStreak=0,brilliant=0;
+  const accuracy=[],elo={bullet:[],blitz:[],standard:[]};
+  const days=new Set();
+  for(const m of items){
+   const outcome=result(m),white=m.whiteId===id;
+   if(outcome==='win'){wins++;bestStreak=Math.max(bestStreak,++streak);}else{streak=0;if(outcome==='draw')draws++;else losses++;}
+   const score=white?m.accuracyWhite:m.accuracyBlack;
+   if(Number.isFinite(score))accuracy.push(score);
+   if(Array.isArray(m.personalBrilliants))brilliant+=m.personalBrilliants.filter(b=>b.color===(white?1:-1)).length;
+   const d=m.elo,delta=white?d?.whiteDelta:d?.blackDelta;
+   if(d&&Object.hasOwn(elo,d.category)&&Number.isFinite(delta))elo[d.category].push(delta);
+   days.add(matchDate(m).toLocaleDateString('de-DE'));
+  }
+  return {total:items.length,wins,draws,losses,winrate:items.length?Math.round(wins/items.length*100):0,bestStreak,brilliant,accuracy,elo,days:days.size,
+    mode:highestFrequency(items.map(m=>m.gameMode)),opening:highestFrequency(items.map(m=>m.opening))};
+ }
+ let recapText='';
+ function selectOption(select,val,label){const o=node('option',label);o.value=String(val);select.append(o);}
+ function prepareYears(){
+  const profile=el('ccRecapProfile'),previous=profile.value,profiles=getProfiles();
+  profile.replaceChildren();if(!profiles.length)selectOption(profile,'','Kein Profil');
+  for(const p of profiles)selectOption(profile,p.id,p.name);
+  profile.value=profiles.some(p=>p.id===previous)?previous:el('profileSelect').value;
+  if(!profile.value&&profiles.length)profile.value=profiles[0].id;
+  prepareRecapYear();
+ }
+ function prepareRecapYear(){
+  const select=el('ccRecapYear'),previous=Number(select.value),id=el('ccRecapProfile').value,current=new Date().getFullYear(),years=new Set([current]);
+  for(const match of getProfileMatches()){if(match.whiteId!==id&&match.blackId!==id)continue;const date=matchDate(match);if(date)years.add(date.getFullYear());}
+  select.replaceChildren();for(const year of [...years].sort((a,b)=>b-a))selectOption(select,year,year);
+  select.value=String(years.has(previous)?previous:current);renderRecap();
+ }
+ function renderRecap(){
+  const id=el('ccRecapProfile').value,year=Number(el('ccRecapYear').value),name=getProfiles().find(p=>p.id===id)?.name;
+  const grid=el('ccRecapStats'),breakdown=el('ccRecapBreakdown');grid.replaceChildren();breakdown.replaceChildren();el('ccRecapStatus').textContent='';
+  el('ccRecapHeadline').textContent=name?name+' · '+year:'Dein erstes Schachjahr';
+  const d=recapOf(getProfileMatches(),id,year);
+  el('ccRecapIntro').textContent=!name?'Erstelle ein Profil und spiele deine erste Partie.':d.total?'Deine Highlights aus '+fmt(d.total)+' gespeicherten Partien.':'Für dieses Jahr sind noch keine abgeschlossenen Profilpartien gespeichert.';
+  el('ccRecapShare').disabled=!name||!d.total;recapText='';if(!name||!d.total)return;
+  const fav=v=>v?v[0]+' ('+v[1]+'×)':'Noch keine Daten';
+  const rows=[['Partien',fmt(d.total)],['Siege',fmt(d.wins)],['Siegquote',d.winrate+' %'],['Längste Siegesserie',fmt(d.bestStreak)],['Aktive Spieltage',fmt(d.days)],['Lieblingsmodus',fav(d.mode)],['Häufigste Eröffnung',fav(d.opening)],['Geniale Züge (Analyse)',fmt(d.brilliant)],['Genauigkeit (Ø)',d.accuracy.length?Math.round(d.accuracy.reduce((a,b)=>a+b,0)/d.accuracy.length)+' % · '+d.accuracy.length+' Analysen':'Noch nicht analysiert']];
+  for(const [key,deltas] of Object.entries(d.elo)){if(deltas.length){const value=deltas.reduce((a,b)=>a+b,0);rows.push([key[0].toUpperCase()+key.slice(1)+'-Elo · Änderung',(value>0?'+':'')+fmt(value)]);}}
+  for(const [label,value] of rows){const card=node('div',undefined,'cc-recap-stat');card.append(node('small',label),node('strong',value));grid.append(card);}
+  const bar=node('div',undefined,'cc-recap-results');bar.setAttribute('role','img');bar.setAttribute('aria-label',d.wins+' Siege, '+d.draws+' Remis, '+d.losses+' Niederlagen');
+  const legend=node('div',undefined,'cc-recap-legend');
+  for(const [label,n,color] of [['Siege',d.wins,'#78dca5'],['Remis',d.draws,'#f5cb6a'],['Niederlagen',d.losses,'#f49b9b']]){
+   const span=node('span');span.style.width=n/d.total*100+'%';span.style.background=color;bar.append(span);const key=node('span','● '+n+' '+label);key.style.color=color;legend.append(key);
+  }
+  breakdown.append(bar,legend);
+  recapText=['♛ Chess Clash · Mein Jahresrückblick '+year,name,...rows.map(([k,v])=>k+': '+v),d.draws+' Remis · '+d.losses+' Niederlagen','Aus gespeicherten Profilpartien'].join('\n');
+ }
+ el('ccRecapProfile').onchange=prepareRecapYear;el('ccRecapYear').onchange=renderRecap;
+ el('ccRecapShare').onclick=async()=>{
+  if(!recapText)return;
+  try{
+   if(navigator.share){await navigator.share({title:'Mein Chess Clash Jahresrückblick',text:recapText});return;}
+   await navigator.clipboard.writeText(recapText);el('ccRecapStatus').textContent='Rückblick kopiert. Du kannst ihn jetzt verschicken.';
+  }catch(e){if(e.name!=='AbortError'){el('ccRecapStatus').textContent='Teilen nicht möglich. Markiere den folgenden Text zum Kopieren:';const pre=node('textarea');pre.readOnly=true;pre.value=recapText;pre.rows=8;el('ccRecapStatus').append(pre);pre.select();}}
+ };
+ // One fixed poll, one vote document per Firebase user. Counts are fetched from the server.
+ const options=[['boss','♛ Boss Battle','Eine Kampagne mit immer stärkeren Gegnern.'],['story','🗺️ Story Mode','Missionen, Kapitel und eine Weltkarte.'],['heatmap','🔥 Schach-Heatmap','Feldkontrolle in der Analyse visualisieren.'],['laboratory','🧪 Schachlabor','Eigene Stellungen erstellen und analysieren.'],['trophy','🏆 Trophäenraum','Erfolge, Pokale und Rekorde sammeln.']];
+ const path=['chessClashFeaturePolls','next-feature-2026-12','votes'];
+ let pollRun=0,pollBusy=false,pollReady=false,pollOwn='',pollChoice='',pollCounts=null,pollUid='';
+ const pollStatus=t=>el('ccPollStatus').textContent=t;
+ const validChoice=s=>options.some(o=>o[0]===s);
+ function paintPoll(){
+  const host=el('ccPollOptions');host.replaceChildren();
+  const total=pollCounts?Object.values(pollCounts).reduce((a,b)=>a+b,0):null;
+  for(const [id,title,desc] of options){
+   const card=node('div',undefined,'cc-poll-choice'+(id===pollChoice?' selected':''));
+   const label=node('label'),radio=node('input');radio.type='radio';radio.name='ccNextFeature';radio.value=id;radio.checked=id===pollChoice;radio.disabled=pollBusy||!pollReady;
+   radio.onchange=()=>{pollChoice=id;for(const c of host.children)c.classList.toggle('selected',c.querySelector('input').checked);updatePollButtons();};
+   label.append(radio,node('span',title));card.append(label,node('small',desc));
+   if(total!==null){const count=pollCounts[id]||0,percent=total?Math.round(count/total*100):0,meter=node('div',undefined,'cc-poll-meter'),fill=node('span');fill.style.width=percent+'%';meter.setAttribute('aria-hidden','true');meter.append(fill);card.append(meter,node('small',count+' '+(count===1?'Stimme':'Stimmen')+' · '+percent+' %'));}
+   host.append(card);
+  }
+  updatePollButtons();
+ }
+ function updatePollButtons(){el('ccPollVote').disabled=!pollReady||pollBusy||!validChoice(pollChoice)||pollChoice===pollOwn;el('ccPollVote').textContent=pollOwn?'Stimme ändern':'Abstimmen';el('ccPollRemove').disabled=!pollReady||pollBusy||!pollOwn;el('ccPollRefresh').disabled=pollBusy;}
+ function pollClear(){pollReady=false;pollOwn='';pollChoice='';pollCounts=null;pollUid='';}
+ function pollError(e){return String(e?.code||'').includes('permission-denied')?'Abstimmung nicht freigeschaltet. Die neuen Firestore-Regeln müssen in Firebase veröffentlicht werden.':'Verbindung zur Abstimmung fehlgeschlagen. Bitte versuche es erneut.';}
+ async function refreshPoll(){
+  if(pollBusy)return;
+  const run=++pollRun;pollBusy=true;pollClear();paintPoll();pollStatus('Lade Abstimmung …');
+  try{
+   if(!ccCloudConfig()){pollStatus('Firebase ist noch nicht eingerichtet. Öffne dein Online-Konto.');return;}
+   const cloud=await ccCloudInit();if(typeof cloud.a.authStateReady==='function')await cloud.a.authStateReady();
+   const user=cloud.a.currentUser;if(!user){pollStatus('Melde dich in deinem Online-Konto an, um abzustimmen.');return;}
+   const f=cloud.firestore,col=f.collection(cloud.db,...path);
+   const ownPromise=f.getDocFromServer(f.doc(col,user.uid));
+   // Fetch the signed-in user's existing choice and counts via Firestore aggregate queries.
+   const data=await Promise.all([ownPromise,...options.map(([id])=>f.getCountFromServer(f.query(col,f.where('choice','==',id))))]);
+   if(run!==pollRun||cloud.a.currentUser?.uid!==user.uid)return;
+   pollUid=user.uid;pollOwn=data[0].exists()&&validChoice(data[0].data().choice)?data[0].data().choice:'';pollChoice=pollOwn;
+   pollCounts=Object.fromEntries(options.map(([id],i)=>[id,data[i+1].data().count]));
+   pollReady=true;const total=Object.values(pollCounts).reduce((a,b)=>a+b,0);
+   pollStatus(total+' '+(total===1?'Stimme':'Stimmen')+' insgesamt · '+(pollOwn?'Deine Stimme ist gespeichert.':'Wähle deinen Favoriten.'));
+  }catch(e){if(run===pollRun)pollStatus(pollError(e));}
+  finally{if(run===pollRun){pollBusy=false;paintPoll();}}
+ }
+ async function savePoll(remove){
+  if(!pollReady||pollBusy||!ccCloud||ccCloud.a.currentUser?.uid!==pollUid)return;
+  const choice=pollChoice;if(!remove&&!validChoice(choice))return;
+  const run=++pollRun;pollBusy=true;paintPoll();pollStatus('Speichere deine Stimme …');
+  try{
+   const f=ccCloud.firestore,ref=f.doc(ccCloud.db,...path,pollUid);
+   if(remove)await f.deleteDoc(ref);else await f.setDoc(ref,{choice,updatedAt:f.serverTimestamp()});
+   if(run!==pollRun)return;
+   pollBusy=false;await refreshPoll();
+  }catch(e){if(run===pollRun){pollBusy=false;paintPoll();pollStatus(pollError(e));}}
+ }
+ el('ccPollVote').onclick=()=>void savePoll(false);el('ccPollRemove').onclick=()=>void savePoll(true);el('ccPollRefresh').onclick=()=>void refreshPoll();
+ document.addEventListener('ccVoteAuthChanged',()=>{
+  pollRun++;pollBusy=false;pollClear();paintPoll();
+  if(!el('menuFeatureVote').hidden)void refreshPoll();
+ });
+ const original=showMenuPage;
+ showMenuPage=function(page,...args){const result=original.call(this,page,...args);if(page==='year-recap'){const selected=el('profileSelect').value;el('ccRecapProfile').value=selected;prepareYears();}if(page==='feature-vote')void refreshPoll();return result;};
+ paintPoll();
 })();
 </script>
 </body></html>

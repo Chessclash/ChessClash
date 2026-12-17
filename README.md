@@ -48,3 +48,13 @@ Die Webkonfiguration in `firebase-config.js` ist bereits eingetragen. Das **alle
 ## Grenzen & wichtige Hinweise
 
 Die App basiert auf der früheren reparierten Version (Perft 20/400/8902 und andere frühere Browserprüfungen laut dortigem Reparaturbericht). Mit dieser Version wurde die Menünavigation zusätzlich lokal geprüft. Eine echte Anmeldung oder Online-Partie in deinem Firebase-Projekt ist von hier aus **nicht** möglich und muss nach Einrichtung am veröffentlichten Standort getestet werden. Ein in Firebase veröffentlichter Elo-Wert und die Schachlegalität bei Fernschach sind noch nicht vollständig serverseitig verifiziert; die globale Rangliste ist deshalb kein offizielles fälschungssicheres Ranking.
+
+
+## Update: Siegeseffekte, Jahresrückblick und Community-Abstimmung (17.12.2026)
+
+- **Einstellungen → Animationen:** Konfetti, Goldregen, Feuerwerk, Sternenregen, Neon-Wellen oder nur Siegesmeldung. Die Auswahl wird lokal mit den Brett-Einstellungen gespeichert. Reduzierte Bewegung wird berücksichtigt.
+- **Mein Bereich → Jahresrückblick:** Jahr und Profil auswählen; nur vorhandene Profilpartien (maximal 500 lokal) werden ausgewertet. Elo-Änderungen werden getrennt nach Zeitkategorie angezeigt. Der Rückblick kann über die Teilen-Funktion oder Zwischenablage weitergegeben werden.
+- **Community → Community-Abstimmung:** Eine Stimme je angemeldetem Firebase-Konto, änderbar und widerrufbar. Die Ergebnisse werden über Firestore-Serverabfragen ermittelt und enthalten keine erfundenen Stimmen. Die Dokumente enthalten nur Option und Zeitpunkt; angemeldete Nutzer können auch die Konto-IDs der Dokumente abrufen (nicht vollständig anonym).
+- **Wichtig:** Die in diesem Update ergänzten Firestore-Regeln in der Firebase-Konsole veröffentlichen, damit Abstimmen und Abrufen der Ergebnisse funktionieren. Wenn andere Regeln bereits live geändert wurden, nur den neuen Block `chessClashFeaturePolls/next-feature-2026-12/votes/{uid}` ergänzen und bestehende Regeln erhalten.
+
+Prüfstatus: JavaScript-Syntax aller Inline-Skripte, Service Worker und eindeutige HTML-IDs geprüft; mit Node und simulierten Daten wurden Jahresfilter/Statistik/Teilen, Auswahl aller Siegeseffekte, reduzierte Bewegung und die Stimmabgabe/Änderung/Rücknahme mit simuliertem Firestore erfolgreich getestet. Eine Live-Browser- und Firebase-End-to-End-Prüfung steht noch aus.

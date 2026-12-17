@@ -340,6 +340,17 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // One account, one vote in the next-feature poll. No personal details in vote documents.
+    match /chessClashFeaturePolls/next-feature-2026-12/votes/{uid} {
+      allow get, list: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['choice','updatedAt'])
+        && request.resource.data.keys().hasAll(['choice','updatedAt'])
+        && request.resource.data.choice in ['boss','story','heatmap','laboratory','trophy']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
