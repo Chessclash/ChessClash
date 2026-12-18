@@ -269,7 +269,75 @@ function renderForecast(){
 }
 el('ccForecastCategory').onchange=renderForecast;
 el('ccForecastRefresh').onclick=renderForecast;
+const tacticSets=[[["5r1k/6pp/7N/8/2Q5/8/8/K7 w","Das letzte Luftloch","Locke den Turm neben den König.","Der Springer schützt g8. Der Turm muss die Dame schlagen und sperrt seinen König ein. Jetzt entscheidet das Springerschach auf f7."],["3r2k1/5ppp/4Q3/8/8/8/8/4R1K1 w","Die offene Linie","Räume die e-Linie mit Schach.","Deine Dame lockt den Turm nach e8. Dein Turm schlägt dort mit Matt, weil die drei Bauern den König blockieren."],["6k1/3qQ3/8/8/8/2B4B/8/K7 w","Zwei Läufer","Lenke die schwarze Dame von der siebten Reihe ab.","Nach dem Läuferopfer auf e6 kann die schwarze Dame g7 nicht mehr schützen. Der Läufer c3 deckt deine Dame beim Matt."],["k7/2Kp4/1p6/2R1R3/4r3/8/8/8 w","Ein Bauer im Weg","Gib auf der a-Linie Schach.","Der b-Bauer muss den ersten Turm schlagen. Der zweite Turm nutzt die freie fünfte Reihe. Dein König kontrolliert b7 und b8."],["8/2k5/8/8/1b6/P7/3R3K/2b2q2 b","Die lange Diagonale","Lenke den weißen Turm mit einem Läufer ab.","Der Turm muss auf d6 schlagen. Der andere Läufer kann danach auf f4 mattsetzen."],["8/8/4R3/2q5/2k5/8/K6B/5q2 b","König auf Abwegen","Zwinge den König auf a3.","Das Damenopfer auf a3 zieht den König aus der Deckung. Die zweite Dame erreicht a1 mit Matt."]],[["7k/5ppp/8/8/8/8/8/4R1K1 b","Luft für den König","Räume ein Fluchtfeld neben dem König.","Mit dem g- oder h-Bauern öffnest du ein Fluchtfeld. Ein Zug des f-Bauern lässt das Matt auf e8 zu."],["6k1/5ppp/8/8/8/8/4BPPP/r5K1 w","Der richtige Block","Dein König muss die blockierende Figur schützen.","Auf f1 deckt der König den Läufer. Nach einem Turmschlag kann er zurückschlagen. Auf d1 wäre der Läufer ungeschützt."],["7K/5k2/8/2N5/4q3/8/8/8 w","Rettung in der Ecke","Was kann dein Springer schlagen?","Der Springer schlägt die Dame auf e4. Mit König und Springer gegen König ist kein Matt mehr möglich. Die Partie ist remis."],["5rk1/5ppp/8/8/8/3Q4/2B5/6K1 b","Die Batterie","Die Dame zielt mit Unterstützung des Läufers auf h7.","Eine Möglichkeit ist g6. Der Bauer versperrt die Diagonale d3–h7. Auch ein rechtzeitiges Fluchtfeld kann den Mattangriff abwehren."],["1K3b2/3q4/1kB5/8/8/8/8/8 w","Die letzte Chance","Prüfe alle Schlagzüge des Läufers.","Dein Läufer entfernt die Dame auf d7. Der weiße König entkommt so der Mattdrohung auf c8."],["7k/8/5KQ1/8/8/8/8/6r1 b","Aktive Verteidigung","Auf der g-Linie steht eine ungedeckte Dame.","Besonders stark ist Txg6+ mit Schach. Andere Züge können das unmittelbare Matt ebenfalls verhindern, ohne die Partie dauerhaft zu retten."]]];
+function forcedTrade(s,m){
+ const next=apply(s,m),answers=legal(next);
+ if(!answers.length||answers.some(d=>d.t!==m.t))return null;
+ const worth={k:99,q:9,r:5,b:3,n:3,p:1};
+ if((worth[s.b[m.t].toLowerCase()]||0)>=worth[s.b[m.f].toLowerCase()])return null;
+ for(const d of answers)if(!mateInOne(apply(next,d)).length)return null;
+ return answers[0];
+}
+function tacticChoices(s,def,finish){
+ if(finish)return mateInOne(s);
+ return legal(s).filter(m=>def?!mateInOne(apply(s,m)).length:!!forcedTrade(s,m));
+}
+function makeLesson(def){
+ const group=tacticSets[+def],pre=def?'ccRescue':'ccSac',get=k=>el(pre+k);
+ let n=0,s,color,selection,last,hint,done,line,finish,answers,shown,owner;
+ function record(){
+  const k='cc-tactics-v1:'+pre+':'+owner;
+  let solved=[];
+  try{const items=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(items))solved=items.filter(i=>Number.isInteger(i)&&group[i]);}catch{}
+  if(done&&!shown&&!solved.includes(n)){solved.push(n);try{localStorage.setItem(k,JSON.stringify(solved))}catch{}}
+  get('Progress').textContent=solved.length+' / '+group.length;
+ }
+ function draw(focus){
+  get('Turn').textContent=done?'Aufgabe beendet':(color===1?'Weiß':'Schwarz')+' am Zug'+(check(s)?' · Schach':'');
+  get('Line').textContent=line.join(' ')||'–';
+  get('Hint').disabled=get('Solve').disabled=done;
+  get('Lesson').hidden=!done;
+  get('Lesson').textContent=group[n][3];
+  drawBoard(get('Board'),get('Move'),s,color,selection,last,hint,done,play,(i,f)=>{selection=i;draw(f)});
+  focusSquare(pre+'Board',focus);
+ }
+ function load(i){
+  owner=profile();n=i;get('Puzzle').value=String(n);
+  s=parseFen(group[n][0]+' - - 0 1');color=s.t;
+  selection=-1;hint=last=null;line=[];done=finish=shown=false;
+  answers=tacticChoices(s,def,false);
+  const preferred=def?['g7g6','e2f1','c5e4','g7g6','c6d7','g1g6'][i]:null;
+  if(preferred)answers.sort((a,b)=>Number(uci(b)===preferred)-Number(uci(a)===preferred));
+  get('Title').textContent=group[n][1];get('Count').textContent='Aufgabe '+(n+1)+' / '+group.length;
+  status(pre+'Feedback',def?'Verhindere das Matt im nächsten gegnerischen Zug.':'Opfere eine Figur, die der Gegner schlagen muss. Setze danach matt.');
+  record();draw();
+ }
+ function step(m){line.push(notation(s,m));s=apply(s,m);last=m;selection=-1;hint=null;}
+ function play(m,focus){
+  if(done)return;
+  if(!answers.some(a=>uci(a)===uci(m))){
+   const t=apply(s,m),bad=def?mateInOne(t)[0]:null;
+   const reply=def?'Nach '+notation(s,m)+' folgt '+notation(t,bad)+' – Matt.':finish?'Das ist noch kein Matt. Prüfe alle Schachgebote.':mate(t)?'Direktes Matt gefunden! Versuche auch die geforderte Opferfolge.':legal(t).some(a=>a.t!==m.t)?'Der Gegner muss dein Angebot nicht annehmen.':'Der Zug erzwingt kein höherwertiges Opfer mit anschließendem Matt.';
+   status(pre+'Feedback',reply,'bad');selection=-1;draw(focus);return;
+  }
+  if(!def&&!finish){
+   const d=forcedTrade(s,m);step(m);step(d);finish=true;answers=mateInOne(s);
+   status(pre+'Feedback',line.join(' ')+' · Das Opfer wurde angenommen. Finde das Matt in einem Zug.','good');draw(focus);return;
+  }
+  step(m);done=true;
+  status(pre+'Feedback',(shown?'Lösung':def?'Matt abgewehrt!':'Schachmatt!')+' · '+line.join(' '),'good');record();draw(focus);
+ }
+ group.forEach((g,i)=>{const o=mk('option',(i+1)+' · '+g[1]);o.value=String(i);get('Puzzle').append(o)});
+ get('Puzzle').onchange=()=>load(Number(get('Puzzle').value));
+ get('Next').onclick=()=>load((n+1)%group.length);
+ get('Retry').onclick=()=>load(n);
+ get('Hint').onclick=()=>{if(done)return;hint={...answers[0],showTarget:!!hint};status(pre+'Feedback',finish?'Die markierte Figur kann jetzt mattsetzen.':group[n][2]);draw()};
+ get('Solve').onclick=()=>{if(done)return;shown=true;play(answers[0]);if(!done)play(answers[0])};
+ return ()=>{if(owner!==profile())load(0);else{record();draw()}};
+}
+const enterSac=makeLesson(false),enterRescue=makeLesson(true);
+
 const before=showMenuPage;
-showMenuPage=function(page,...args){const result=before.call(this,page,...args);if(page==='opening-exam')enterExam();if(page==='mate-trainer')enterMate();if(page==='elo-forecast')renderForecast();return result;};
+showMenuPage=function(page,...args){const result=before.call(this,page,...args);if(page==='sacrifice')enterSac();if(page==='defense')enterRescue();if(page==='opening-exam')enterExam();if(page==='mate-trainer')enterMate();if(page==='elo-forecast')renderForecast();return result;};
 examBest();mateProgress();
 })();

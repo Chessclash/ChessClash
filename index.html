@@ -1975,15 +1975,15 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-training-stat{display:grid;gap:5px;flex:1;min-width:min(100%,130px)}.cc-training-stat small,.cc-training-topic{font-size:.87rem;font-weight:750;color:#c9deef}.cc-training-stat strong{font-size:1.04rem;color:#ffe4a3}
 .cc-trap-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
 .cc-trap-board-card,.cc-trap-info{min-width:0;display:grid;gap:10px;padding:clamp(10px,2.4vw,18px)}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard){width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .square{position:relative;cursor:pointer;font:inherit;min-width:0;min-height:0;display:grid;place-items:center}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .square:focus-visible{outline:3px solid #68deeb;outline-offset:-3px;z-index:5}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .piece{font-size:78cqh;line-height:1;pointer-events:none}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .cc-trap-last{box-shadow:inset 0 0 0 999px #f4c55a44}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .cc-trap-hint{box-shadow:inset 0 0 0 4px #f5bc47}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .cc-trap-hint-to{outline:4px dashed #35c9df;outline-offset:-5px}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .square.target::after,:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .square.capture::after{content:"";position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--cc-dot-size,26%);height:var(--cc-dot-size,26%);background:var(--cc-dot-color,#243c35);opacity:.7;border-radius:50%;pointer-events:none;z-index:3}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard) .square.capture::after{width:80%;height:80%;background:transparent;border:4px solid var(--cc-dot-color,#243c35)}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard){width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .square{position:relative;cursor:pointer;font:inherit;min-width:0;min-height:0;display:grid;place-items:center}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .square:focus-visible{outline:3px solid #68deeb;outline-offset:-3px;z-index:5}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .piece{font-size:78cqh;line-height:1;pointer-events:none}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .cc-trap-last{box-shadow:inset 0 0 0 999px #f4c55a44}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .cc-trap-hint{box-shadow:inset 0 0 0 4px #f5bc47}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .cc-trap-hint-to{outline:4px dashed #35c9df;outline-offset:-5px}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .square.target::after,:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .square.capture::after{content:"";position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--cc-dot-size,26%);height:var(--cc-dot-size,26%);background:var(--cc-dot-color,#243c35);opacity:.7;border-radius:50%;pointer-events:none;z-index:3}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard) .square.capture::after{width:80%;height:80%;background:transparent;border:4px solid var(--cc-dot-color,#243c35)}
 .cc-trap-turn,.cc-trap-info h3,.cc-quiz-card h3{margin:0;color:#ffe4a3;overflow-wrap:anywhere}
 .cc-trap-info p{margin:0;line-height:1.5}.cc-training-actions{display:flex;gap:8px;flex-wrap:wrap}.cc-training-actions .btn{flex:1;min-width:min(100%,112px)}
 .cc-training-feedback{padding:12px;border:1px solid #6b8eb680;background:#172b47;border-radius:10px;color:#e4edf8;margin:0;line-height:1.5}
@@ -1999,7 +1999,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-quiz-final{display:grid;gap:5px;text-align:center;padding:24px;border-radius:16px;background:radial-gradient(ellipse at 75% 0%,#6e54ab70,transparent 65%),#172c49;border:1px solid #f1ce7b77}
 .cc-quiz-final strong{font-size:clamp(2.2rem,7vw,4rem);line-height:1;color:#ffdd85}.cc-quiz-final small{color:#d8e6fa;font-size:1rem}
 .cc-quiz-mistakes{display:grid;gap:10px}.cc-quiz-mistake{padding:12px;background:#172a44;border-radius:10px;border:1px solid #7791ae55}.cc-quiz-mistake p{margin:5px 0}.cc-quiz-mistake small{color:#d2dfef;font-size:.88rem}
-@media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard){max-width:510px}}
+@media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard){max-width:510px}}
 @media(max-width:480px){#menuOpeningTraps .cc-training-toolbar,#menuChessQuiz .cc-training-toolbar{padding:12px;gap:10px}.cc-training-toolbar label{min-width:100%}.cc-quiz-card{gap:12px}.cc-quiz-answers .cc-quiz-answer{padding:12px}}
 </style>
 <style id="ccLanguageStyle">
@@ -2016,7 +2016,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 <style id="ccMasteryStyles">
 .cc-mastery [hidden]{display:none!important}.cc-mastery .cc-training-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0;padding:16px}
 .cc-mastery .cc-training-toolbar label{display:grid;gap:7px;flex:1;min-width:min(100%,160px)}
-#ccExamBoard,#ccMateBoard{width:100%;max-width:510px;margin:auto;aspect-ratio:1/1}
+#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard{width:100%;max-width:510px;margin:auto;aspect-ratio:1/1}
 .cc-mastery progress{width:100%;height:12px;accent-color:#e4b85c}
 .cc-mastery-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .cc-mastery-summary{border:1px solid #d6b66e;border-radius:12px;padding:14px;background:#172540}.cc-mastery-summary strong{font-size:2.2rem;color:#ffe1a0;display:block}
@@ -2065,7 +2065,11 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-orbit .square>.piece{scale:var(--cc-shrink);filter:drop-shadow(0 2px 0 #11192f75) drop-shadow(0 4px 3px #02091665)}
 .cc-orbit .board-coordinate{scale:.85}
 </style>
-</head><body>
+<style>
+.cc-orbit .square>.piece.cc-solid{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;scale:1;pointer-events:none;filter:drop-shadow(1px 3px 2px #05092065)}
+.cc-orbit .square>.cc-solid>canvas{display:block;width:100%;height:100%;image-rendering:auto}
+.cc-orbit .square>.cc-solid::after{content:attr(data-model);display:var(--cc-top-tag,none);position:absolute;bottom:15%;right:16%;font:800 17cqh/1 system-ui;text-transform:uppercase;background:#0e1a31;color:white;border:1px solid #fff9;border-radius:4px;padding:2px;text-shadow:none}
+</style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2488,6 +2492,9 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
       <button class="choice practice-choice" type="button" data-menu-link="endgames"><strong>♜ Endspiel-Duelle</strong><span>Spiele eine Endspielstellung aus beiden Rollen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="opening-exam"><strong>📝 Eröffnungsprüfung</strong><span>Prüfe deine Kenntnisse in zwei Varianten deiner Lieblingseröffnung.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="mate-trainer"><strong>♛ Matt-Trainer</strong><span>Matt in einem oder zwei Zügen gegen jede Verteidigung.</span></button>
+<button class="choice practice-choice" type="button" data-menu-link="sacrifice"><strong>Opfer-Trainer</strong><span>Erzwinge mit einem Figurenopfer das Matt im zweiten Zug.</span></button>
+<button class="choice practice-choice" type="button" data-menu-link="defense"><strong>Verteidigungstrainer</strong><span>Erkenne die Mattdrohung und finde einen rettenden Zug.</span></button>
+
       <button class="choice practice-choice" type="button" data-menu-link="elo-forecast"><strong>📈 Elo-Prognose</strong><span>Schätze deine Spielstärke aus deinen letzten gewerteten Partien.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="opening-traps"><strong>🪤 Eröffnungsfallen</strong><span>Interaktive Angriffsmuster und Verteidigungen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="chess-quiz"><strong>🧠 Schach-Quiz</strong><span>Teste dein Wissen in 10 Fragen pro Runde.</span></button>
@@ -2498,6 +2505,9 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
   </section>
 <section id="menuOpeningExam" data-menu-panel="opening-exam" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuOpeningExamTitle"><div class="cc-scores-titlebar"><h2 id="menuOpeningExamTitle" tabindex="-1">📝 Eröffnungsprüfung</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccExamOpening">Eröffnung<select id="ccExamOpening"></select></label><div class="cc-training-stat"><small>Bestleistung</small><strong id="ccExamBest">–</strong></div><button type="button" class="btn primary" id="ccExamStart" >Prüfung starten</button></div><p class="cc-mini-note">Zwei feste Beispielvarianten pro Eröffnung. Gesucht sind die vorgegebenen Züge, nicht alle denkbaren guten Eröffnungszüge. Die Prüfung zählt richtige Züge im ersten Versuch.</p><div id="ccExamGame" hidden><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccExamTurn" class="cc-trap-turn"></h3><div id="ccExamBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccExamMove">Alternativ: Zug in Notation wählen</label><select id="ccExamMove"></select></div><aside class="arena-card cc-trap-info"><div class="cc-mastery-progress"><span id="ccExamCount"></span><strong id="ccExamScore" aria-label="Punkte">0 / 0</strong></div><progress id="ccExamProgress" max="1" value="0" aria-label="Fortschritt"></progress><h3 id="ccExamTitle"></h3><p class="cc-training-feedback" id="ccExamFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccExamReveal" >Lösungszug zeigen</button><button type="button" class="btn primary" id="ccExamNext" hidden>Nächste Variante</button><button type="button" class="btn" id="ccExamCancel" >Prüfung beenden</button></div><details><summary>Gespielte Zugfolge</summary><p id="ccExamMoves" class="cc-trap-moves"></p></details><div id="ccExamSummary" class="cc-mastery-summary" hidden><small>Prüfungsergebnis</small><strong id="ccExamGrade"></strong><p id="ccExamResult"></p><h4>Fehler im ersten Versuch</h4><div id="ccExamMistakes"></div></div></aside></div></div></section>
 <section id="menuMateTrainer" data-menu-panel="mate-trainer" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuMateTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuMateTrainerTitle" tabindex="-1">♛ Matt-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccMateFilter">Aufgabentyp<select id="ccMateFilter"><option value="all">Alle Mattaufgaben</option><option value="1">Matt in einem Zug</option><option value="2">Matt in zwei Zügen</option></select></label><label for="ccMatePuzzle">Mattkombination<select id="ccMatePuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccMateProgress">0 / 14</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccMateTurn" class="cc-trap-turn"></h3><div id="ccMateBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccMateMove">Alternativ: Zug in Notation wählen</label><select id="ccMateMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccMateCount" class="cc-training-topic"></small><h3 id="ccMateTitle"></h3><p class="cc-training-feedback" id="ccMateFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccMateHint" >💡 Hinweis</button><button type="button" class="btn" id="ccMateSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccMateRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccMateNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccMateLesson" hidden></p><details><summary>Gespielte Zugfolge</summary><p id="ccMateLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Alle legalen Züge, die ein Matt in der geforderten Zugzahl erzwingen, werden akzeptiert. Dein Gegner erhält eine legale Antwort.</p></aside></div></section>
+<section id="menuSacTrainer" data-menu-panel="sacrifice" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuSacTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuSacTrainerTitle" tabindex="-1">Opfer-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccSacPuzzle">Aufgabe<select id="ccSacPuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccSacProgress">0 / 6</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccSacTurn" class="cc-trap-turn"></h3><div id="ccSacBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccSacMove">Alternativ: Zug in Notation wählen</label><select id="ccSacMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccSacCount" class="cc-training-topic"></small><h3 id="ccSacTitle"></h3><p class="cc-training-feedback" id="ccSacFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccSacHint" >💡 Hinweis</button><button type="button" class="btn" id="ccSacSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccSacRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccSacNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccSacLesson" hidden></p><details open><summary>Gespielte Zugfolge</summary><p id="ccSacLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Gib mehr Material, als du nimmst. Jede gegnerische Antwort muss dein Opfer schlagen und ein Matt in einem Zug zulassen.</p></aside></div></section>
+<section id="menuRescueTrainer" data-menu-panel="defense" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuRescueTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuRescueTrainerTitle" tabindex="-1">Verteidigungstrainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccRescuePuzzle">Aufgabe<select id="ccRescuePuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccRescueProgress">0 / 6</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccRescueTurn" class="cc-trap-turn"></h3><div id="ccRescueBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccRescueMove">Alternativ: Zug in Notation wählen</label><select id="ccRescueMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccRescueCount" class="cc-training-topic"></small><h3 id="ccRescueTitle"></h3><p class="cc-training-feedback" id="ccRescueFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccRescueHint" >💡 Hinweis</button><button type="button" class="btn" id="ccRescueSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccRescueRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccRescueNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccRescueLesson" hidden></p><details open><summary>Gespielte Zugfolge</summary><p id="ccRescueLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Jeder Zug zählt, der ein sofortiges Matt verhindert. Manche Lösungen gewinnen nur Zeit.</p></aside></div></section>
+
 <section id="menuEloForecast" data-menu-panel="elo-forecast" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuEloForecastTitle"><div class="cc-scores-titlebar"><h2 id="menuEloForecastTitle" tabindex="-1">📈 Elo-Prognose</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-forecast-card"><label for="ccForecastCategory">Zeitkontrolle<select id="ccForecastCategory"><option value="standard">Standard</option><option value="blitz">Blitz</option><option value="bullet">Bullet</option></select></label><div class="cc-forecast-main"><div class="cc-training-stat"><small>Geschätzte Spielstärke</small><strong id="ccForecastRating">–</strong></div><div class="cc-training-stat"><small>Aktuelle Elo</small><strong id="ccForecastCurrent">–</strong></div></div><div class="cc-forecast-kpis"><div class="cc-training-stat"><small>Gewertete Partien</small><strong id="ccForecastN">0</strong></div><div class="cc-training-stat"><small>Punktausbeute</small><strong id="ccForecastPercent">–</strong></div></div><progress id="ccForecastBar" max="30" value="0" aria-label="Datenbasis"></progress><p id="ccForecastBreakdown">–</p><p id="ccForecastNotice" role="status"></p><button type="button" class="btn" id="ccForecastRefresh" >Aktualisieren</button><p class="cc-mini-note">Die Schätzung nutzt bis zu 30 deiner letzten gewerteten Partien dieser Zeitkontrolle und die gespeicherten Elo-Werte der Gegner. Siege, Remis und Niederlagen werden berücksichtigt. Kein offizieller FIDE-Wert, keine Garantie für künftige Elo. Deine echte Chess-Clash-Elo bleibt unverändert.</p></div></section>
 <section id="menuOpeningTraps" data-menu-panel="opening-traps" class="menu-content cc-feature-page" hidden aria-labelledby="ccTrapHeading">
  <div class="cc-scores-titlebar"><h2 id="ccTrapHeading" tabindex="-1">🪤 Eröffnungsfallen-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div>
@@ -9739,6 +9749,7 @@ function drawMaterialPiece(ctx,theme,type,white){
  ctx.strokeStyle=ink;ctx.lineWidth=3.4;ctx.stroke(lines);
 }
 function paintPiece(element,piece){
+ element.dataset.model=piece;
  const type=piece.toLowerCase(),custom=appearance.theme==="custom-piece",workshop=ccWorkshopValidate(appearance.workshop),theme=custom?workshop.shape:appearance.theme;
  element.textContent=glyph[piece];
  if(!PIXEL_FIGURES[type]||theme==="minimal")return;
@@ -9994,7 +10005,7 @@ function showMenuPage(page,moveFocus=false){
  for(const panel of menuPanels)panel.hidden=panel.dataset.menuPanel!==panelPage;
  if(panelPage==='openings'){if(ccExplorer.active){ccExplorerDraw();ccExplorerRefresh();}}else if(ccExplorer.active){clearTimeout(ccExplorer.timer);ccExplorer.controller?.abort();ccExplorer.seq++;}
  for(const button of menuButtons){
-  const currentPage=practicePage||['openings','endgames','puzzle-rush','opening-traps','chess-quiz','opening-exam','mate-trainer'].includes(page)?'practice':page==='elo-forecast'?'scores':page;
+  const currentPage=practicePage||['openings','endgames','puzzle-rush','opening-traps','chess-quiz','opening-exam','mate-trainer','sacrifice','defense'].includes(page)?'practice':page==='elo-forecast'?'scores':page;
   const selected=button.dataset.menuPage===currentPage;
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');
@@ -14116,6 +14127,136 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 <script src="./mastery-tools.js" defer></script>
 <script src="./advanced-review.js" defer></script>
 <script>
+/* Local software 3D renderer. One depth-buffered image per visible model, side and camera angle. */
+(()=>{
+'use strict';
+const tau=2*Math.PI,N=144,models=new Map(),sprites=new Map(),original=new WeakMap();
+function model(type){
+ if(models.has(type))return models.get(type);
+ const faces=[];
+ const tri=(a,b,c,band=0)=>faces.push([a,b,c,band]);
+ function lathe(profile,band=0,x=0,z=0,n=28){
+  const ring=([h,r])=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*tau/n),h,z+r*Math.sin(i*tau/n)]);
+  let last=ring(profile[0]);
+  for(const p of profile.slice(1)){
+   const next=ring(p);
+   for(let i=0;i<n;i++){let j=(i+1)%n;tri(last[i],next[i],last[j],band);tri(last[j],next[i],next[j],band)}
+   last=next;
+  }
+ }
+ function ball(x,y,z,r,band=0){
+  lathe(Array.from({length:13},(_,i)=>[y-r*Math.cos(i*tau/24),r*Math.sin(i*tau/24)]),band,x,z,18);
+ }
+ function block(x,y,z,w,h,d,angle=0,band=0){
+  const a=Math.cos(angle),b=Math.sin(angle);
+  const pts=Array.from({length:8},(_,i)=>{let u=i&1?w/2:-w/2,v=i&2?d/2:-d/2;return [x+u*a-v*b,y+(i&4?h/2:-h/2),z+u*b+v*a]});
+  for(let [i,j,k,l] of [[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[1,5,7,3],[0,2,6,4]]){tri(pts[i],pts[j],pts[k],band);tri(pts[k],pts[l],pts[i],band)}
+ }
+ const neck={p:.36,r:.48,b:.54,n:.26,q:.59,k:.64}[type];
+ lathe([[0,0],[0,.31],[.045,.34],[.10,.33],[.14,.28],[.17,.29],[.19,.25],[.23,.22],[.26,.19],[neck-.04,type==='r'?.19:.115],[neck,.14],[neck+.025,.22],[neck+.06,.22],[neck+.075,.14],[neck+.075,0]]);
+ lathe([[.09,.336],[.118,.32]],1);
+ if(type==='p')ball(0,.554,0,.184);
+ if(type==='r'){
+  lathe([[.51,.19],[.59,.285],[.71,.285],[.71,.18],[.65,.18],[.65,0]]);
+  for(let i=0;i<6;i++){let a=tau*i/6;block(.232*Math.cos(a),.76,.232*Math.sin(a),.105,.12,.145,a)}
+ }
+ if(type==='b'){
+  lathe([[.60,.10],[.67,.184],[.73,.19],[.81,.15],[.94,.015],[.94,0]]);
+  ball(0,.947,0,.055,1);
+  // A diagonal inlay across the mitre.
+  for(let i=0;i<11;i++){let x=(i-5)*.021;ball(x,.796+x*.72,-Math.sqrt(Math.max(0,(.156-x*.60)**2-x*x)),.018,2)}
+ }
+ if(type==='q'){
+  lathe([[.65,.117],[.72,.15],[.84,.255],[.85,.215],[.81,0]]);
+  for(let i=0;i<8;i++){const a=i*tau/8,x=.233*Math.cos(a),z=.233*Math.sin(a);lathe([[.827,.054],[.942,.009]],1,x,z,8);ball(x,.943,z,.029,1)}
+  ball(0,.871,0,.09);ball(0,.975,0,.041,1);
+ }
+ if(type==='k'){
+  lathe([[.70,.11],[.79,.215],[.84,.21],[.88,.125],[.88,0]]);
+  block(0,1,0,.084,.289,.085,0,1);block(0,1.031,0,.262,.080,.086,0,1);
+ }
+ if(type==='n'){
+  const outline=[[-.23,.29],[-.18,.43],[-.052,.61],[-.21,.535],[-.31,.563],[-.325,.65],[-.128,.818],[-.135,.956],[-.015,.893],[.099,.875],[.224,.757],[.263,.568],[.225,.31]];
+  const pts=z=>outline.map(([x,y])=>[x,y,z]);
+  const a=pts(-.103),b=pts(.103);
+  for(let i=0;i<a.length;i++){let j=(i+1)%a.length;tri(a[i],a[j],b[i]);tri(b[i],a[j],b[j]);for(let p of [a,b])tri(p[i],p[j],[.03,.718,p[i][2]])}
+  for(let z of [-.106,.106]){ball(-.107,.756,z,.033,2);ball(-.277,.615,z,.017,2)}
+  for(let i=0;i<5;i++)block(.24-i*.014,.53+.065*i,0,.084,.046,.235,0,1);
+ }
+ models.set(type,faces);return faces;
+}
+const finishes={
+ crystal:['ead8ff','6545ac','c596ff'],lava:['ffb564','612322','ff5a14'],ice:['d0f9ff','185589','69eeff'],gold:['ffda74','71431b','ffbc39'],neon:['8efaff','59235f','ff4fdc'],
+ royal:['ffedbb','332c54','ffca56'],arena:['b5f6ff','3d2869','42deff'],pirate:['ffdfad','1b5862','ebad49'],ivory:['fff4d9','313133','bb9865'],classic:['fffbe8','343d48','caa76a']
+};
+function render(type,white,angle,tilt,colors,finish){
+ const img=document.createElement('canvas');img.width=img.height=N;
+ const ctx=img.getContext('2d');if(!ctx)return null;
+ const pixels=ctx.createImageData(N,N),data=pixels.data,depth=new Float32Array(N*N).fill(-1e6);
+ const rgb=colors.map(hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)));
+ const a=angle*tau/360,c=Math.cos(a),s=Math.sin(a),t=tilt*tau/360,u=Math.cos(t),v=Math.sin(t);
+ const scale=N*.78,base=N*(.5+.37*v);
+ function point([x,y,z]){
+  const X=x*c-z*s,Z=x*s+z*c;
+  return [N/2+scale*X,base+scale*(Z*u-y*v),scale*(Z*v+y*u)];
+ }
+ for(let [A,B,C,band] of model(type)){
+  const [x,y,z]=point(A),[bx,by,bz]=point(B),[cx,cy,cz]=point(C);
+  const p=bx-x,q=by-y,r=bz-z,d=cx-x,e=cy-y,f=cz-z;
+  const nx=q*f-r*e,ny=r*d-p*f,nz=p*e-q*d;
+  if(Math.abs(nz)<.00001)continue;
+  const inv=Math.sign(nz)/Math.hypot(nx,ny,nz);
+  const lit=Math.max(0,(-.48*nx-.67*ny+.56*nz)*inv);
+  const shine=Math.pow(Math.max(0,(-.267*nx-.378*ny+.885*nz)*inv),finish==='gold'?9:19);
+  const rim=(1-nz*inv)**3;
+  let col=band===2?[26,17,30]:rgb[band===1?2:white?0:1];
+  const shade=band===1&&finish==='neon'?1.2:.49+.64*lit;
+  let [R,G,Blu]=col.map(k=>k*shade+shine*98+rim*(white?8:35));
+  const minX=Math.max(0,Math.floor(Math.min(x,bx,cx))),maxX=Math.min(N-1,Math.ceil(Math.max(x,bx,cx)));
+  for(let j=Math.max(0,Math.floor(Math.min(y,by,cy)));j<=Math.min(N-1,Math.ceil(Math.max(y,by,cy)));j++){
+   for(let i=minX;i<=maxX;i++){
+    const l=((i-x)*e-(j-y)*d)/nz,m=((j-y)*p-(i-x)*q)/nz;
+    if(l<-.00001||m<-.00001||l+m>1.00001)continue;
+    const Z=z+l*r+m*f,k=j*N+i;if(Z<=depth[k])continue;
+    depth[k]=Z;data[k*4]=R;data[k*4+1]=G;data[k*4+2]=Blu;data[k*4+3]=255;
+   }
+  }
+ }
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){let k=j*N+i;if(depth[k]===-1e6&&[1,-1,N,-N].some(o=>depth[k+o]!==-1e6))data[k*4+3]=205}
+ ctx.putImageData(pixels,0,0);return img;
+}
+
+let pose={on:false,yaw:0,tilt:32},frame=0,lastKey='';
+const boards=['board','appearanceBoard'].map(id=>document.getElementById(id));
+function refresh(){
+ frame=0;
+ const finish=appearance.theme.replace('skin-','');
+ const colors=finish==='custom-piece'?[appearance.workshop?.white||'#ffffff',appearance.workshop?.black||'#354154',appearance.workshop?.accent||'#ceac62'].map(x=>x.slice(1)):finishes[finish]||finishes.classic;
+ const key=[pose.yaw,pose.tilt,finish,...colors].join('/');
+ if(lastKey!==key){sprites.clear();lastKey=key}
+ for(const board of boards){
+  const flip=Number(board.querySelector('[data-board-square]')?.dataset.boardSquare)===119;
+  for(const node of board.querySelectorAll('.piece[data-model]')){
+   const p=node.dataset.model;
+   if(!pose.on){
+    if(original.has(node)){node.replaceChildren(...original.get(node));original.delete(node);node.classList.remove('cc-solid')}
+    continue;
+   }
+   const id=p+flip;
+   if(!sprites.has(id))sprites.set(id,render(p.toLowerCase(),side(p)===1,pose.yaw+(flip?180:0)+(side(p)===1?0:180),pose.tilt,colors,finish));
+   const src=sprites.get(id);if(!src)continue;
+   if(!original.has(node)){
+    original.set(node,Array.from(node.childNodes));const dst=document.createElement('canvas');
+    dst.width=dst.height=N;dst.setAttribute('aria-hidden','true');node.replaceChildren(dst);node.classList.add('cc-solid');
+   }
+   const out=node.firstChild.getContext('2d');out.clearRect(0,0,N,N);out.drawImage(src,0,0);
+  }
+ }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+const observer=new MutationObserver(queue);boards.forEach(b=>observer.observe(b,{childList:true}));
+window.ccSetModelView=v=>{pose={...v};queue()};
+})();
 (()=>{
  'use strict';
  const key='cc-board-camera-v1',by=id=>document.getElementById(id);
@@ -14137,7 +14278,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
   // Bound every corner after perspective division, including the near edge.
   const scale=.973/(extent*(1+s/8));
   const style=view.style,depth=Math.round(14*s);
-  style.setProperty('--cc-camera','perspective('+Math.max(1,view.offsetWidth*4)+'px) rotateX('+state.tilt+'deg) rotateZ('+state.yaw+'deg) scale('+scale+')');
+  style.setProperty('--cc-top-tag',state.tilt<15?'block':'none');style.setProperty('--cc-camera','perspective('+Math.max(1,view.offsetWidth*4)+'px) rotateX('+state.tilt+'deg) rotateZ('+state.yaw+'deg) scale('+scale+')');
   style.setProperty('--cc-upright','rotate('+(-state.yaw)+'deg) scaleY('+(1/c)+')');
   style.setProperty('--cc-shrink',String(.99-.28*s));
   const shadows=[];
@@ -14146,7 +14287,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
   style.setProperty('--cc-base',shadows.join(','));
  }
  function update(save=true){
-  views.forEach(project);
+  views.forEach(project);window.ccSetModelView(state);
   bars.forEach(bar=>{
    bar.querySelector('[data-mode]').setAttribute('aria-pressed',String(state.on));
    bar.querySelector('[data-orbit]').hidden=!state.on;
