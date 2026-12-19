@@ -30,9 +30,10 @@ function summary(recs,result,opening=true){
  const out=[result];
  if(recs.length){
   const count=exp=>recs.filter(x=>exp.test(x.san||'')).length;
-  out.push(recs.length+' Halbzüge');
+  out.push(recs.length+(recs.length===1?' Halbzug':' Halbzüge'));
   if(opening&&recs[0]?.uci)out.push(ccOpeningName(recs));
-  out.push(count(/x/)+' Schlagzüge',count(/[+#]/)+' Schachgebote');
+  const captures=count(/x/),checks=count(/[+#]/);
+  out.push(captures+(captures===1?' Schlagzug':' Schlagzüge'),checks+(checks===1?' Schachgebot':' Schachgebote'));
   const promoted=recs.find(x=>/=/.test(x.san||''));
   const burst=[1,-1].map(c=>recs.filter(x=>x.player===c&&/[+#]/.test(x.san||'')).length);
   if(promoted)out.push('Bauernumwandlung mit '+promoted.san);
@@ -87,7 +88,7 @@ function analyzed(){
  const san=i=>(records[i].number||Math.floor(i/2)+1)+(records[i].player===-1?'… ':'. ')+(records[i].san||analysisData[i].played);
  const win=gameWinner,com=comeback(analysisData.map(a=>a.score),win);
  if(com){
-  desc.append(mk('p','',(com.turn>=0?'Comeback! ':'')+name(win)+' gewann trotz '+(com.bottom<=-90000?'einer bewerteten Mattdrohung':fmt(com.bottom)+' Bauerneinheiten Rückstand')+'.'),jump(com.from,'Tiefpunkt · '+san(com.from)));
+  desc.append(mk('p','',(com.turn>=0?'Comeback! ':'')+name(win)+' gewann trotz '+(com.bottom<=-90000?'einer Mattdrohung':fmt(com.bottom)+' Bauerneinheiten Rückstand')+'.'),jump(com.from,'Tiefpunkt · '+san(com.from)));
   if(com.turn>=0)desc.append(jump(com.turn,'Wende · '+san(com.turn)));
   else desc.append(mk('p','','Der Sieg kam ohne messbaren Bewertungswechsel ins Plus.'));
  }else desc.textContent=win?'Kein Rückstand von mindestens drei Bauerneinheiten beim Sieger.':'Kein Sieg – die Comeback-Wertung setzt einen Sieg voraus.';
