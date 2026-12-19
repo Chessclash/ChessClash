@@ -2104,7 +2104,49 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-extra-modes[hidden],#ccRollMode[hidden],#ccRollText[hidden],#ccRollGame[hidden],#ccTurning[hidden],#ccBrief[hidden],body.review-open #ccBrief,body.review-open #ccRollGame{display:none!important}
 @media(max-width:740px){#ccTwinBoards{grid-template-columns:minmax(0,1fr)}#ccTwinBoards .cc-twin-card{padding:8px}}
 </style>
-</head><body>
+<style>
+#menuTwin{width:100%;max-width:1400px;text-align:left}
+#menuTwin.cc-wide{position:fixed;inset:0;z-index:10100;background:#0b1120;max-width:none;padding:10px 16px 32px;overflow:auto;overscroll-behavior:contain}
+#menuTwin [hidden]{display:none!important}
+.cc-twin-top,.cc-seat,.cc-twin-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cc-twin-top{margin:0 0 10px}.cc-twin-top h2{margin:0 auto 0 0;font-size:clamp(18px,2.4vw,25px)}
+#ccTwinSetup{padding:10px 15px;margin-bottom:12px}
+#ccTwinSetup summary{font-weight:750;color:#c5defc;cursor:pointer}
+#ccTwinSetup .cc-twin-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));align-items:end;gap:12px;margin:12px 0}
+#ccTwinSetup :is(input,select){min-height:42px;width:100%;margin:5px 0 0;padding:8px;background:#0f1b33;color:#fff;border:1px solid #536e94;border-radius:9px;font:inherit}
+#ccTwinSetup input:disabled{opacity:.45}
+#menuTwin .cc-twin-note{margin:10px 0 0}
+#ccTwinBoards{gap:14px;align-items:start;max-width:calc(2 * max(380px,100dvh - 322px) + 86px);margin:auto}
+#ccTwinBoards .cc-twin-card{padding:10px;background:linear-gradient(150deg,#1d3153,#101b31);box-shadow:0 8px 26px #05091a55}
+#ccTwinBoards .cc-twin-card.ready{box-shadow:0 0 0 1px #54d6b66e,0 8px 26px #05091a55}
+#ccTwinBoards .cc-twin-bar{margin:0 0 5px;min-height:32px;justify-content:flex-start}
+.cc-twin-bar h3{margin:0 auto 0 0}
+#ccTwinBoards .cc-twin-bar .btn{font-size:16px;min-width:30px;min-height:30px;padding:3px 7px}
+.cc-seat{flex-wrap:nowrap;color:#c3d2e8;font-size:14px;padding:3px 5px;min-height:40px;border-radius:8px;background:#0e192c}
+.cc-seat strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.cc-seat.on-turn{color:#fff;background:#29455d}
+.cc-seat .cc-taken{display:flex;align-items:center;flex:1;min-width:0;flex-wrap:wrap;padding-right:3px}
+.cc-taken .captured-piece{font-size:18px;margin-right:-5px}
+.cc-taken .cc-material-plus{margin-left:8px}
+.cc-twin-clock{font:800 21px/1.1 ui-monospace,monospace;letter-spacing:-.7px;color:#c5d6e5;padding:4px 9px;border-radius:6px;min-width:72px;text-align:center;background:#18263f}
+.on-turn .cc-twin-clock{background:#a5f2d3;color:#123442}
+.cc-twin-clock.low{background:#842434;color:#fff}
+#ccTwinBoards .arena-board-rim{margin:6px 0;border-radius:8px;padding:3px}
+#ccTwinBoards .board{touch-action:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.cc-twin-board .square.grabbable{cursor:grab}
+.cc-twin-board .square.held>.piece{opacity:.18}
+.cc-twin-board .square.last{background-image:linear-gradient(color-mix(in srgb,var(--cc-last-color,#f6cf62) 48%,transparent),color-mix(in srgb,var(--cc-last-color,#f6cf62) 48%,transparent))}
+.cc-twin-board .square.selected{background:#f2e66a!important}
+.cc-twin-board .square.danger{background-image:radial-gradient(#f23737 12%,#f14c4caa 49%,transparent 73%)}
+#ccTwinBoards .cc-twin-actions{gap:6px;margin:7px 0}
+#ccTwinBoards .cc-twin-actions .btn{font-size:13px;padding:6px 9px;min-height:33px}
+#ccTwinBoards .cc-twin-log{display:flex;gap:5px;white-space:nowrap;overflow-x:auto;position:relative;margin:0;padding:4px 0;scrollbar-width:thin;align-items:center;min-height:32px}
+#ccTwinBoards .cc-twin-log>*{flex:none;padding:4px 7px;border-radius:6px;font-size:13px;line-height:1.2;min-height:0}
+#ccTwinBoards .cc-twin-log .current{color:#ffe49d;background:#4f402a}
+.cc-twin-info{line-height:1.5;font-size:.88rem;margin:6px 0}
+@media(max-width:740px){#ccTwinBoards{max-width:510px}#menuTwin.cc-wide{padding:8px}.cc-twin-top .btn{font-size:12px;padding:7px}.cc-twin-top h2{flex-basis:100%}}
+</style>
+<style>#ccTwinBoards .arena-board-rim.cc-orbit{transform:var(--cc-camera);transform-origin:center;box-shadow:var(--cc-base)!important;isolation:isolate;overflow:visible}#ccTwinBoards .cc-orbit .board{overflow:visible}#ccTwinSetup .cc-camera{margin:12px 0 0;width:100%}#ccTwinSetup .cc-camera input[type=range]{padding:0;min-height:22px;margin:0}</style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2209,10 +2251,18 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
   <section id="ccHomePlayerCard" class="cc-home-player" aria-label="Aktives Spielerprofil"><div class="cc-home-player-person"><span class="cc-home-player-avatar" id="ccHomeAvatar" aria-hidden="true">♛</span><div><small>DEIN SPIELERPROFIL</small><strong id="ccHomeName">Noch kein Profil</strong><span id="ccHomeLeague">Einmal erstellen · danach direkt spielen</span></div></div><button class="btn" type="button" data-menu-link="profiles">👤 Spielerkarte öffnen</button></section>
   </section>
   <section id="menuTwin" data-menu-panel="twin" class="menu-content cc-feature-page" hidden aria-labelledby="ccTwinTitle">
-<div class="cc-scores-titlebar"><h2 id="ccTwinTitle" tabindex="-1">Doppelbrett-Schach</h2><button class="btn" type="button" data-menu-link="play">Zurück zur Spielauswahl</button></div>
-<div class="arena-card cc-twin-controls"><label>Gegner für den nächsten Start<select id="ccTwinMode"><option value="bot">Zwei Bots</option><option value="local">Zu zweit am Gerät</option></select></label><button class="btn primary" type="button" id="ccTwinStart">Beide Bretter starten</button><strong id="ccTwinScore" role="status"></strong></div>
-<p class="cc-twin-note">Zwei unabhängige Partien ohne Uhr und Elo. Tippe auf Figur und Ziel. Beim Verlassen pausieren die Bots. Ein Neuladen beendet beide Partien.</p>
-<div id="ccTwinBoards"></div></section>
+<div class="cc-twin-top"><h2 id="ccTwinTitle" tabindex="-1">Doppelbrett-Schach</h2><strong id="ccTwinScore" role="status"></strong><button class="btn" type="button" id="ccTwinWide" hidden>⛶ Vollbild</button><button class="btn" type="button" data-menu-link="play">Zurück zur Spielauswahl</button></div>
+<details id="ccTwinSetup" class="arena-card" open><summary>Partie einrichten</summary>
+<div class="cc-twin-controls">
+<label>Spielmodus<select id="ccTwinMode"><option value="bot">Zwei Bots</option><option value="local">Zu zweit am Gerät</option></select></label>
+<label>Bot auf Brett A<select id="ccTwinA"></select></label><label>Bot auf Brett B<select id="ccTwinB"></select></label>
+<label>Deine Farbe auf Brett A<select id="ccTwinColor"><option value="1">Weiß</option><option value="-1">Schwarz</option><option value="random">Zufällig</option></select></label>
+<label>Zeit pro Spieler<select id="ccTwinClock"><option value="0">Ohne Zeitlimit</option><option value="600">10 Minuten</option><option value="300">5 Minuten</option><option value="180">3 Minuten</option><option value="60">1 Minute</option></select></label>
+<label>Zeitbonus in Sekunden<input type="number" id="ccTwinBonus" min="0" max="60" step="1" value="0"></label>
+<button class="btn primary" type="button" id="ccTwinStart">Beide Bretter starten</button></div>
+<div class="cc-camera" id="ccTwinCamera"><button type="button" data-mode aria-pressed="false">3D-Schachbrett</button><div data-orbit hidden><span data-pad role="group" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" tabindex="0" aria-label="Drehen und neigen">↔ Drehen ↕</span><div data-sliders><label><span>Drehung</span><input type="range" min="0" max="360" value="0" data-yaw><output>0°</output></label><label><span>Neigung</span><input type="range" min="0" max="54" value="32" data-tilt><output>32°</output></label></div><button type="button" data-home>Zurücksetzen</button></div></div><p class="cc-twin-note">Lokal ohne Elo. Gegen Bots spielst du auf Brett B die andere Farbe. Beim Verlassen pausieren beide Bretter. Dein Spielstand bleibt auf diesem Gerät.</p></details>
+<p id="ccTwinSave" role="alert" hidden>Der Spielstand konnte nicht gespeichert oder geladen werden.</p>
+<div id="ccTwinBoards"></div><p class="cc-twin-note">Figur ziehen oder antippen · Rechtsklick markiert ein Feld · Rechts ziehen zeichnet einen Pfeil · Während der Bot überlegt, kannst du einen Vorzug setzen.</p></section>
 <section id="menuPlay" data-menu-panel="play" class="menu-content" aria-labelledby="menuPlayTitle" hidden>
     <h2 id="menuPlayTitle" tabindex="-1">Spielen</h2>
     <section class="arena-card opponent-picker" aria-labelledby="opponentHeading">
@@ -3855,20 +3905,20 @@ function searchCatBot(state,moves,maxMs=420,maxDepth=CHESS_BOTS.cat.depth){
  }
  return bestMove;
 }
-function botChoice(s,moves=legal(s)){if(!moves.length)return null;
+function botChoice(s,moves=legal(s),engineBot=activeBot,lineRecords=records,isEndgame=endgameSession){if(!moves.length)return null;
  if(!s.fog&&!s.atomic&&!s.team&&!s.bingo&&!s.floor&&!s.bets&&!s.dice&&s.swapRights===undefined){const mate=moves.find(m=>{const next=apply(s,m);return check(next)&&!legal(next).length;});if(mate)return mate;}
  if(s.bingo){const win=moves.find(move=>bingoAfterMove(s,apply(s,move),move).bingo.winner===s.t);if(win)return win;}
- if(activeBot===CHESS_BOTS.cat){
-  const bookMove=!endgameSession&&records.length<14?chooseBookMove(records.map(record=>record.uci).join(' '),moves,activeBot,s):null;
+ if(engineBot===CHESS_BOTS.cat){
+  const bookMove=!isEndgame&&lineRecords.length<14?chooseBookMove(lineRecords.map(record=>record.uci).join(' '),moves,engineBot,s):null;
   if(bookMove)return bookMove;
   return searchCatBot(s,moves);
  }
- const bookMove=endgameSession||records.length>=20?null:chooseBookMove(records.map(record=>record.uci).join(' '),moves,activeBot,s);
+ const bookMove=isEndgame||lineRecords.length>=20?null:chooseBookMove(lineRecords.map(record=>record.uci).join(' '),moves,engineBot,s);
  if(bookMove)return bookMove;
- if(activeBot.randomChance>0&&Math.random()<activeBot.randomChance)return moves[Math.floor(Math.random()*moves.length)];
+ if(engineBot.randomChance>0&&Math.random()<engineBot.randomChance)return moves[Math.floor(Math.random()*moves.length)];
 
- if(activeBot.searchNodes&&!s.atomic&&s.swapRights===undefined)return searchStrongBot(s,moves,activeBot);
- const {depth,margin,temperature}=activeBot;
+ if(engineBot.searchNodes&&!s.atomic&&s.swapRights===undefined)return searchStrongBot(s,moves,engineBot);
+ const {depth,margin,temperature}=engineBot;
  const ranked=moves.map(m=>({m,score:s.t*minimax(apply(s,m),(s.atomic||s.swapRights!==undefined?Math.min(depth,2):depth)-1,-Infinity,Infinity)})).sort((a,b)=>b.score-a.score);
  const best=ranked[0].score;
  const pool=ranked.filter(x=>best-x.score<=margin);
@@ -6022,6 +6072,10 @@ function renderArrows(){
  const preview=arrowPointer&&arrowPointer.to!==null&&arrowPointer.to!==arrowPointer.from?arrowPointer:null;
  if(ccMoveHint&&ccMoveHint.position!==current())ccMoveHint=null;
  const hints=ccMoveHint?.targets||[];
+ ccPaintBoardLayers(board,boardPoint,arrows,preview,hints);
+}
+function ccPaintBoardLayers(board,boardPoint,arrows,preview,hints){
+ board.querySelector(".arrow-layer")?.remove();
  if(!arrows.length&&!preview&&!hints.length)return;
  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 800 800");svg.setAttribute("class","arrow-layer");svg.setAttribute("aria-hidden","true");
@@ -14275,8 +14329,8 @@ function refresh(){
  const colors=finish==='custom-piece'?[appearance.workshop?.white||'#ffffff',appearance.workshop?.black||'#354154',appearance.workshop?.accent||'#ceac62'].map(x=>x.slice(1)):finishes[finish]||finishes.classic;
  const key=[pose.yaw,pose.tilt,finish,...colors].join('/');
  if(lastKey!==key){sprites.clear();lastKey=key}
- for(const board of boards){
-  const flip=Number(board.querySelector('[data-board-square]')?.dataset.boardSquare)===119;
+ for(const board of [...boards,...document.querySelectorAll('.cc-twin-board')]){
+  const flip=board.dataset.twinFlip==='1'||Number(board.querySelector('[data-board-square]')?.dataset.boardSquare)===119;
   for(const node of board.querySelectorAll('.piece[data-model]')){
    const p=node.dataset.model;
    if(!pose.on){
@@ -14296,13 +14350,13 @@ function refresh(){
 }
 function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
 const observer=new MutationObserver(queue);boards.forEach(b=>observer.observe(b,{childList:true}));
-window.ccSetModelView=v=>{pose={...v};queue()};
+window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 })();
 (()=>{
  'use strict';
  const key='cc-board-camera-v1',by=id=>document.getElementById(id);
  const main=by('mainBoardRim'),preview=by('appearanceBoard');
- const views=[main,preview],bars=[by('ccPlayCamera'),by('ccSettingsCamera')];
+ const views=[main,preview],bars=[by('ccPlayCamera'),by('ccSettingsCamera'),by('ccTwinCamera')];
  let state={on:false,yaw:0,tilt:32};
  const bound=n=>Math.min(54,Math.max(0,Math.round(n)));
  const wrap=n=>((Math.round(n)%360)+360)%360;
@@ -14328,7 +14382,7 @@ window.ccSetModelView=v=>{pose={...v};queue()};
   style.setProperty('--cc-base',shadows.join(','));
  }
  function update(save=true){
-  views.forEach(project);window.ccSetModelView(state);
+  views.forEach(project);document.querySelectorAll('#ccTwinBoards .arena-board-rim').forEach(project);window.ccSetModelView(state);
   bars.forEach(bar=>{
    bar.querySelector('[data-mode]').setAttribute('aria-pressed',String(state.on));
    bar.querySelector('[data-orbit]').hidden=!state.on;
@@ -14368,6 +14422,7 @@ window.ccSetModelView=v=>{pose={...v};queue()};
    state.tilt=bound(state.tilt+(e.key==='ArrowUp'?3:e.key==='ArrowDown'?-3:0));update();
   };
  }
+ window.ccTwinProject=view=>{project(view);window.ccRefreshModels()};
  by('appearanceReset').addEventListener('click',()=>{state={on:false,yaw:0,tilt:32};update();});
  if(window.ResizeObserver){
   const ro=new ResizeObserver(entries=>entries.forEach(entry=>project(entry.target)));
