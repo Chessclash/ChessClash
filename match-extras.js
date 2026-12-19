@@ -182,7 +182,7 @@ function play(g,m,dropped=false,pre=false){
   const piece=g.cells[m.t]?.querySelector('.piece');
   if(piece?.animate){
    const a=g.cells[m.f].getBoundingClientRect(),b=g.cells[m.t].getBoundingClientRect();
-   piece.animate(ccMovementFrames(ccVisual.effect,a.left-b.left,a.top-b.top,0),{duration:ccVisual.duration,easing:'ease-out'});
+   piece.animate(ccMovementFrames(window.ccPieceStyle?.(live(g).b[m.t],ccVisual.effect)||ccVisual.effect,a.left-b.left,a.top-b.top,0),{duration:ccVisual.duration,easing:'ease-out'});
   }
  }
  save();schedule(g);
