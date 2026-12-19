@@ -2431,7 +2431,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 <input type="range" min="100" max="1600" step="1" value="100" id="ccAtlasRange" aria-label="Kartenzoom in Prozent" style="flex:1 1 80px;min-width:65px;max-width:230px;accent-color:#32dfb7;cursor:pointer"><output id="ccAtlasPercent" style="min-width:65px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">100 %</output>
 <button class="btn cyan" type="button" id="ccAtlasPlus" aria-label="Karte vergrößern" style="min-width:44px;font-size:20px">+</button>
 <button class="btn" type="button" id="ccAtlasHome">Gesamtansicht</button></div>
-<svg id="ccAtlasSVG" tabindex="0" aria-describedby="ccAtlasHelp" role="group" aria-label="Weltkarte der Gegnerländer" viewBox="0 0 1800 875" style="touch-action:none;user-select:none;aspect-ratio:1800/875;width:100%;display:block;background:radial-gradient(ellipse at 42% 42%,#143c57,#081826);border-radius:16px;margin:12px auto"></svg>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:12px"><label style="display:flex;align-items:center;gap:7px;cursor:pointer"><input id="ccNamesOn" type="checkbox" checked style="width:18px;height:18px;accent-color:#32dfb7"> Ländernamen</label><strong id="ccHoverLand" style="color:#ffe181;min-height:1.4em"></strong></div><svg id="ccAtlasSVG" tabindex="0" aria-describedby="ccAtlasHelp" role="group" aria-label="Weltkarte der Gegnerländer" viewBox="0 0 1800 875" style="touch-action:none;user-select:none;aspect-ratio:1800/875;width:100%;display:block;background:radial-gradient(ellipse at 42% 42%,#143c57,#081826);border-radius:16px;margin:12px auto"></svg>
 <p class="profile-tip" id="ccAtlasHelp">Klicke oder tippe direkt auf die Karte, um dort hineinzuzoomen. Ziehe die Karte zum Verschieben. Mit dem Regler, dem Mausrad oder zwei Fingern kannst du rein- und rauszoomen.</p><div id="ccAtlasStatus" role="status"></div>
 <div class="tactics-actions" id="ccAtlasList"></div>
 <details id="ccAtlasEdit"><summary>Land einer Partie ergänzen oder ändern</summary>
@@ -14469,6 +14469,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  let zoom=1,left=0,top=0,dragged=false,anchor=null;
  const clip=(v,max)=>Math.max(0,Math.min(v,max));
  function viewport(z,x,y){
+  if(svg.childElementCount)scheduleLabels();
   zoom=z;left=clip(x,W-W/z);top=clip(y,H-H/z);
   svg.setAttribute('viewBox',[left,top,W/z,H/z].join(' '));
   svg.style.cursor=z>1?(points.size?'grabbing':'grab'):'zoom-in';
@@ -14488,7 +14489,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  $('ccAtlasRange').oninput=e=>changeZoom(Number(e.target.value)/100/zoom);
  $('ccAtlasPlus').onclick=()=>changeZoom(2);
  $('ccAtlasMinus').onclick=()=>changeZoom(.5);
- $('ccAtlasHome').onclick=()=>viewport(1,0,0);
+ $('ccAtlasHome').onclick=()=>{focusLand='';viewport(1,0,0)};
  svg.addEventListener('keydown',e=>{
   const pan={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -14531,22 +14532,68 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   if(points.delete(e.pointerId)){anchor=midpoint();if(!points.size)svg.style.cursor=zoom>1?'grab':'zoom-in'}
  });
  svg.addEventListener('click',e=>{if(dragged||points.size){e.stopImmediatePropagation();return}
-  if(e.button===0)changeZoom(e.shiftKey ? .5 : 2,pos(e));},true);
+  focusLand=e.target.dataset.land||'';if(e.button===0)changeZoom(e.shiftKey ? .5 : 2,pos(e));},true);
  viewport(1,0,0);
  function shape(tag,attrs,parent=svg){
   const node=document.createElementNS(svg.namespaceURI,tag);
   for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
   parent.append(node);return node
  }
- const countries={};
+ const countries={},mapNames=new Map();
+ let layer,frame=0,played=new Set(),focusLand='';
+ const major='RU CA US BR AU CN IN AR KZ DZ CD SA MX GL ID ZA IR MN PE EG SD LY TD ET BO ML NE AO DE FR ES TR UA SE FI NO PL IT GB JP PK AF TH VN MM NZ KE TZ MZ MG CL CO VE'.split(' ');
+ const order=[...new Set([...major,...Object.keys(atlas)])].filter(c=>atlas[c]);
+ function scheduleLabels(){
+  if(!frame)frame=requestAnimationFrame(drawLabels);
+ }
+ function drawLabels(){
+  frame=0;
+  if(!layer||!svg.clientWidth)return;
+  layer.style.display=$('ccNamesOn').checked?'':'none';
+  if(!$('ccNamesOn').checked)return;
+  const width=svg.clientWidth,height=width*H/W,scale=width*zoom/W;
+  const size=width<520?11:12,boxes=[],visible=new Set();
+  const ids=new Set([focusLand,...played,...order]);
+  for(const c of ids){
+   if(!atlas[c])continue;
+   const [x,y]=atlas[c],px=(x-left)*scale,py=(y-top)*scale;
+   if(px<0||py<0||px>width||py>height)continue;
+   const marked=played.has(c),priority=marked||focusLand===c;
+   if(!priority&&zoom<2&&!major.includes(c))continue;
+   if(!priority&&zoom<4&&!atlas[c][2])continue;
+   const rec=mapNames.get(c),w=rec.width*size/12+10,h=size+7;
+   const cy=py-(marked?16:0);
+   if(w>width||cy<h/2||cy>height-h/2||px<w/2||px>width-w/2)continue;
+   if(boxes.some(b=>Math.abs(px-b.x)<(w+b.w)/2&&Math.abs(cy-b.y)<h))continue;
+   boxes.push({x:px,y:cy,w});visible.add(c);
+   rec.node.setAttribute('transform','translate('+x+' '+(top+cy/scale)+') scale('+(size/12/scale)+')');
+   rec.node.setAttribute('fill',marked?'#ffe181':'#f5fbff');
+  }
+  for(const [c,rec] of mapNames)rec.node.style.display=visible.has(c)?'':'none';
+ }
+ function setupNames(){
+  layer=shape('g',{'pointer-events':'none','aria-hidden':'true','text-anchor':'middle','font-size':12,'font-weight':700,'font-family':'Arial, sans-serif',stroke:'#0b2335','stroke-width':3.5,'stroke-linejoin':'round','paint-order':'stroke'});
+  const pen=document.createElement('canvas').getContext('2d');
+  if(pen)pen.font='700 12px Arial, sans-serif';
+  for(const c of order){
+   const t=shape('text',{y:4},layer);t.textContent=label(c);t.style.display='none';
+   mapNames.set(c,{node:t,width:pen?pen.measureText(t.textContent).width:t.textContent.length*8});
+   countries[c].addEventListener('pointerenter',()=>{if(!points.size)$('ccHoverLand').textContent=label(c)});
+   countries[c].addEventListener('pointerleave',()=>{$('ccHoverLand').textContent=''});
+  }
+  $('ccNamesOn').onchange=scheduleLabels;
+  if(window.ResizeObserver)new ResizeObserver(scheduleLabels).observe(svg);
+  else window.addEventListener('resize',scheduleLabels);
+ }
  function world(){
   if(!svg.childElementCount){
    for(let x=0;x<1800;x+=150)shape('path',{d:'M'+x+' 0v875',stroke:'#214459'});
    for(let y=125;y<875;y+=150)shape('path',{d:'M0 '+y+'h1800',stroke:'#214459'});
    for(const [c,[x,y,d]] of Object.entries(atlas)){
     const node=d?shape('path',{d,stroke:'#102c42','stroke-width':1.6}):shape('circle',{cx:x,cy:y,r:3});
-    countries[c]=node;shape('title',{},node).textContent=label(c);
+    countries[c]=node;node.dataset.land=c;shape('title',{},node).textContent=label(c);
    }
+   setupNames();
   }
   const id=localId(),matches=id?getProfileMatches().filter(m=>m.mode==='online'&&m.id&&(m.whiteId===id||m.blackId===id)&&!m.multiPlayer):[];
   const totals={},old=game.value;game.replaceChildren();let n=0;
@@ -14561,6 +14608,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   $('ccAtlasEdit').hidden=!matches.length;
   const list=$('ccAtlasList'),status=$('ccAtlasStatus'),codes=Object.keys(totals),count=c=>totals[c].reduce((a,b)=>a+b,0);
   list.replaceChildren();svg.querySelectorAll('.played').forEach(e=>e.remove());
+  played=new Set(codes);focusLand='';
   for(const c in countries)countries[c].setAttribute('fill',totals[c]?'#32dfb7':'#39617a');
   $('ccAtlasTotal').textContent=codes.length+(codes.length===1?' Land':' Länder')+' · '+n+(n===1?' Partie':' Partien');
   status.textContent=!id?'Wähle ein Spielerprofil.':!n?'Noch keine Gegnerländer. Spiele online oder ergänze eine gespeicherte Partie.':'Wähle ein Land für die Bilanz.';
@@ -14569,7 +14617,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
    const dot=shape('circle',{class:'played',cx:x,cy:y,r:10,fill:'#ffe181',stroke:'#513b0f','stroke-width':3,cursor:'pointer'});
    shape('title',{},dot).textContent=btn.textContent;
    btn.onclick=dot.onclick=countries[c].onclick=event=>{
-    const [w,d,l]=totals[c];status.textContent=label(c)+' · Gewonnen '+w+' · Remis '+d+' · Verloren '+l;
+    focusLand=c;const [w,d,l]=totals[c];status.textContent=label(c)+' · Gewonnen '+w+' · Remis '+d+' · Verloren '+l;
     svg.querySelectorAll('.played').forEach(e=>e.dataset.active=e===dot?'yes':'');
     if(event.currentTarget===btn){const z=Math.max(zoom,4);viewport(z,x-W/z/2,y-H/z/2)}else viewport(zoom,left,top);
    };
