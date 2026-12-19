@@ -275,7 +275,7 @@ function undo(g){
 function playerBar(g,c){
  const bar=mk('div','cc-seat'),title=mk('strong','',(c===1?'⚪ ':'⚫ ')+sideName(g,c));
  const material=mk('span','cc-taken'),clock=mk('span','cc-twin-clock');
- bar.append(title,material,clock);g.players[c]={bar,material,clock};
+ clock.dataset.side=String(c);bar.append(title,material,clock);g.players[c]={bar,material,clock};
 }
 function draw(g){
  const ply=g.view??g.moves.length,s=g.h[ply],z=statusOf(g.h),last=g.moves[ply-1]?.m;
