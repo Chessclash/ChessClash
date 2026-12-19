@@ -2428,11 +2428,11 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 <div class="cc-profile-subhead"><h3>🌍 Meine Schach-Weltkarte</h3><b id="ccAtlasTotal"></b></div>
 <div role="group" aria-label="Kartenzoom" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px">
 <button class="btn" type="button" id="ccAtlasMinus" aria-label="Karte verkleinern" style="min-width:44px;font-size:20px">−</button>
-<output id="ccAtlasPercent" style="min-width:65px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">100 %</output>
+<input type="range" min="100" max="1600" step="1" value="100" id="ccAtlasRange" aria-label="Kartenzoom in Prozent" style="flex:1 1 80px;min-width:65px;max-width:230px;accent-color:#32dfb7;cursor:pointer"><output id="ccAtlasPercent" style="min-width:65px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">100 %</output>
 <button class="btn cyan" type="button" id="ccAtlasPlus" aria-label="Karte vergrößern" style="min-width:44px;font-size:20px">+</button>
 <button class="btn" type="button" id="ccAtlasHome">Gesamtansicht</button></div>
 <svg id="ccAtlasSVG" tabindex="0" aria-describedby="ccAtlasHelp" role="group" aria-label="Weltkarte der Gegnerländer" viewBox="0 0 1800 875" style="touch-action:none;user-select:none;aspect-ratio:1800/875;width:100%;display:block;background:radial-gradient(ellipse at 42% 42%,#143c57,#081826);border-radius:16px;margin:12px auto"></svg>
-<p class="profile-tip" id="ccAtlasHelp">Mit Mausrad oder zwei Fingern zoomen und die Karte ziehen. Tastatur · + / − zum Zoomen, Pfeiltasten zum Verschieben, 0 für die Gesamtansicht.</p><div id="ccAtlasStatus" role="status"></div>
+<p class="profile-tip" id="ccAtlasHelp">Klicke oder tippe direkt auf die Karte, um dort hineinzuzoomen. Ziehe die Karte zum Verschieben. Mit dem Regler, dem Mausrad oder zwei Fingern kannst du rein- und rauszoomen.</p><div id="ccAtlasStatus" role="status"></div>
 <div class="tactics-actions" id="ccAtlasList"></div>
 <details id="ccAtlasEdit"><summary>Land einer Partie ergänzen oder ändern</summary>
 <label>Online-Partie<select id="ccAtlasGame"></select></label>
@@ -14471,7 +14471,8 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  function viewport(z,x,y){
   zoom=z;left=clip(x,W-W/z);top=clip(y,H-H/z);
   svg.setAttribute('viewBox',[left,top,W/z,H/z].join(' '));
-  svg.style.cursor=z>1?(points.size?'grabbing':'grab'):'default';
+  svg.style.cursor=z>1?(points.size?'grabbing':'grab'):'zoom-in';
+  $('ccAtlasRange').value=Math.round(z*100);
   $('ccAtlasPercent').textContent=Math.round(z*100)+' %';
   $('ccAtlasMinus').disabled=$('ccAtlasHome').disabled=z===1;
   $('ccAtlasPlus').disabled=z===limit;
@@ -14484,6 +14485,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   const z=Math.max(1,Math.min(limit,zoom*factor));
   viewport(z,left+from.x/zoom-to.x/z,top+from.y/zoom-to.y/z);
  }
+ $('ccAtlasRange').oninput=e=>changeZoom(Number(e.target.value)/100/zoom);
  $('ccAtlasPlus').onclick=()=>changeZoom(2);
  $('ccAtlasMinus').onclick=()=>changeZoom(.5);
  $('ccAtlasHome').onclick=()=>viewport(1,0,0);
@@ -14502,10 +14504,10 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
  }
  svg.addEventListener('wheel',e=>{
-  if(!e.deltaY||e.metaKey||e.ctrlKey||(zoom===1&&e.deltaY>0))return;
+  if(!e.deltaY||e.metaKey||(!e.ctrlKey&&zoom===1&&e.deltaY>0))return;
   e.preventDefault();
   const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1);
-  changeZoom(Math.exp(-Math.max(-450,Math.min(450,amount))*.0025),pos(e));
+  changeZoom(Math.exp(-Math.max(-450,Math.min(450,amount))*(e.ctrlKey ? .012 : .0025)),pos(e));
  },{passive:false});
  function midpoint(){
   const [a,b]=points.values();
@@ -14526,9 +14528,10 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   changeZoom(points.size===2?now.d/anchor.d:1,anchor,now);anchor=now;
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,e=>{
-  if(points.delete(e.pointerId)){anchor=midpoint();if(!points.size)svg.style.cursor=zoom>1?'grab':'default'}
+  if(points.delete(e.pointerId)){anchor=midpoint();if(!points.size)svg.style.cursor=zoom>1?'grab':'zoom-in'}
  });
- svg.addEventListener('click',e=>{if(dragged){e.stopImmediatePropagation();dragged=false}},true);
+ svg.addEventListener('click',e=>{if(dragged||points.size){e.stopImmediatePropagation();return}
+  if(e.button===0)changeZoom(e.shiftKey ? .5 : 2,pos(e));},true);
  viewport(1,0,0);
  function shape(tag,attrs,parent=svg){
   const node=document.createElementNS(svg.namespaceURI,tag);
@@ -14565,10 +14568,10 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
    const [x,y]=atlas[c],btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent=label(c)+' · '+count(c);list.append(btn);
    const dot=shape('circle',{class:'played',cx:x,cy:y,r:10,fill:'#ffe181',stroke:'#513b0f','stroke-width':3,cursor:'pointer'});
    shape('title',{},dot).textContent=btn.textContent;
-   btn.onclick=dot.onclick=countries[c].onclick=()=>{
+   btn.onclick=dot.onclick=countries[c].onclick=event=>{
     const [w,d,l]=totals[c];status.textContent=label(c)+' · Gewonnen '+w+' · Remis '+d+' · Verloren '+l;
     svg.querySelectorAll('.played').forEach(e=>e.dataset.active=e===dot?'yes':'');
-    viewport(zoom,zoom===1?0:x-W/zoom/2,zoom===1?0:y-H/zoom/2);
+    if(event.currentTarget===btn){const z=Math.max(zoom,4);viewport(z,x-W/z/2,y-H/z/2)}else viewport(zoom,left,top);
    };
   }
   viewport(zoom,left,top);
