@@ -1975,15 +1975,15 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-training-stat{display:grid;gap:5px;flex:1;min-width:min(100%,130px)}.cc-training-stat small,.cc-training-topic{font-size:.87rem;font-weight:750;color:#c9deef}.cc-training-stat strong{font-size:1.04rem;color:#ffe4a3}
 .cc-trap-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
 .cc-trap-board-card,.cc-trap-info{min-width:0;display:grid;gap:10px;padding:clamp(10px,2.4vw,18px)}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board){width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .square{position:relative;cursor:pointer;font:inherit;min-width:0;min-height:0;display:grid;place-items:center}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .square:focus-visible{outline:3px solid #68deeb;outline-offset:-3px;z-index:5}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .piece{font-size:78cqh;line-height:1;pointer-events:none}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .cc-trap-last{box-shadow:inset 0 0 0 999px #f4c55a44}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .cc-trap-hint{box-shadow:inset 0 0 0 4px #f5bc47}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .cc-trap-hint-to{outline:4px dashed #35c9df;outline-offset:-5px}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .square.target::after,:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .square.capture::after{content:"";position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--cc-dot-size,26%);height:var(--cc-dot-size,26%);background:var(--cc-dot-color,#243c35);opacity:.7;border-radius:50%;pointer-events:none;z-index:3}
-:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board) .square.capture::after{width:80%;height:80%;background:transparent;border:4px solid var(--cc-dot-color,#243c35)}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board){width:100%;max-width:520px;justify-self:center;aspect-ratio:1/1}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .square{position:relative;cursor:pointer;font:inherit;min-width:0;min-height:0;display:grid;place-items:center}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .square:focus-visible{outline:3px solid #68deeb;outline-offset:-3px;z-index:5}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .piece{font-size:78cqh;line-height:1;pointer-events:none}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .cc-trap-last{box-shadow:inset 0 0 0 999px #f4c55a44}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .cc-trap-hint{box-shadow:inset 0 0 0 4px #f5bc47}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .cc-trap-hint-to{outline:4px dashed #35c9df;outline-offset:-5px}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .square.target::after,:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .square.capture::after{content:"";position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--cc-dot-size,26%);height:var(--cc-dot-size,26%);background:var(--cc-dot-color,#243c35);opacity:.7;border-radius:50%;pointer-events:none;z-index:3}
+:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board) .square.capture::after{width:80%;height:80%;background:transparent;border:4px solid var(--cc-dot-color,#243c35)}
 .cc-trap-turn,.cc-trap-info h3,.cc-quiz-card h3{margin:0;color:#ffe4a3;overflow-wrap:anywhere}
 .cc-trap-info p{margin:0;line-height:1.5}.cc-training-actions{display:flex;gap:8px;flex-wrap:wrap}.cc-training-actions .btn{flex:1;min-width:min(100%,112px)}
 .cc-training-feedback{padding:12px;border:1px solid #6b8eb680;background:#172b47;border-radius:10px;color:#e4edf8;margin:0;line-height:1.5}
@@ -1999,7 +1999,7 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
 .cc-quiz-final{display:grid;gap:5px;text-align:center;padding:24px;border-radius:16px;background:radial-gradient(ellipse at 75% 0%,#6e54ab70,transparent 65%),#172c49;border:1px solid #f1ce7b77}
 .cc-quiz-final strong{font-size:clamp(2.2rem,7vw,4rem);line-height:1;color:#ffdd85}.cc-quiz-final small{color:#d8e6fa;font-size:1rem}
 .cc-quiz-mistakes{display:grid;gap:10px}.cc-quiz-mistake{padding:12px;background:#172a44;border-radius:10px;border:1px solid #7791ae55}.cc-quiz-mistake p{margin:5px 0}.cc-quiz-mistake small{color:#d2dfef;font-size:.88rem}
-@media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,.cc-twin-board){max-width:510px}}
+@media(max-width:850px){.cc-trap-layout{grid-template-columns:minmax(0,1fr)}:is(#ccTrapBoard,#ccExamBoard,#ccMateBoard,#ccSacBoard,#ccRescueBoard,#ccBBoard,.cc-twin-board){max-width:510px}}
 @media(max-width:480px){#menuOpeningTraps .cc-training-toolbar,#menuChessQuiz .cc-training-toolbar{padding:12px;gap:10px}.cc-training-toolbar label{min-width:100%}.cc-quiz-card{gap:12px}.cc-quiz-answers .cc-quiz-answer{padding:12px}}
 </style>
 <style id="ccLanguageStyle">
@@ -2173,6 +2173,30 @@ body.cc-dial :is(#whiteClockBox.danger,#blackClockBox.danger,.cc-twin-clock.low)
 body.cc-shine .square>.piece>canvas,body.cc-shine .square>.piece:not(.themed-piece):not(.cc-solid){animation:var(--ccFx) var(--ccTempo) linear infinite}
 }
 @media(min-width:1021px){#menuSettings .cc-settings-categories{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style><style>
+.ccBHead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#menuBlunder .ccBTools{display:grid;gap:14px;min-width:0;line-height:1.55}
+#menuBlunder [hidden],#ccLightTimes[hidden]{display:none!important}
+#ccBBar{width:100%;accent-color:#30d3ad}
+#ccBChoices{display:grid;gap:8px}
+#ccBChoices .btn{font-size:1rem;text-align:left;border:2px solid #6492c1;opacity:1}
+#ccBReview .btn[aria-pressed=true]{background:#86e6dc;color:#10243e}
+#ccBBoard .square{border:0;padding:0}
+#ccBBoard .ccBTarget::after{content:attr(data-pick);position:absolute;inset:15%;border-radius:50%;display:grid;place-items:center;background:#093660;color:white;border:2px solid #81f4f4;font:900 34cqh/1 system-ui;box-shadow:0 2px 6px #0005}
+#ccBBoard .ccBGreen{box-shadow:inset 0 0 0 4px #0eab74}
+#ccBBoard .ccBRed{box-shadow:inset 0 0 0 4px #d43b57}
+#ccLightTimes{display:flex;flex-wrap:wrap;gap:10px}#ccLightTimes label{flex:1}
+#ccLightTimes input{color-scheme:dark;display:block;background:#102347;color:#fff;border:1px solid #6c8dae;border-radius:10px;font-size:1rem;padding:8px;width:100%}
+body.cc-sunlit[data-cc-arena=classic],body.cc-sunlit #start{background:radial-gradient(ellipse at 86% 0%,#fff5ce,transparent 42%),linear-gradient(145deg,#d4eaff,#f6f9ff 60%,#d1ebed)!important}
+body.cc-sunlit #start :is(.cc-menu-eyebrow,.cc-menu-heading,.cc-language-quick label,.menu-content>h2,.ccBHead>h2,.cc-scores-titlebar>h2,.cc-profile-page-head h2,.cc-profile-page-head p){color:#17385d!important;text-shadow:none!important}
+body.cc-sunlit #start .cc-organized-menu .cc-menu-category{background:#ffffffdf!important;border-color:#acc9e1!important;box-shadow:0 8px 24px #2552801c}
+body.cc-sunlit #start .cc-menu-category-intro :is(h3,p){color:#183f65!important}
+body.cc-sunlit #start .cc-organized-menu .cc-menu-category-actions .btn,body.cc-sunlit #start #menuPractice .practice-choice,body.cc-sunlit #start .cc-organized-menu .cc-switch-btn[aria-pressed=false],body.cc-sunlit #menuSettings .cc-settings-category[aria-pressed=false]{background:#fafdff!important;color:#163859!important;border:1px solid #a7bfd9!important;text-shadow:none!important;box-shadow:0 3px 8px #18396018!important}
+body.cc-sunlit #start .cc-menu-category-actions .btn :is(strong,small),body.cc-sunlit #menuPractice .practice-choice :is(strong,span),body.cc-sunlit #menuSettings .cc-settings-category[aria-pressed=false] span{color:#193d60!important;text-shadow:none!important}
+body.cc-sunlit #start .cc-organized-menu .cc-menu-category-actions .btn:hover,body.cc-sunlit #menuPractice .practice-choice:hover{background:#d9f3ff!important}
+body.cc-sunlit #menuBlunder .arena-card{background:#fff!important;color:#183450;border:1px solid #acc7e0;box-shadow:0 5px 16px #15396119}
+body.cc-sunlit #menuBlunder .arena-card :is(h3,p,small,b,#ccBScore){color:#17385d!important;text-shadow:none}
+body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){box-shadow:0 6px 20px #14345824}
 </style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2217,7 +2241,7 @@ body.cc-shine .square>.piece>canvas,body.cc-shine .square>.piece:not(.themed-pie
     <section class="cc-menu-category" id="ccCategoryLearn" data-cc-group="learn" aria-label="Training">
       <div class="cc-menu-category-intro"><h3>🧠 Besser Schach spielen</h3><p>Üben, Rätsel lösen und Neues entdecken.</p></div>
       <div class="cc-menu-category-actions">
-        <button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice"><strong>🎯 Alle Übungen</strong><small>Taktik, Tagesaufgabe und mehr</small></button>
+        <button class="btn" type="button" data-menu-page="blunder" aria-controls="menuBlunder"><strong>🔍 Blunder-Trainer</strong><small>Fehler vor dem Zug erkennen</small></button><button class="btn" type="button" data-menu-page="practice" aria-controls="menuPractice"><strong>🎯 Alle Übungen</strong><small>Taktik, Tagesaufgabe und mehr</small></button>
         <button class="btn" type="button" data-menu-page="puzzle-rush" aria-controls="menuPuzzleRush"><strong>🧩 Puzzle Rush</strong><small>3 Minuten · 3 Leben</small></button>
         <button class="btn" type="button" data-menu-page="openings" aria-controls="menuOpenings"><strong>📖 Eröffnungen</strong><small>Die ersten Züge verstehen</small></button>
         <button class="btn" type="button" data-menu-page="opening-traps" aria-controls="menuOpeningTraps"><strong>🪤 Eröffnungsfallen</strong><small>Fallen erkennen, ausnutzen und abwehren</small></button>
@@ -2617,7 +2641,7 @@ body.cc-shine .square>.piece>canvas,body.cc-shine .square>.piece:not(.themed-pie
   <section id="menuPractice" data-menu-panel="practice" class="menu-content" aria-labelledby="menuPracticeTitle" hidden>
     <h2 id="menuPracticeTitle" tabindex="-1">Üben</h2><section class="arena-card cc-coach-plan"><h3>🎯 Dein persönlicher Trainingsplan</h3><p id="ccCoachPlanText" role="status"></p><button class="btn primary" type="button" id="ccCoachPlanStart">Empfohlenes Training starten</button></section>
     <details class="arena-card cc-error-panel" id="ccErrorDetails"><summary>📊 Meine häufigsten Fehler</summary><p id="ccErrorStatus" role="status"></p><div id="ccErrorList"></div><small>Lokale Partieanalyse: Die Muster sind Trainingshinweise, keine sichere Diagnose der Fehlerursache.</small></details>
-    <div class="practice-choices">
+    <div class="practice-choices"><button class="choice practice-choice" type="button" data-menu-link="blunder"><strong>🔍 Blunder-Trainer</strong><span>Welcher Zug vermeidet den Fehler? 12 Aufgaben mit Gegen­zügen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="puzzle-rush"><strong>🧩 Puzzle Rush</strong><span>3 Minuten · 3 Leben · möglichst viele Aufgaben lösen.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="tactics"><strong>♟️ Taktik</strong><span>Löse Mattaufgaben und Springergabeln.</span></button>
       <button class="choice practice-choice" type="button" data-menu-link="openings"><strong>📖 Eröffnungen</strong><span>Eröffnungen lernen und echte Partiequoten vergleichen.</span></button><button class="choice practice-choice" type="button" id="ccStudyTrainingLink"><strong>👥 Online-Training</strong><span>Gemeinsames Brett mit Freunden.</span></button>
@@ -2638,7 +2662,20 @@ body.cc-shine .square>.piece>canvas,body.cc-shine .square>.piece:not(.themed-pie
 <section id="menuOpeningExam" data-menu-panel="opening-exam" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuOpeningExamTitle"><div class="cc-scores-titlebar"><h2 id="menuOpeningExamTitle" tabindex="-1">📝 Eröffnungsprüfung</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccExamOpening">Eröffnung<select id="ccExamOpening"></select></label><div class="cc-training-stat"><small>Bestleistung</small><strong id="ccExamBest">–</strong></div><button type="button" class="btn primary" id="ccExamStart" >Prüfung starten</button></div><p class="cc-mini-note">Zwei feste Beispielvarianten pro Eröffnung. Gesucht sind die vorgegebenen Züge, nicht alle denkbaren guten Eröffnungszüge. Die Prüfung zählt richtige Züge im ersten Versuch.</p><div id="ccExamGame" hidden><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccExamTurn" class="cc-trap-turn"></h3><div id="ccExamBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccExamMove">Alternativ: Zug in Notation wählen</label><select id="ccExamMove"></select></div><aside class="arena-card cc-trap-info"><div class="cc-mastery-progress"><span id="ccExamCount"></span><strong id="ccExamScore" aria-label="Punkte">0 / 0</strong></div><progress id="ccExamProgress" max="1" value="0" aria-label="Fortschritt"></progress><h3 id="ccExamTitle"></h3><p class="cc-training-feedback" id="ccExamFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccExamReveal" >Lösungszug zeigen</button><button type="button" class="btn primary" id="ccExamNext" hidden>Nächste Variante</button><button type="button" class="btn" id="ccExamCancel" >Prüfung beenden</button></div><details><summary>Gespielte Zugfolge</summary><p id="ccExamMoves" class="cc-trap-moves"></p></details><div id="ccExamSummary" class="cc-mastery-summary" hidden><small>Prüfungsergebnis</small><strong id="ccExamGrade"></strong><p id="ccExamResult"></p><h4>Fehler im ersten Versuch</h4><div id="ccExamMistakes"></div></div></aside></div></div></section>
 <section id="menuMateTrainer" data-menu-panel="mate-trainer" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuMateTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuMateTrainerTitle" tabindex="-1">♛ Matt-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccMateFilter">Aufgabentyp<select id="ccMateFilter"><option value="all">Alle Mattaufgaben</option><option value="1">Matt in einem Zug</option><option value="2">Matt in zwei Zügen</option></select></label><label for="ccMatePuzzle">Mattkombination<select id="ccMatePuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccMateProgress">0 / 14</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccMateTurn" class="cc-trap-turn"></h3><div id="ccMateBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccMateMove">Alternativ: Zug in Notation wählen</label><select id="ccMateMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccMateCount" class="cc-training-topic"></small><h3 id="ccMateTitle"></h3><p class="cc-training-feedback" id="ccMateFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccMateHint" >💡 Hinweis</button><button type="button" class="btn" id="ccMateSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccMateRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccMateNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccMateLesson" hidden></p><details><summary>Gespielte Zugfolge</summary><p id="ccMateLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Alle legalen Züge, die ein Matt in der geforderten Zugzahl erzwingen, werden akzeptiert. Dein Gegner erhält eine legale Antwort.</p></aside></div></section>
 <section id="menuSacTrainer" data-menu-panel="sacrifice" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuSacTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuSacTrainerTitle" tabindex="-1">Opfer-Trainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccSacPuzzle">Aufgabe<select id="ccSacPuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccSacProgress">0 / 6</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccSacTurn" class="cc-trap-turn"></h3><div id="ccSacBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccSacMove">Alternativ: Zug in Notation wählen</label><select id="ccSacMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccSacCount" class="cc-training-topic"></small><h3 id="ccSacTitle"></h3><p class="cc-training-feedback" id="ccSacFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccSacHint" >💡 Hinweis</button><button type="button" class="btn" id="ccSacSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccSacRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccSacNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccSacLesson" hidden></p><details open><summary>Gespielte Zugfolge</summary><p id="ccSacLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Gib mehr Material, als du nimmst. Jede gegnerische Antwort muss dein Opfer schlagen und ein Matt in einem Zug zulassen.</p></aside></div></section>
-<section id="menuRescueTrainer" data-menu-panel="defense" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuRescueTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuRescueTrainerTitle" tabindex="-1">Verteidigungstrainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccRescuePuzzle">Aufgabe<select id="ccRescuePuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccRescueProgress">0 / 6</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccRescueTurn" class="cc-trap-turn"></h3><div id="ccRescueBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccRescueMove">Alternativ: Zug in Notation wählen</label><select id="ccRescueMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccRescueCount" class="cc-training-topic"></small><h3 id="ccRescueTitle"></h3><p class="cc-training-feedback" id="ccRescueFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccRescueHint" >💡 Hinweis</button><button type="button" class="btn" id="ccRescueSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccRescueRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccRescueNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccRescueLesson" hidden></p><details open><summary>Gespielte Zugfolge</summary><p id="ccRescueLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Jeder Zug zählt, der ein sofortiges Matt verhindert. Manche Lösungen gewinnen nur Zeit.</p></aside></div></section>
+<section id="menuBlunder" data-menu-panel="blunder" class="menu-content cc-feature-page" hidden aria-labelledby="ccBTitle">
+<div class="ccBHead"><h2 id="ccBTitle" tabindex="-1">Blunder-Trainer</h2><button class="btn" type="button" data-menu-link="practice">← Alle Übungen</button></div>
+<div class="cc-trap-layout">
+<div class="arena-card cc-trap-board-card"><h3 id="ccBTurn" class="cc-trap-turn"></h3><div id="ccBBoard" class="board" role="group" aria-label="Trainingsbrett"></div></div>
+<div class="arena-card ccBTools">
+<div class="ccBHead"><b id="ccBProgress"></b><span id="ccBScore"></span></div>
+<progress id="ccBBar" value="0" max="12"></progress>
+<h3 id="ccBPrompt">Welcher Zug vermeidet den Fehler?</h3>
+<p id="ccBText" role="status"></p><div id="ccBChoices"></div>
+<div id="ccBReview" hidden><div class="ccBHead"><button type="button" class="btn" id="ccBStart">Ausgangslage</button><button type="button" class="btn" id="ccBFault">Fehler</button><button type="button" class="btn" id="ccBReply">Antwort</button><button type="button" class="btn" id="ccBSafe">Sicherer Zug</button></div><p id="ccBLine"></p></div>
+<button class="btn primary" type="button" id="ccBNext" hidden>Weiter</button>
+<button class="btn" type="button" id="ccBAgain" hidden>Fehler wiederholen</button>
+<small id="ccBBest"></small>
+</div></div></section><section id="menuRescueTrainer" data-menu-panel="defense" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuRescueTrainerTitle"><div class="cc-scores-titlebar"><h2 id="menuRescueTrainerTitle" tabindex="-1">Verteidigungstrainer</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-training-toolbar"><label for="ccRescuePuzzle">Aufgabe<select id="ccRescuePuzzle"></select></label><div class="cc-training-stat"><small>Dein Fortschritt</small><strong id="ccRescueProgress">0 / 6</strong></div></div><div class="cc-trap-layout"><div class="arena-card cc-trap-board-card"><h3 id="ccRescueTurn" class="cc-trap-turn"></h3><div id="ccRescueBoard" class="board" role="group" aria-label="Interaktives Schachbrett"></div><label for="ccRescueMove">Alternativ: Zug in Notation wählen</label><select id="ccRescueMove"></select></div><aside class="arena-card cc-trap-info"><small id="ccRescueCount" class="cc-training-topic"></small><h3 id="ccRescueTitle"></h3><p class="cc-training-feedback" id="ccRescueFeedback" role="status" aria-live="polite"></p><div class="cc-training-actions"><button type="button" class="btn" id="ccRescueHint" >💡 Hinweis</button><button type="button" class="btn" id="ccRescueSolve" >Lösung ansehen</button><button type="button" class="btn" id="ccRescueRetry" >Wiederholen</button><button type="button" class="btn primary" id="ccRescueNext" >Nächste Aufgabe</button></div><p class="cc-trap-lesson" id="ccRescueLesson" hidden></p><details open><summary>Gespielte Zugfolge</summary><p id="ccRescueLine" class="cc-trap-moves"></p></details><p class="cc-mini-note">Jeder Zug zählt, der ein sofortiges Matt verhindert. Manche Lösungen gewinnen nur Zeit.</p></aside></div></section>
 
 <section id="menuEloForecast" data-menu-panel="elo-forecast" class="menu-content cc-feature-page cc-mastery" hidden aria-labelledby="menuEloForecastTitle"><div class="cc-scores-titlebar"><h2 id="menuEloForecastTitle" tabindex="-1">📈 Elo-Prognose</h2><button class="btn" type="button" data-menu-link="practice">Zurück zum Training</button></div><div class="arena-card cc-forecast-card"><label for="ccForecastCategory">Zeitkontrolle<select id="ccForecastCategory"><option value="standard">Standard</option><option value="blitz">Blitz</option><option value="bullet">Bullet</option></select></label><div class="cc-forecast-main"><div class="cc-training-stat"><small>Geschätzte Spielstärke</small><strong id="ccForecastRating">–</strong></div><div class="cc-training-stat"><small>Aktuelle Elo</small><strong id="ccForecastCurrent">–</strong></div></div><div class="cc-forecast-kpis"><div class="cc-training-stat"><small>Gewertete Partien</small><strong id="ccForecastN">0</strong></div><div class="cc-training-stat"><small>Punktausbeute</small><strong id="ccForecastPercent">–</strong></div></div><progress id="ccForecastBar" max="30" value="0" aria-label="Datenbasis"></progress><p id="ccForecastBreakdown">–</p><p id="ccForecastNotice" role="status"></p><button type="button" class="btn" id="ccForecastRefresh" >Aktualisieren</button><p class="cc-mini-note">Die Schätzung nutzt bis zu 30 deiner letzten gewerteten Partien dieser Zeitkontrolle und die gespeicherten Elo-Werte der Gegner. Siege, Remis und Niederlagen werden berücksichtigt. Kein offizieller FIDE-Wert, keine Garantie für künftige Elo. Deine echte Chess-Clash-Elo bleibt unverändert.</p></div></section>
 <section id="menuOpeningTraps" data-menu-panel="opening-traps" class="menu-content cc-feature-page" hidden aria-labelledby="ccTrapHeading">
@@ -2859,7 +2896,7 @@ body.cc-shine .square>.piece>canvas,body.cc-shine .square>.piece:not(.themed-pie
     <div class="appearance-layout cc-settings-layout">
       <form class="arena-card appearance-controls cc-settings-card" id="ccSettingsForm">
         <section class="cc-settings-panel" id="ccSetting_board" data-cc-setting-panel="board" aria-labelledby="ccSettingTitle_board"><h3 id="ccSettingTitle_board">Brett &amp; Arena</h3>
-<div class="cc-camera" id="ccSettingsCamera"><button type="button" data-mode aria-pressed="false">3D-Schachbrett</button><div data-orbit hidden><span data-pad role="group" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" tabindex="0" aria-label="Drehen und neigen">↔ Drehen ↕</span><div data-sliders><label><span>Drehung</span><input type="range" min="0" max="360" value="0" data-yaw><output>0°</output></label><label><span>Neigung</span><input type="range" min="0" max="54" value="32" data-tilt><output>32°</output></label></div><button type="button" data-home>Zurücksetzen</button></div></div><label for="boardPalette">Brettfarben</label>
+<div class="cc-camera" id="ccSettingsCamera"><button type="button" data-mode aria-pressed="false">3D-Schachbrett</button><div data-orbit hidden><span data-pad role="group" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" tabindex="0" aria-label="Drehen und neigen">↔ Drehen ↕</span><div data-sliders><label><span>Drehung</span><input type="range" min="0" max="360" value="0" data-yaw><output>0°</output></label><label><span>Neigung</span><input type="range" min="0" max="54" value="32" data-tilt><output>32°</output></label></div><button type="button" data-home>Zurücksetzen</button></div></div><label for="ccLightMode">Tag- und Nachtmodus</label><select id="ccLightMode"><option value="auto">Automatisch</option><option value="day">☀ Tag</option><option value="night">☾ Nacht</option></select><div id="ccLightTimes"><label>Tag ab<input type="time" id="ccSun" value="07:00"></label><label>Nacht ab<input type="time" id="ccMoon" value="20:00"></label></div><p class="profile-tip" id="ccLightNow" role="status"></p><label for="boardPalette">Brettfarben</label>
         <select id="boardPalette"><option value="classic">Klassisch · Grün</option><option value="ocean">Ozean · Blau</option><option value="wood">Holz · Braun</option><option value="orchid">Orchidee · Lila</option><option value="custom">Eigene Farben</option></select>
         <div class="appearance-colors"><label for="boardLight">Helle Felder <input type="color" id="boardLight" value="#f0efd5"></label><label for="boardDark">Dunkle Felder <input type="color" id="boardDark" value="#799a5a"></label></div><details open><summary>Farbpalette</summary><small>Helle Felder</small><div class="cc-swatches" id="ccSwLight"></div><small>Dunkle Felder</small><div class="cc-swatches" id="ccSwDark"></div><p id="ccContrast" role="status"></p><button class="btn" type="button" id="ccSwapPair">Farben tauschen</button> <button class="btn" type="button" id="ccSavePair">Farbpaar merken</button><div class="cc-swatches" id="ccPaired"></div></details><label for="ccFrameStyle">Brettrahmen</label><select id="ccFrameStyle"><option value="classic">Original</option><option value="gold">Gold</option><option value="neon">Neon</option><option value="wood">Holz</option><option value="custom">Eigene Farbe</option><option value="none">Ohne Rahmen</option></select><label for="ccFrameColor">Eigene Rahmenfarbe</label><input id="ccFrameColor" type="color" value="#8c68df"><label for="ccFrameWidth">Rahmendicke <output id="ccFrameWidthValue"></output></label><input id="ccFrameWidth" type="range" min="2" max="18" step="1" value="7"><label for="ccArenaTheme">Arena-Hintergrund</label><select id="ccArenaTheme"><option value="classic">Royal Dark</option><option value="nebula">Nebelgalaxie</option><option value="forest">Smaragdwald</option><option value="gold">Goldarena</option><option value="ocean">Tiefsee</option><option value="custom">Eigenes Bild</option></select>
 <div id="ccArenaImageBox" hidden><label for="ccArenaImageInput">Hintergrundbild (PNG, JPG, WebP · bis 800 KB)</label><input id="ccArenaImageInput" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn" type="button" id="ccArenaImageRemove">Eigenes Bild entfernen</button><p class="profile-tip" id="ccArenaImageStatus" role="status"></p></div>
@@ -10129,7 +10166,7 @@ function ccCoachPlan(matches,id){
 function ccCoachRender(){const id=$('profileSelect').value,plan=ccCoachPlan(getProfileMatches(),id);$('ccCoachPlanText').textContent=plan.message;$('ccCoachPlanStart').onclick=()=>showMenuPage(plan.page,true);}
 
 function showMenuPage(page,moveFocus=false){
- if(page==='home')ccRefreshLocalResume();
+ if(page==='blunder')window.ccBlunderOpen?.();if(page==='home')ccRefreshLocalResume();
  if(page==="practice"){ccCoachRender();ccRenderErrors();}
  $("returnFromMatchOpening").classList.add("hidden");
  hideWinSplash();
@@ -10157,7 +10194,7 @@ function showMenuPage(page,moveFocus=false){
  for(const panel of menuPanels)panel.hidden=panel.dataset.menuPanel!==panelPage;window.ccRounds?.menu(panelPage);
  if(panelPage==='openings'){if(ccExplorer.active){ccExplorerDraw();ccExplorerRefresh();}}else if(ccExplorer.active){clearTimeout(ccExplorer.timer);ccExplorer.controller?.abort();ccExplorer.seq++;}
  for(const button of menuButtons){
-  const currentPage=practicePage||['openings','endgames','puzzle-rush','opening-traps','chess-quiz','opening-exam','mate-trainer','sacrifice','defense'].includes(page)?'practice':page==='elo-forecast'?'scores':page;
+  const currentPage=practicePage||['openings','endgames','puzzle-rush','opening-traps','chess-quiz','opening-exam','mate-trainer','sacrifice','defense','blunder'].includes(page)?'practice':page==='elo-forecast'?'scores':page;
   const selected=button.dataset.menuPage===currentPage;
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');
@@ -13908,7 +13945,7 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
 <script id="ccAdaptiveController">
 (function(){
  'use strict';
- const groupForPage={home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community','feature-vote':'community','year-recap':'account',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','opening-traps':'learn','chess-quiz':'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
+ const groupForPage={blunder:'learn',home:'play',play:'play',challenges:'play',correspondence:'play',tournaments:'community','global-ranking':'community',friends:'community',clans:'community','feature-vote':'community','year-recap':'account',practice:'learn','puzzle-rush':'learn',tactics:'learn',daily:'learn',brilliant:'learn',race:'learn',openings:'learn','opening-traps':'learn','chess-quiz':'learn','my-openings':'account',endgames:'learn',scores:'account',collections:'account',cloud:'account',profiles:'account',settings:'account'};
  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
  const isSmall=()=>window.matchMedia('(max-width: 700px)').matches;
  const nav=document.querySelector('.cc-organized-menu');
@@ -13957,8 +13994,8 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
  const trail=document.getElementById('ccNavigationTrail');
  const here=document.getElementById('ccNavCurrent');
  if(!back||!home||!trail||typeof showMenuPage!=='function')return;
- const titles={twin:'Doppelbrett-Schach',home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans','feature-vote':'Community-Abstimmungen','year-recap':'Jahresrückblick',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','opening-traps':'Eröffnungsfallen','chess-quiz':'Schach-Quiz','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
- const parent={twin:'play',tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice','opening-traps':'practice','chess-quiz':'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
+ const titles={blunder:'Blunder-Trainer',twin:'Doppelbrett-Schach',home:'Startseite',play:'Neue Partie',challenges:'Herausforderungen',correspondence:'Fernschach',tournaments:'Turniere','global-ranking':'Weltrangliste',friends:'Freunde',clans:'Clans','feature-vote':'Community-Abstimmungen','year-recap':'Jahresrückblick',practice:'Training','puzzle-rush':'Puzzle Rush',tactics:'Taktik',daily:'Tagesaufgabe',brilliant:'Brillante Züge',race:'Taktik-Rennen',openings:'Eröffnungen','opening-traps':'Eröffnungsfallen','chess-quiz':'Schach-Quiz','my-openings':'Mein Eröffnungsbuch',endgames:'Endspiele',scores:'Elo & Ergebnisse',collections:'Partiensammlungen',cloud:'Online-Konto',profiles:'Profile',settings:'Einstellungen'};
+ const parent={blunder:'practice',twin:'play',tactics:'practice',daily:'practice',brilliant:'practice',race:'practice',openings:'practice','opening-traps':'practice','chess-quiz':'practice',endgames:'practice','puzzle-rush':'practice','my-openings':'scores'};
  let current='home',stack=[],goingBack=false;
  function paint(){
   const active=current!=='home';
@@ -14819,5 +14856,92 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  inputs.forEach((el,i)=>{el.value=hex(pref.colors?.[i])?pref.colors[i]:presets[dial.value][i];el.oninput=()=>{if(dial.value==='default')dial.value='paper';watch()}});
  dial.onchange=()=>watch(true);by('ccDialReset').onclick=()=>{dial.value='default';watch(true)};watch();
  by('appearanceReset').addEventListener('click',()=>{syncPair();fx.value='';glow.value='#60ebff';tempo.value=3;skin(false);by('ccDialReset').click()})
+})();
+</script><script>
+(()=>{
+ const bank=[["rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w","g2g4","e2e4","d8h4","Die Diagonale zum König","Mit g4 nimmst du dem g-Bauern die Möglichkeit, auf g3 zu blocken. Nach e4 hat der König auf e2 ein Fluchtfeld."],["4r1k1/5ppp/8/8/8/8/5PPP/R5K1 w","a1a7","h2h3","e8e1","Grundreihenmatt","Auf a7 hilft der Turm seinem König nicht. Mit h3 schaffst du ein Fluchtfeld auf h2."],["6k1/3r1ppp/8/8/8/8/5PPP/3Q2K1 w","d1d5","d1a4","d7d5","Turm gegen Dame","Die Dame steht auf d5 weiter im Angriff des Turms. Mit dem Wechsel auf die a-Linie rettest du sie."],["6k1/5ppp/8/8/8/2n5/5PPP/3Q2K1 w","d1d4","d1h5","c3e2","Springergabel","Der Springer auf c3 gibt auf e2 Schach und greift zugleich die Dame auf d4 an. Nach dem Königszug fällt die Dame. Auf h5 steht sie außerhalb der Gabel."],["6k1/5ppp/8/4p3/8/5N2/5PPP/6K1 w","f3d4","f3e1","e5d4","Bauernangriff","Der Bauer auf e5 kontrolliert d4. Auf e1 ist der Springer vor ihm sicher."],["6k1/5ppp/8/2b5/8/8/5PPP/R5K1 w","a1a3","a1d1","c5a3","Lange Diagonale","Der Läufer auf c5 erreicht a3 über b4. Auf d1 bleibt der Turm außerhalb dieser Diagonale."],["3q2k1/5ppp/8/8/8/8/5PPP/3R2K1 b","d8d6","d8e7","d1d6","Offene Linie","Auf der d-Linie steht die Dame direkt vor dem weißen Turm. Auf e7 entzieht sie sich seinem Angriff."],["6k1/5ppp/8/3n4/8/4P3/5PPP/6K1 b","d5f4","d5b6","e3f4","Bauernkontrolle","Der weiße Bauer auf e3 schlägt diagonal nach f4. Auf b6 bleibt dein Springer erhalten."],["r5k1/5ppp/8/8/8/8/5PPP/4R1K1 b","a8a7","h7h6","e1e8","Grundreihenmatt","Durch h6 kann der König auf h7 fliehen. Ein Turmzug auf der a-Linie lässt ihn eingesperrt."],["6k1/5ppp/3q4/8/8/8/5PPP/2B3K1 b","d6f4","d6b6","c1f4","Versteckter Läufer","Der Läufer auf c1 schaut über d2 und e3 bis f4. Auf b6 ist die Dame sicher."],["3r2k1/5ppp/8/8/4B3/8/5PPP/6K1 b","d8a8","d8b8","e4a8","Läuferdiagonale","Der Läufer auf e4 greift über d5, c6 und b7 den Turm auf a8 an. Auf b8 steht der Turm sicher."],["r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b","g8f6","g7g6","h5f7","Schäfermatt","Der Springer greift die Dame an, lässt aber f7 ungeschützt. Dort deckt der Läufer auf c4 die Dame beim Matt. g6 versperrt ihr den Weg."]];
+ const get=id=>document.getElementById('ccB'+id),letters={p:'Bauer',k:'König',q:'Dame',r:'Turm',b:'Läufer',n:'Springer'};
+ const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const find=(s,u)=>legal(s).find(m=>uci(m)===u);
+ const describe=(s,u)=>letters[s.b[index(u.slice(0,2))].toLowerCase()]+' '+u.slice(0,2)+' → '+u.slice(2);
+ let task,queue=[],miss=[],score=0,num=0,answered=false,profile,stage=0,choices=[];
+ function best(write=false){
+  const key='cc-blunder-best:'+(profile||'guest');let value=0;
+  try{value=Number(localStorage.getItem(key))||0;if(write&&queue.length===bank.length&&score>value){value=score;localStorage.setItem(key,String(score))}}catch{}
+  get('Best').textContent='Persönlicher Rekord · '+value+' / '+bank.length+' in einer vollen Runde';
+ }
+ function paint(step){
+  stage=step;
+  const [fen,bad,good,reply]=task,base=parseFen(fen+' - - 0 1'),s1=apply(base,find(base,bad)),s=step===0?base:step===1?s1:step===2?apply(s1,find(s1,reply)):apply(base,find(base,good));
+  const move=[null,bad,reply,good][step],board=get('Board');
+  get('Turn').textContent=step===2&&!legal(s).length&&check(s,s.t)?'Schachmatt':(s.t===1?'Weiß':'Schwarz')+' am Zug'+(check(s,s.t)?' · Schach':'');
+  board.replaceChildren();
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+   const i=base.t===1?r*16+c:(7-r)*16+7-c,p=s.b[i],name=sq(i),cell=document.createElement('button');
+   cell.type='button';cell.className='square '+((r+c)%2?'dark':'light');
+   cell.setAttribute('aria-label',name+(p==='.'?'':(side(p)===1?' weiß ':' schwarz ')+letters[p.toLowerCase()]));
+   if(p!=='.'){const icon=document.createElement('span');icon.className='piece '+(side(p)===1?'whitepiece':'blackpiece');paintPiece(icon,p);cell.append(icon)}
+   addBoardCoordinates(cell,i,r,c);
+   if(!answered){
+    const option=choices.find(u=>u.slice(2)===name);
+    if(option){cell.classList.add('ccBTarget');cell.dataset.pick=choices[0]===option?'A':'B';cell.onclick=()=>choose(option)}
+    else{cell.tabIndex=-1;if(choices.some(u=>u.startsWith(name)))cell.classList.add('cc-trap-hint')}
+   }else{cell.tabIndex=-1;if(move&&(move.startsWith(name)||move.endsWith(name)))cell.classList.add(step===3?'ccBGreen':'ccBRed')}
+   board.append(cell)
+  }
+  get('Line').textContent=move?describe(step===2?s1:base,move):'Ausgangslage';
+  ['Start','Fault','Reply','Safe'].forEach((id,i)=>get(id).setAttribute('aria-pressed',String(i===step)));
+ }
+ function counters(){
+  get('Progress').textContent='Aufgabe '+(num+1)+' / '+queue.length;get('Score').textContent=score+' richtig';
+  get('Bar').max=queue.length;get('Bar').value=num+Number(answered);
+ }
+ function load(){
+  task=queue[num];answered=false;choices=shuffle(task.slice(1,3));counters();best();
+  get('Review').hidden=get('Next').hidden=get('Again').hidden=true;
+  get('Prompt').textContent='Welcher Zug vermeidet den Fehler?';
+  get('Text').textContent='Prüfe beide Züge. Tippe auf A oder B auf dem Brett oder wähle einen Zug aus der Liste.';
+  const base=parseFen(task[0]+' - - 0 1'),box=get('Choices');box.replaceChildren();
+  choices.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=(i?'B':'A')+' · '+describe(base,u);b.onclick=()=>choose(u);box.append(b)});
+  paint(0)
+ }
+ function choose(u){
+  if(answered)return;answered=true;
+  const ok=u===task[2];if(ok)score++;else miss.push(task);
+  [...get('Choices').children].forEach((b,i)=>{b.disabled=true;const right=choices[i]===task[2];b.textContent=(right?'✓ ':'✗ ')+b.textContent;b.style.borderColor=right?'#58e0ad':'#fc8995'});
+  get('Prompt').textContent=(ok?'Richtig! ':'Vorsicht! ')+task[4];get('Text').textContent=task[5];counters();
+  const end=num+1===queue.length;
+  get('Review').hidden=get('Next').hidden=false;get('Again').hidden=!end||!miss.length;
+  get('Next').textContent=end?'Neue Runde':'Nächste Aufgabe';
+  if(end){best(true);get('Progress').textContent='Runde beendet · '+score+' / '+queue.length}
+  paint(ok?3:2)
+ }
+ function start(list){profile=localId();queue=shuffle(list);miss=[];score=0;num=0;load()}
+ get('Next').onclick=()=>{if(++num===queue.length)start(bank);else load()};
+ get('Again').onclick=()=>start(miss);
+ ['Start','Fault','Reply','Safe'].forEach((id,i)=>get(id).onclick=()=>paint(i));
+ window.ccBlunderOpen=()=>{if(!task||profile!==localId())start(bank);else paint(stage)};
+})();
+</script><script>
+(()=>{
+ const by=id=>document.getElementById(id),mode=by('ccLightMode'),sun=by('ccSun'),moon=by('ccMoon');
+ let prefs;try{prefs=JSON.parse(localStorage.getItem('cc-day-night'))}catch{}
+ const time=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||'');
+ const mins=s=>60*Number(s.slice(0,2))+Number(s.slice(3));
+ mode.value=['day','night','auto'].includes(prefs?.mode)?prefs.mode:'auto';
+ sun.value=time(prefs?.sun)?prefs.sun:'07:00';moon.value=time(prefs?.moon)?prefs.moon:'20:00';
+ function update(save=false){
+  const valid=time(sun.value)&&time(moon.value)&&sun.value!==moon.value,auto=mode.value==='auto';
+  by('ccLightTimes').hidden=!auto;
+  if(!valid&&auto){by('ccLightNow').textContent='Bitte zwei unterschiedliche Uhrzeiten wählen.';return}
+  const a=mins(sun.value),b=mins(moon.value),d=new Date(),now=60*d.getHours()+d.getMinutes();
+  const day=auto?(a<b?now>=a&&now<b:now>=a||now<b):mode.value==='day';
+  document.body.classList.toggle('cc-sunlit',day);
+  by('ccLightNow').textContent=(day?'☀ Tagmodus':'☾ Nachtmodus')+(auto?' · Wechsel um '+(day?moon:sun).value+' Uhr nach Gerätezeit':' · manuell');
+  if(save)try{localStorage.setItem('cc-day-night',JSON.stringify({mode:mode.value,sun:sun.value,moon:moon.value}))}catch{}
+ }
+ for(const el of [mode,sun,moon])el.addEventListener('change',()=>update(true));
+ document.addEventListener('visibilitychange',()=>update());window.addEventListener('pageshow',()=>update());
+ function tick(){update();setTimeout(tick,60015-Date.now()%60000)}tick();
 })();
 </script></body></html>
