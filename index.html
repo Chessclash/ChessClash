@@ -2426,8 +2426,13 @@ body[data-cc-genius="spark"] .cc-review-genius{animation:ccGeniusSpark .65s ease
     </section>
     <section class="cc-profile-surface" id="ccAtlas">
 <div class="cc-profile-subhead"><h3>🌍 Meine Schach-Weltkarte</h3><b id="ccAtlasTotal"></b></div>
-<svg id="ccAtlasSVG" role="img" aria-label="Weltkarte der Gegnerländer" viewBox="0 0 1800 875" style="width:100%;display:block;background:radial-gradient(ellipse at 42% 42%,#143c57,#081826);border-radius:16px;margin:12px auto"></svg>
-<div id="ccAtlasStatus" role="status"></div>
+<div role="group" aria-label="Kartenzoom" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" type="button" id="ccAtlasMinus" aria-label="Karte verkleinern" style="min-width:44px;font-size:20px">−</button>
+<output id="ccAtlasPercent" style="min-width:65px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">100 %</output>
+<button class="btn cyan" type="button" id="ccAtlasPlus" aria-label="Karte vergrößern" style="min-width:44px;font-size:20px">+</button>
+<button class="btn" type="button" id="ccAtlasHome">Gesamtansicht</button></div>
+<svg id="ccAtlasSVG" tabindex="0" aria-describedby="ccAtlasHelp" role="group" aria-label="Weltkarte der Gegnerländer" viewBox="0 0 1800 875" style="touch-action:none;user-select:none;aspect-ratio:1800/875;width:100%;display:block;background:radial-gradient(ellipse at 42% 42%,#143c57,#081826);border-radius:16px;margin:12px auto"></svg>
+<p class="profile-tip" id="ccAtlasHelp">Mit Mausrad oder zwei Fingern zoomen und die Karte ziehen. Tastatur · + / − zum Zoomen, Pfeiltasten zum Verschieben, 0 für die Gesamtansicht.</p><div id="ccAtlasStatus" role="status"></div>
 <div class="tactics-actions" id="ccAtlasList"></div>
 <details id="ccAtlasEdit"><summary>Land einer Partie ergänzen oder ändern</summary>
 <label>Online-Partie<select id="ccAtlasGame"></select></label>
@@ -14460,6 +14465,71 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
   for(const id of ['ccRoomLand','ccAtlasLand'])$(id).add(new Option(label(c),c));
  }
  const svg=$('ccAtlasSVG'),game=$('ccAtlasGame'),land=$('ccAtlasLand');
+ const W=1800,H=875,limit=16,points=new Map();
+ let zoom=1,left=0,top=0,dragged=false,anchor=null;
+ const clip=(v,max)=>Math.max(0,Math.min(v,max));
+ function viewport(z,x,y){
+  zoom=z;left=clip(x,W-W/z);top=clip(y,H-H/z);
+  svg.setAttribute('viewBox',[left,top,W/z,H/z].join(' '));
+  svg.style.cursor=z>1?(points.size?'grabbing':'grab'):'default';
+  $('ccAtlasPercent').textContent=Math.round(z*100)+' %';
+  $('ccAtlasMinus').disabled=$('ccAtlasHome').disabled=z===1;
+  $('ccAtlasPlus').disabled=z===limit;
+  svg.querySelectorAll('.played').forEach(dot=>{
+   dot.setAttribute('r',(dot.dataset.active?17:10)/z);
+   dot.setAttribute('stroke-width',3/z);
+  });
+ }
+ function changeZoom(factor,from={x:W/2,y:H/2},to=from){
+  const z=Math.max(1,Math.min(limit,zoom*factor));
+  viewport(z,left+from.x/zoom-to.x/z,top+from.y/zoom-to.y/z);
+ }
+ $('ccAtlasPlus').onclick=()=>changeZoom(2);
+ $('ccAtlasMinus').onclick=()=>changeZoom(.5);
+ $('ccAtlasHome').onclick=()=>viewport(1,0,0);
+ svg.addEventListener('keydown',e=>{
+  const pan={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='+'||e.key==='=')changeZoom(2);
+  else if(e.key==='-')changeZoom(.5);
+  else if(e.key==='0'||e.key==='Home')viewport(1,0,0);
+  else if(pan&&zoom>1)viewport(zoom,left+pan[0]*W/zoom/6,top+pan[1]*H/zoom/6);
+  else return;
+  e.preventDefault();e.stopPropagation();
+ });
+ function pos(e){
+  const r=svg.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+ }
+ svg.addEventListener('wheel',e=>{
+  if(!e.deltaY||e.metaKey||e.ctrlKey||(zoom===1&&e.deltaY>0))return;
+  e.preventDefault();
+  const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?500:1);
+  changeZoom(Math.exp(-Math.max(-450,Math.min(450,amount))*.0025),pos(e));
+ },{passive:false});
+ function midpoint(){
+  const [a,b]=points.values();
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:a;
+ }
+ svg.addEventListener('pointerdown',e=>{
+  if(e.button!==0||points.size>=2)return;
+  dragged=points.size>0;
+  points.set(e.pointerId,pos(e));anchor=midpoint();
+  e.target.setPointerCapture(e.pointerId);
+  if(zoom>1)svg.style.cursor='grabbing';
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(!points.has(e.pointerId))return;
+  points.set(e.pointerId,pos(e));const now=midpoint();
+  if(!dragged&&Math.hypot(now.x-anchor.x,now.y-anchor.y)*svg.clientWidth/W<5)return;
+  dragged=true;
+  changeZoom(points.size===2?now.d/anchor.d:1,anchor,now);anchor=now;
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,e=>{
+  if(points.delete(e.pointerId)){anchor=midpoint();if(!points.size)svg.style.cursor=zoom>1?'grab':'default'}
+ });
+ svg.addEventListener('click',e=>{if(dragged){e.stopImmediatePropagation();dragged=false}},true);
+ viewport(1,0,0);
  function shape(tag,attrs,parent=svg){
   const node=document.createElementNS(svg.namespaceURI,tag);
   for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
@@ -14497,9 +14567,11 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
    shape('title',{},dot).textContent=btn.textContent;
    btn.onclick=dot.onclick=countries[c].onclick=()=>{
     const [w,d,l]=totals[c];status.textContent=label(c)+' · Gewonnen '+w+' · Remis '+d+' · Verloren '+l;
-    svg.querySelectorAll('.played').forEach(e=>e.setAttribute('r',e===dot?17:10));
+    svg.querySelectorAll('.played').forEach(e=>e.dataset.active=e===dot?'yes':'');
+    viewport(zoom,zoom===1?0:x-W/zoom/2,zoom===1?0:y-H/zoom/2);
    };
   }
+  viewport(zoom,left,top);
   for(const c in countries)if(!totals[c])countries[c].onclick=null;
  }
  $('ccAtlasSave').onclick=()=>{
