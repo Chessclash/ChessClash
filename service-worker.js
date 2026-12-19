@@ -1,8 +1,8 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v58-solid-tactics-20261218';
+const VERSION='chess-clash-shell-v59-twins-reports-20261219';
 // The Firebase configuration changes independently of app releases. Never cache it:
 // a stale null config otherwise disables online features after the owner sets Firebase up.
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./training-extras.js','./mastery-tools.js','./advanced-review.js','./language-ui.js','./icon-192.png','./icon-512.png'];
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./training-extras.js','./mastery-tools.js','./advanced-review.js','./match-extras.js','./language-ui.js','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(APP_FILES.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
