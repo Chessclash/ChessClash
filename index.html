@@ -2288,7 +2288,35 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 .cc-cup-room-top .cc-cup-join-controls button{flex:1 1 124px;white-space:normal}
 #rcDialog #rcGroupLink{font-size:12px}
 .cc-profile-head-actions{flex-wrap:wrap}
-</style></head><body>
+</style><style>#ccExtrasRow{margin-top:9px}.ccFocusBox,#ccCalendar,#ccYearSlides{border-radius:18px;border:1px solid #5995b9;background:#10294b;color:#f1f8ff;padding:16px;margin:14px 0;position:relative;text-align:left}
+.ccFocusBox[hidden],#ccYearSlides[hidden],#ccVisitSend[hidden],#ccSongRemove[hidden]{display:none!important}
+.ccFocusBox label{display:block;margin:10px 0;font-weight:650}
+.ccFocusBox :is(input,select),#ccSkinName,#ccSkinList,#ccMonth,#ccStrike{display:block;width:100%;margin:6px 0;color:#e2f5ff;background:#0d1d39;border:1px solid #5084aa;border-radius:10px;padding:10px;font-size:15px;box-sizing:border-box}
+#ccWinDemo{display:grid;place-items:center;min-height:110px;position:relative;overflow:hidden;border-radius:14px;background:#0c1a34;color:#ffdc81;font-size:22px;margin:10px 0}
+#ccDemoRain{position:absolute;inset:0;pointer-events:none;--cc-fall-distance:130px}
+#ccListenNote,#ccVisitList{display:block;margin-top:12px;overflow-wrap:anywhere}
+#ccVisitList>div{border-top:1px solid #ffffff36;padding:8px 0}
+#ccYearSlides{background:radial-gradient(circle at 95% -90%,#73ffe9 2%,transparent 65%),linear-gradient(130deg,#164ea4,#164170);padding:clamp(16px,4vw,36px);overflow-wrap:anywhere}
+#ccYearSlides[data-slide="1"]{background:linear-gradient(140deg,#932d48,#3b205f)}
+#ccYearSlides[data-slide="2"]{background:linear-gradient(140deg,#09695d,#0d3467)}
+#ccYearSlides[data-slide="3"]{background:linear-gradient(140deg,#643aad,#172c60)}
+#ccYearSlides[data-slide="4"]{background:linear-gradient(140deg,#935113,#4c2346)}
+#ccYearV{display:block;font:900 clamp(24px,5vw,52px)/1.07 system-ui;color:#ffe08b;margin:14px 0}
+#ccCalendar summary{font-weight:bold;font-size:18px;cursor:pointer;margin-bottom:12px}
+#ccCalendar .rcRow{justify-content:center;flex-wrap:nowrap}
+#ccCalendar .btn{min-width:36px;width:auto;padding:8px 12px}
+#ccMonth{flex:1;min-width:0;max-width:320px}
+#ccDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:10px auto;max-width:580px}
+#ccDays button{padding:0;min-width:0;height:40px;color:#cadbf1;font-weight:bold;background:#213e62;border-radius:10px;border:1px solid #36567a;cursor:pointer}
+#ccDays button[data-level="1"]{background:#146b81;color:white}
+#ccDays button[data-level="2"]{background:#55cacc;color:#061a32}
+#ccDays button[data-level="3"]{background:#9df8c4;color:#071822}
+#ccDays button[aria-pressed=true]{outline:2px solid #ffdc79}
+#ccDayInfo{margin:12px 0 0;color:#b9daf4;max-height:160px;overflow:auto}
+#ccDayInfo strong{color:#ffdc79}#ccStrikeTile{display:flex;align-items:center;gap:12px;margin:10px 0}#ccStrikeTile [data-board-square]{position:relative;width:58px;height:58px;background:#4b98b6;border-radius:10px;display:grid;place-items:center}
+#ccStrikePiece{font-size:44px;display:grid;place-items:center;width:52px;height:52px}#ccStrikePiece canvas{width:100%;height:100%}
+#winSplashTitle{display:inline-block;overflow-wrap:anywhere;max-width:100%}
+#ccVisitSend{margin:8px 0;width:100%!important}</style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2564,7 +2592,13 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
       <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" aria-haspopup="dialog" aria-controls="ccAvatarEditor" aria-expanded="false" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
  <div id="rcTools" hidden>
 <div id="rcByline"><b id="rcRank"></b><span id="rcStatus"></span></div><p id="rcBio"></p>
-<div class="rcRow"><button class="btn" type="button" id="rcEdit">✎ Karte gestalten</button><button class="btn" id="rc3d" type="button">◇ 3D-Ansicht</button><button class="btn" id="rcShare" type="button">▦ QR-Code teilen</button><button type="button" class="btn" id="rcPng">↓ Karte als PNG</button></div><div role="status" id="rcSaved"></div>
+<div class="rcRow"><button class="btn" type="button" id="rcEdit">✎ Karte gestalten</button><button class="btn" id="rc3d" type="button">◇ 3D-Ansicht</button><button class="btn" id="rcShare" type="button">▦ QR-Code teilen</button><button type="button" class="btn" id="rcPng">↓ Karte als PNG</button></div><div class="rcRow" id="ccExtrasRow"><button class="btn" type="button" data-menu-link="year-recap">📅 Kalender & Jahresrückblick</button><button class="btn" type="button" id="ccVisitsBtn">Profilbesucher</button><button class="btn" type="button" id="ccThemeBtn">♫ Musik & Siegerehrung</button></div>
+<div class="ccFocusBox" id="ccVisitsBox" hidden><h3>Profilbesucher</h3><p>Auf geteilten Karten können sich Besucher freiwillig mit ihrem Spielernamen eintragen. Du musst dafür mit diesem Profil online sein. Die Namen sind selbst angegeben.</p>
+<button type="button" class="btn" id="ccListen">Besuche empfangen</button><span id="ccListenNote" role="status"></span><div id="ccVisitList"></div></div>
+<div class="ccFocusBox" id="ccThemeBox" hidden>
+<label>Profilmusik<select id="ccMyTune"><option value="">Wie im Menü</option><option value="off">Stille</option><option value="lofi">Mitternacht · Lo-Fi</option><option value="keys">Klaviertöne</option><option value="wave">Retro-Welle</option><option value="file">Eigene Musik</option></select></label>
+<label>Eigene Musik auf diesem Gerät<input type="file" id="ccMySong" accept="audio/*"></label><button class="btn" type="button" id="ccSongRemove">Datei entfernen</button><p id="ccMyTuneNote" role="status"></p>
+<label>Meine Siegerehrung<select id="ccMyWin"><option value="">Wie in den Einstellungen</option><option value="classic">Buntes Konfetti</option><option value="stars">Sternenregen</option><option value="fireworks">Feuerwerk</option><option value="gold">Goldregen</option><option value="neon">Neon-Wellen</option><option value="none">Nur Text</option></select></label><div id="ccWinDemo"><div id="ccDemoRain"></div><strong id="ccDemoName"></strong></div><button type="button" class="btn" id="ccShowDemo">Sieg feiern</button></div><div role="status" id="rcSaved"></div>
 </div>
 <dialog aria-labelledby="ccAvatarTitle" id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3 id="ccAvatarTitle">🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="rcUpload"><label for="rcFile" class="btn" tabindex="0" role="button">＋ Eigenes Foto</label><input id="rcFile" hidden type="file" accept="image/png,image/jpeg,image/webp"><span> JPG, PNG oder WebP · bis 12 MB</span></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip" id="ccAvatarFeedback" role="status">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></dialog>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div><div><strong id="rcBest"></strong><small>Elo-Rekord</small></div><div><strong id="rcWins"></strong><small>Siege</small></div></div>
@@ -2969,7 +3003,8 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
  <h2 id="ccRecapTitle" tabindex="-1">✨ Mein Chess Clash Jahresrückblick</h2>
  <div class="cc-feature-card">
   <div class="cc-recap-controls"><label>Profil<select id="ccRecapProfile" aria-label="Profil für Rückblick"></select></label><label>Jahr<select id="ccRecapYear" aria-label="Jahr für Rückblick"></select></label></div>
-  <div class="cc-recap-hero"><small>DEIN SCHACHJAHR</small><h3 id="ccRecapHeadline"></h3><div id="ccRecapIntro"></div><div class="cc-recap-grid" id="ccRecapStats"></div><div id="ccRecapBreakdown"></div></div>
+  <section id="ccYearSlides" hidden><div aria-live="polite"><small id="ccYearK"></small><strong id="ccYearV"></strong><p id="ccYearT"></p></div><div class="rcRow"><button type="button" class="btn" id="ccYearPrev" aria-label="Vorige Jahreskarte">←</button><button type="button" class="btn" id="ccYearNext">Weiter →</button></div></section>
+<details id="ccCalendar" open><summary>📅 Dein Aktivitätskalender</summary><div class="rcRow"><button type="button" class="btn" id="ccMonthPrev" aria-label="Voriger Monat">←</button><select id="ccMonth" aria-label="Monat und Partien"></select><button type="button" class="btn" id="ccMonthNext" aria-label="Nächster Monat">→</button></div><div id="ccDays"></div><small>Je heller das Feld, desto mehr Partien. Tippe auf einen Tag für die Ergebnisse.</small><div id="ccDayInfo" aria-live="polite"></div></details><div class="cc-recap-hero"><small>DEIN SCHACHJAHR</small><h3 id="ccRecapHeadline"></h3><div id="ccRecapIntro"></div><div class="cc-recap-grid" id="ccRecapStats"></div><div id="ccRecapBreakdown"></div></div>
   <div class="cc-poll-footer"><button class="btn primary" type="button" id="ccRecapShare">Rückblick teilen</button><button class="btn" type="button" data-menu-link="profiles">Profile</button></div>
   <p id="ccRecapStatus" role="status" aria-live="polite"></p>
   <p class="cc-mini-note">Aus vorhandenen gespeicherten Profilpartien (maximal 500 lokal). Frühere oder nicht gespeicherte Spiele fehlen. Analysewerte beruhen nur auf vollständig ausgewerteten Partien.</p>
@@ -3007,7 +3042,7 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
         </section>
         <section class="cc-settings-panel" id="ccSetting_pieces" data-cc-setting-panel="pieces" aria-labelledby="ccSettingTitle_pieces" hidden><h3 id="ccSettingTitle_pieces">Figurendesign</h3>
 <label for="pieceTheme">Figuren</label>
-        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option><optgroup label="Figuren-Skins"><option value="skin-crystal">Kristall</option><option value="skin-lava">Lava</option><option value="skin-ice">Eis</option><option value="skin-gold">Gold</option><option value="skin-neon">Neon</option></optgroup><option value="custom-piece">Eigenes Design</option></select><label>Animierter Skin<select id="ccSkinFx"><option value="">Aus</option><option value="ccLustre">Pulsierendes Licht</option><option value="ccPrism">Regenbogen</option><option value="ccEmber">Flammen</option></select></label><label>Leuchtfarbe<input type="color" id="ccSkinGlow"></label><label>Animationsdauer <output id="ccSkinRead"></output><input type="range" min="1" max="8" step=".5" id="ccSkinSpeed"></label><p class="profile-tip">Mit allen Figurendesigns kombinierbar. Bei reduzierter Bewegung auf deinem Gerät bleiben die Figuren ruhig.</p><details id="ccPieceWorkshop"><summary>🎨 Figuren-Werkstatt</summary><p class="profile-tip">Gestalte dein eigenes Figurenset. Die Brettfarben bleiben unverändert.</p><label>Figurenform<select id="ccWorkshopShape"><option value="classic">Klassisch</option><option value="pixel">Pixel</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select></label><label for="ccWorkshop_white">Weiß · Hauptfarbe</label><input type="color" id="ccWorkshop_white" value="#ffffff"><label for="ccWorkshop_whiteShade">Weiß · Schatten</label><input type="color" id="ccWorkshop_whiteShade" value="#d8d2bd"><label for="ccWorkshop_black">Schwarz · Hauptfarbe</label><input type="color" id="ccWorkshop_black" value="#394344"><label for="ccWorkshop_blackShade">Schwarz · Schatten</label><input type="color" id="ccWorkshop_blackShade" value="#121818"><label for="ccWorkshop_whiteEdge">Weiß · Umrandung</label><input type="color" id="ccWorkshop_whiteEdge" value="#22282a"><label for="ccWorkshop_blackEdge">Schwarz · Umrandung</label><input type="color" id="ccWorkshop_blackEdge" value="#0d1011"><label for="ccWorkshop_accent">Details</label><input type="color" id="ccWorkshop_accent" value="#a17b32"><button class="btn" type="button" id="ccWorkshopApply">Eigenes Design verwenden</button><button class="btn" type="button" id="ccWorkshopReset">Figurenfarben zurücksetzen</button><p id="ccWorkshopStatus" role="status"></p></details>
+        <select id="pieceTheme"><option value="classic">Klassisch</option><option value="pixel">Pixel-Schmiede</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option><option value="ivory">Elfenbein &amp; Ebenholz</option><option value="royal">Royal Gold</option><option value="minimal">Minimalistische Symbole</option><optgroup label="Figuren-Skins"><option value="skin-crystal">Kristall</option><option value="skin-lava">Lava</option><option value="skin-ice">Eis</option><option value="skin-gold">Gold</option><option value="skin-neon">Neon</option></optgroup><option value="custom-piece">Eigenes Design</option></select><label>Animierter Skin<select id="ccSkinFx"><option value="">Aus</option><option value="ccLustre">Pulsierendes Licht</option><option value="ccPrism">Regenbogen</option><option value="ccEmber">Flammen</option></select></label><label>Leuchtfarbe<input type="color" id="ccSkinGlow"></label><label>Animationsdauer <output id="ccSkinRead"></output><input type="range" min="1" max="8" step=".5" id="ccSkinSpeed"></label><p class="profile-tip">Mit allen Figurendesigns kombinierbar. Bei reduzierter Bewegung auf deinem Gerät bleiben die Figuren ruhig.</p><details id="ccPieceWorkshop"><summary>🎨 Figuren-Werkstatt</summary><p class="profile-tip">Gestalte dein eigenes Figurenset. Die Brettfarben bleiben unverändert.</p><label>Figurenform<select id="ccWorkshopShape"><option value="classic">Klassisch</option><option value="pixel">Pixel</option><option value="pirate">Korsaren</option><option value="arena">Neon-Tech</option></select></label><label for="ccWorkshop_white">Weiß · Hauptfarbe</label><input type="color" id="ccWorkshop_white" value="#ffffff"><label for="ccWorkshop_whiteShade">Weiß · Schatten</label><input type="color" id="ccWorkshop_whiteShade" value="#d8d2bd"><label for="ccWorkshop_black">Schwarz · Hauptfarbe</label><input type="color" id="ccWorkshop_black" value="#394344"><label for="ccWorkshop_blackShade">Schwarz · Schatten</label><input type="color" id="ccWorkshop_blackShade" value="#121818"><label for="ccWorkshop_whiteEdge">Weiß · Umrandung</label><input type="color" id="ccWorkshop_whiteEdge" value="#22282a"><label for="ccWorkshop_blackEdge">Schwarz · Umrandung</label><input type="color" id="ccWorkshop_blackEdge" value="#0d1011"><label for="ccWorkshop_accent">Details</label><input type="color" id="ccWorkshop_accent" value="#a17b32"><button class="btn" type="button" id="ccWorkshopApply">Eigenes Design verwenden</button><button class="btn" type="button" id="ccWorkshopReset">Figurenfarben zurücksetzen</button><label for="ccSkinName">Meine Figuren-Skins</label><input id="ccSkinName" maxlength="28" placeholder="Name für diesen Skin"><button type="button" class="btn" id="ccSkinSave">Als neuen Skin speichern</button><select id="ccSkinList" aria-label="Gespeicherte Figuren-Skins"></select><button type="button" class="btn" id="ccSkinDelete">Aus Sammlung entfernen</button><p id="ccWorkshopStatus" role="status"></p></details>
         </section>
         <section class="cc-settings-panel" id="ccSetting_controls" data-cc-setting-panel="controls" aria-labelledby="ccSettingTitle_controls" hidden><h3 id="ccSettingTitle_controls">Brettgröße &amp; Maus</h3>
 <label for="ccBoardWidth">Brettgröße <output id="ccBoardWidthValue"></output></label><input id="ccBoardWidth" type="range" min="280" max="960" step="20" value="740"><label><input id="ccWheelZoom" type="checkbox" checked> Mausrad über dem Brett: Brett und Figuren vergrößern</label><label for="ccPointerStyle">Mauszeiger im Spiel</label><select id="ccPointerStyle"><option value="default">Standard</option><option value="crosshair">Fadenkreuz</option><option value="crown">Krone</option><option value="diamond">Diamant</option><option value="arrow">Pfeil</option></select><label for="ccPointerColor">Mauszeiger-Farbe</label><input id="ccPointerColor" type="color" value="#f6ce69">
@@ -3023,7 +3058,7 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 <label for="ccMoveSpeed">Animationsdauer <output id="ccMoveSpeedValue"></output></label><input id="ccMoveSpeed" type="range" min="90" max="450" step="30" value="180"><details id="ccChoreo"><summary>Eigene Bewegung pro Figur</summary><p class="profile-tip">Standard übernimmt den Bewegungseffekt oben. Die Vorschau zeigt die gewählte Figur.</p><div id="ccSteps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px"></div>
 <div style="overflow:hidden;margin:14px 0;background:repeating-linear-gradient(90deg,#426d69 0 12.5%,#8db4a0 12.5% 25%);border-radius:12px;padding:12px 0"><div id="ccDancer" style="font:38px serif;text-align:center;width:12.5%;margin-left:75%;color:white;text-shadow:0 2px 3px #102530">♞</div></div>
 <button class="btn" type="button" id="ccStepTry">Vorschau</button> <button class="btn" type="button" id="ccStepReset">Alle auf Standard</button><p class="profile-tip" id="ccStepHint"></p></details><label for="ccMateEffect">Schachmatt-Effekt</label><select id="ccMateEffect"><option value="classic">Klassisch</option><option value="gold">Goldregen</option><option value="burst">Funkenexplosion</option><option value="neon">Neon-Welle</option><option value="minimal">Minimal</option><option value="none">Aus</option></select><button type="button" class="btn" id="ccMatePreview">Schachmatt-Effekt testen</button><label><input id="ccHeroMotion" type="checkbox" checked> Animierte Figuren im Hauptmenü</label>
-<label for="ccVictoryEffect">Siegeseffekt nach einer gewonnenen Partie</label><select id="ccVictoryEffect"><option value="classic">Buntes Konfetti</option><option value="gold">Goldregen</option><option value="fireworks">Feuerwerk</option><option value="stars">Sternenregen</option><option value="neon">Neon-Wellen</option><option value="none">Nur Siegesmeldung (ohne Effekt)</option></select><button class="btn" type="button" id="ccVictoryPreview">Siegeseffekt testen</button><div id="ccVictorySample" role="img" aria-label="Siegeseffekt-Vorschau"><div id="ccVictorySampleParticles" aria-hidden="true"></div><strong>♛ GEWONNEN!</strong></div>
+<label for="ccStrike">Schlaganimation</label><select id="ccStrike"><option value="break">Zerbrechen</option><option value="fade">Auflösen</option><option value="">Aus</option></select><div id="ccStrikeTile"><div data-board-square="1"><span class="piece" id="ccStrikePiece"></span></div><button class="btn" type="button" id="ccStrikeDemo">Schlag testen</button></div><label for="ccVictoryEffect">Siegeseffekt nach einer gewonnenen Partie</label><select id="ccVictoryEffect"><option value="classic">Buntes Konfetti</option><option value="gold">Goldregen</option><option value="fireworks">Feuerwerk</option><option value="stars">Sternenregen</option><option value="neon">Neon-Wellen</option><option value="none">Nur Siegesmeldung (ohne Effekt)</option></select><button class="btn" type="button" id="ccVictoryPreview">Siegeseffekt testen</button><div id="ccVictorySample" role="img" aria-label="Siegeseffekt-Vorschau"><div id="ccVictorySampleParticles" aria-hidden="true"></div><strong>♛ GEWONNEN!</strong></div>
 <label for="ccGeniusMotion">Animation bei genialem Zug (Analyse)</label><select id="ccGeniusMotion"><option value="classic">Klassisch</option><option value="spark">Kristall-Funken</option><option value="wave">Leuchtwelle</option><option value="bounce">Diamant-Sprung</option><option value="none">Ohne Animation</option></select><button id="ccGeniusPreview" type="button" class="btn">Vorschau</button><div id="ccGeniusSample" class="cc-review-genius hidden"><div class="cc-review-genius-icon">💎</div><strong>Genialer Zug!</strong></div>
         </section>
         <section class="cc-settings-panel" id="ccSetting_watch" data-cc-setting-panel="watch" aria-labelledby="ccWatchHeading" hidden>
@@ -3035,7 +3070,7 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 <button class="btn" type="button" id="ccDialReset">Uhren zurücksetzen</button><p class="profile-tip">Die Vorschau zeigt Weiß am Zug. Im 1v1 und Doppelbrett bleibt die Zeitwarnung rot. Die Bedenkzeit wählst du beim Partiestart.</p></section><section class="cc-settings-panel" id="ccSetting_sound" data-cc-setting-panel="sound" aria-labelledby="settingsSoundTitle" hidden><h3 id="settingsSoundTitle">Sounds</h3>
 <button type="button" class="btn" id="settingsSound" aria-pressed="true">🔊 Sound an</button><label><input type="checkbox" id="settingsVoice" checked> Sprachansagen</label><section class="cc-mate-sound"><h4>♫ Menü-Musik</h4>
 <label>Musikstück<select id="ccTrack"><option value="">Aus</option><option value="lofi">Mitternacht · Lo-Fi</option><option value="keys">Königsgarten · Klavier</option><option value="wave">Neon Arena · Synth</option></select></label>
-<label>Lautstärke <output id="ccMixText"></output><input type="range" min="0" max="100" step="1" id="ccMix" value="30"></label><p class="profile-tip" id="ccSongHint"></p></section><section class="cc-mate-sound" aria-labelledby="ccMateSoundTitle"><h4 id="ccMateSoundTitle">♛ Schachmatt-Sound</h4><div id="ccMateSoundRow"></div></section><p id="ccSoundWorkshopStatus" role="status" aria-live="polite"></p><details><summary>🎧 Sound-Werkstatt – weitere Ereignisse</summary><div id="ccSoundWorkshopRows"></div></details>
+<label>Lautstärke <output id="ccMixText"></output><input type="range" min="0" max="100" step="1" id="ccMix" value="30"></label><p class="profile-tip" id="ccSongHint"></p></section><section class="cc-mate-sound"><h4>♚ Schach-Sound</h4><div id="ccCheckSoundRow"></div></section><section class="cc-mate-sound" aria-labelledby="ccMateSoundTitle"><h4 id="ccMateSoundTitle">♛ Schachmatt-Sound</h4><div id="ccMateSoundRow"></div></section><p id="ccSoundWorkshopStatus" role="status" aria-live="polite"></p><details><summary>🎧 Sound-Werkstatt – weitere Ereignisse</summary><div id="ccSoundWorkshopRows"></div></details>
         </section>
         <section class="cc-settings-panel" id="ccSetting_language" data-cc-setting-panel="language" aria-labelledby="ccSettingTitle_language" hidden>
           <h3 id="ccSettingTitle_language">Sprache</h3>
@@ -4404,7 +4439,7 @@ async function ccConfirmDeleteProfile(){
   if(typeof ccCloudTimer!=='undefined'&&ccCloudTimer){clearTimeout(ccCloudTimer);ccCloudTimer=null;}
   ccProfileRevision++;
   if(!await ccCommitProfileList(remaining,next))throw Error('Das Profil konnte nicht gespeichert werden. Die Daten bleiben erhalten.');
-  try{localStorage.removeItem('cc-atlas-wins:'+id)}catch{}
+  try{localStorage.removeItem('cc-atlas-wins:'+id);localStorage.removeItem('cc-visits:'+id);localStorage.removeItem('cc-entertain:'+id);ccAudioFile(id,'delete').catch(()=>{});}catch{}
   const elo=loadElo();delete elo[id];
   const friends=ccFriendList();delete friends[id];
   for(const key of Object.keys(friends)){if(Array.isArray(friends[key]))friends[key]=friends[key].filter(f=>f?.id!==id);}
@@ -4694,7 +4729,7 @@ function recordMatch(result,winner){
  recordSeriesResult(winner);
  if(winner){
   const reason=/^bingo/i.test(result)?"Bingo":/schachmatt/i.test(result)?"Schachmatt":/zeit ab/i.test(result)?"Zeit ab":/gibt auf/i.test(result)?"Aufgabe":/könig explodiert/i.test(result)?"König explodiert":/könig geschlagen/i.test(result)?"König geschlagen":"";
-  const lost=mode==="bot"?winner!==humanColor:mode==="online"?[1,-1].includes(onlineSeats[onlineSeat]?.color)&&winner!==onlineSeats[onlineSeat].color:reason==="Aufgabe";
+  const lost=mode==="bot"?winner!==humanColor:mode==="online"?[1,-1].includes(onlineSeats[onlineSeat]?.color)&&winner!==onlineSeats[onlineSeat].color:false;
   showWinSplash((winner===1?"Weiß":"Schwarz")+" gewinnt"+(reason?" · "+reason:""),"chess",lost);
  }
  if(endgameSession||history.at(-1).team)return;
@@ -5003,7 +5038,7 @@ const MOVE_SOUND_PATTERNS={
  mate:[{at:0,duration:.13,from:392,to:392,gain:.11,wave:"triangle"},{at:.105,duration:.16,from:523,to:523,gain:.09,wave:"triangle"},{at:.23,duration:.27,from:659,to:659,gain:.085,wave:"sine"}]
 };
 const ccSoundKinds={place:'Zug',capture:'Schlagen',check:'Schach',mate:'Schachmatt'};
-const ccSoundStyles={classic:'Original',soft:'Sanft',arcade:'Arcade',royal:'Royal',crystal:'Kristall',retro:'Retro-Bit',drum:'Trommel',victory:'Siegesfanfare',gong:'Mystischer Gong',pulse:'Neon-Puls',cinematic:'Finale',custom:'Eigene Audiodatei',silent:'Stumm'};
+const ccSoundStyles={classic:'Original',soft:'Sanft',arcade:'Arcade',royal:'Royal',crystal:'Kristall',chime:'Doppelglocke',rising:'Aufsteigender Dreiklang',retro:'Retro-Bit',drum:'Trommel',victory:'Siegesfanfare',gong:'Mystischer Gong',pulse:'Neon-Puls',cinematic:'Finale',custom:'Eigene Audiodatei',silent:'Stumm'};
  const ccMateOnlyStyles=new Set(['victory','gong','pulse','cinematic']);
  // Original synthesizer cues; no downloaded music or sound assets.
  const ccMateSounds={
@@ -5018,6 +5053,7 @@ function ccSaveSound(){try{localStorage.setItem('cc-sound-extras-v1',JSON.string
 function ccSoundPattern(base,style){
  if(base===MOVE_SOUND_PATTERNS.mate&&Object.hasOwn(ccMateSounds,style))return ccMateSounds[style];
  if(style==='silent')return [];
+ if(style==='chime'||style==='rising')return (style==='chime'?[784,1046]:[392,494,587]).map((v,i)=>({at:i*.105,duration:.29,from:v,to:v,gain:.11,wave:'sine'}));
  if(style==='soft')return base.map(t=>({...t,wave:'sine',gain:t.gain*.65,from:t.from*.85,to:t.to*.85}));
  if(style==='arcade')return base.map(t=>({...t,wave:'square',gain:t.gain*.35,from:t.from*1.5,to:t.to*1.5}));
  if(style==='royal')return base.flatMap(t=>[{...t,wave:'triangle'},{...t,from:t.from*1.5,to:t.to*1.5,gain:t.gain*.25,wave:'sine'}]);
@@ -5027,7 +5063,7 @@ function ccSoundPattern(base,style){
  return base;
 }
 function ccSoundWorkshopInit(){
- const host=$('ccSoundWorkshopRows'),mateHost=$('ccMateSoundRow');host.replaceChildren();mateHost.replaceChildren();
+ const host=$('ccSoundWorkshopRows'),mateHost=$('ccMateSoundRow');host.replaceChildren();mateHost.replaceChildren();$('ccCheckSoundRow').replaceChildren();
  const status=$('ccSoundWorkshopStatus');
  for(const [kind,label] of Object.entries(ccSoundKinds)){
   const row=document.createElement('div');row.className='cc-sound-option';
@@ -5060,7 +5096,7 @@ function ccSoundWorkshopInit(){
   };
   remove.onclick=()=>{ccSoundExtras[kind]={...ccSoundExtra(kind),custom:null,name:''};ccSoundPrefs[kind]='classic';select.value='classic';ccSaveSound();update();status.textContent=label+': Originalklang wiederhergestellt.';};
   preview.onclick=()=>{if(!sound){status.textContent='Bitte zuerst Sound einschalten.';return;}status.textContent=label+' · '+ccSoundStyles[select.value]+' · '+volume.value+' %';playMoveSound(kind);};
-  row.append(head,volumeLabel,custom);(kind==='mate'?mateHost:host).append(row);update();
+  row.append(head,volumeLabel,custom);(kind==='mate'?mateHost:kind==='check'?$('ccCheckSoundRow'):host).append(row);update();
  }
 }
 
@@ -5121,7 +5157,7 @@ function ccPaintVictory(host,style){
  if(style==='none'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
  const palette=style==='gold'?['#ffe9a3','#ffc857','#f8ae43']:style==='neon'?['#68f3ff','#bc8bff','#ff7fb9']:['#ffd36b','#64d9ff','#abed83','#fa94bc','#bb9dff'];
  const count=style==='neon'?5:style==='fireworks'?40:32;
- const preview=host.id==='ccVictorySampleParticles';
+ const preview=host.id!=='winConfetti';
  for(let i=0;i<count;i++){
   const p=document.createElement('span');p.className='cc-victory-particle';p.dataset.style=style;
   if(style==='stars')p.textContent='✦';
@@ -5169,8 +5205,11 @@ function showWinSplash(detail,source="chess",lost=false,title=null){
   else if(uno)unoReturnMenu(true);
   else performExit("switch");
  };
- ccPaintVictory($("winConfetti"),lost?'none':practice?'classic':ccVisual.victoryEffect);
+ const winnerId=source==='chess'&&mode==='hotseat'?(gameWinner===1?activeWhiteId:activeBlackId):localId();
+ const style=lost?'none':practice?'classic':ccPersonalPrefs(winnerId).win||ccVisual.victoryEffect;
+ ccPaintVictory($("winConfetti"),style);
  $("winSplash").classList.remove("hidden");
+ if(!lost&&!practice&&!title)ccVictoryName($('winSplashTitle'),source==='chess'&&winnerId?profileName(winnerId)+' gewinnt!':'GEWONNEN!',style);
  again.focus({preventScroll:true});
  if(practice)practiceWinTimer=setTimeout(hideWinSplash,1000);
 }
@@ -5534,10 +5573,174 @@ function ccMovementFrames(effect,x,y,progress){
  if(effect==='spin')return [{transform:start+' rotate(-35deg)'},{transform:end+' rotate(0deg)'}];
  return [{transform:start},{transform:end}];
 }
+function ccVictoryName(el,name,style){
+ el.textContent=name;
+ if(style==='none'||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate)return;
+ const from={stars:'translateY(-42px) rotate(-8deg)',gold:'scale(.4)',neon:'translateX(-55px)',fireworks:'scale(1.7)',classic:'translateY(40px) scale(.8)'};
+ el.animate([{opacity:0,transform:from[style]||from.classic},{opacity:1,transform:'scale(1.06)',offset:.75},{transform:'scale(1)'}],{duration:680,easing:'ease-out'});
+}
+function ccStrikeFx(board,before,move){
+ const effect=$('ccStrike').value;
+ if(!effect||!before||!move||before.fog||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const victim=capturedPiece(before,move);if(!victim)return;
+ const sq=board.querySelector('[data-board-square="'+(before.b[move.t]==='.'?move.t+16*before.t:move.t)+'"]');
+ if(!sq)return;
+ const r=sq.getBoundingClientRect(),size=Math.min(r.width,r.height)*.92;
+ if(!size||!sq.animate)return;
+ const base=document.createElement('span');base.className='piece';paintPiece(base,victim);
+ const split=effect==='break',n=split?3:4;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const bit=base.cloneNode(true),copy=bit.querySelector('canvas');
+  if(copy)copy.getContext('2d').drawImage(base.querySelector('canvas'),0,0);
+  bit.setAttribute('aria-hidden','true');
+  const step=100/n;
+  bit.style.cssText='position:fixed;display:grid;place-items:center;pointer-events:none;z-index:9998;margin:0;line-height:1;width:'+size+'px;height:'+size+'px;font-size:'+size*.91+'px;left:'+(r.left+(r.width-size)/2)+'px;top:'+(r.top+(r.height-size)/2)+'px;clip-path:inset('+[i*step,100-(j+1)*step,100-(i+1)*step,j*step].join('% ')+'%);transform-origin:'+((j+.5)*step)+'% '+((i+.5)*step)+'%';
+  if(copy)copy.style.cssText='width:100%;height:100%';
+  document.body.append(bit);
+  const x=size*(split?(j-1)*.52+Math.random()*.2-.1:Math.random()*.42-.21),y=size*(split?(i-1)*.62+.35:-.45-Math.random()*.76);
+  const end='translate('+x+'px,'+y+'px) rotate('+(Math.random()*160-80)+'deg) scale('+(split?.65:.05)+')';
+  const ani=bit.animate([{opacity:1,transform:'none'},{opacity:0,transform:end}],{duration:split?430:580,delay:split?0:i*35,fill:'both',easing:'ease-out'});
+  ani.onfinish=ani.oncancel=()=>bit.remove();setTimeout(()=>bit.remove(),1100);
+ }
+}
+function ccPersonalPrefs(id){try{return JSON.parse(localStorage.getItem('cc-entertain:'+id)||'{}')||{};}catch{return {};}}
+function ccAudioFile(id,action,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('cc-personal-music',1);req.onupgradeneeded=()=>req.result.createObjectStore('tracks');req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{const db=req.result,tx=db.transaction('tracks',action==='get'?'readonly':'readwrite'),os=tx.objectStore('tracks');
+   const op=action==='put'?os.put(value,id):os[action](id);
+   tx.oncomplete=()=>{db.close();resolve(op.result);};tx.onabort=()=>{db.close();reject(tx.error);};
+  };
+ });
+}
+function ccPersonalSetup(){
+ const who=()=>$('profileSelect').value;
+ const tune=$('ccMyTune'),win=$('ccMyWin'),note=$('ccMyTuneNote'),vis=$('ccVisitsBox');
+ let owner='',peer=null,receiver='',url='',seq=0;
+ const audio=new Audio();audio.loop=true;
+ function save(fields){
+  const key=who();if(!key)return;
+  try{localStorage.setItem('cc-entertain:'+key,JSON.stringify({...ccPersonalPrefs(key),...fields}));return true;}catch{note.textContent='Speichern nicht möglich.';return false;}
+ }
+ function choices(){
+  const id=who(),pref=ccPersonalPrefs(id);
+  if(owner!==id){stop();owner=id;vis.hidden=$('ccThemeBox').hidden=true;}
+  tune.value=pref.tune||'';win.value=pref.win||'';
+  note.textContent=(pref.filename?'Gespeichert · '+pref.filename+' · ':'')+'Lautstärke und Sound unter Einstellungen → Sounds.';
+  $('ccSongRemove').hidden=!pref.filename;
+  list();window.ccProfileSync?.();
+ }
+ window.ccPersonalUpdate=choices;
+ function toggle(box){box.hidden=!box.hidden;if(!box.hidden)box.scrollIntoView({block:'nearest'});}
+ $('ccThemeBtn').onclick=()=>toggle($('ccThemeBox'));$('ccVisitsBtn').onclick=()=>{list();toggle(vis);};
+ $('ccShowDemo').onclick=()=>{const style=win.value||ccVisual.victoryEffect;ccPaintVictory($('ccDemoRain'),style);ccVictoryName($('ccDemoName'),'♛ '+profileName(who())+' gewinnt!',style);};
+ win.onchange=()=>{save({win:win.value});$('ccShowDemo').click();};
+ tune.onchange=()=>{if(tune.value==='file'&&!ccPersonalPrefs(who()).filename){tune.value='';note.textContent='Wähle zuerst eine Audiodatei aus.';}save({tune:tune.value});window.ccProfileSync?.();};
+ $('ccMySong').onchange=async e=>{
+  const id=who(),file=e.target.files[0];e.target.value='';if(!file||!id)return;
+  if(file.size>25000000||!file.type.startsWith('audio/')||!audio.canPlayType(file.type)){note.textContent='Wähle eine abspielbare Audiodatei bis 25 MB.';return;}
+  try{await ccAudioFile(id,'put',file);if(id!==who())return;save({filename:file.name,tune:'file'});fileKey='';choices();}catch{note.textContent='Musik konnte nicht lokal gespeichert werden.';}
+ };
+ $('ccSongRemove').onclick=async()=>{const id=who();try{await ccAudioFile(id,'delete');if(id===who()){save({filename:'',tune:''});choices();}}catch{note.textContent='Entfernen fehlgeschlagen.';}};
+ let fileKey='';
+ window.ccLocalSong=(id,volume)=>{
+  audio.volume=volume/100;
+  if(id===fileKey)return;
+  fileKey=id;const token=++seq;audio.pause();audio.removeAttribute('src');if(url)URL.revokeObjectURL(url);url='';
+  if(!id)return;
+  ccAudioFile(id,'get').then(file=>{if(token!==seq)return;if(!file)throw Error();url=URL.createObjectURL(file);audio.src=url;return audio.play();}).catch(()=>{if(token===seq){fileKey='';note.textContent='Musik konnte nicht starten. Wähle die Datei erneut.';}});
+ };
+ function list(){
+  const box=$('ccVisitList');box.replaceChildren();
+  const items=ccRead('cc-visits:'+who(),[]);
+  if(!items.length)box.textContent='Noch keine bestätigten Besuche.';
+  for(const entry of items.slice(0,40))box.append(rcNode('div',entry.name+' · '+new Date(entry.date).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})));
+ }
+ function log(id,name){
+  if(typeof name!=='string'||!name.trim()||name.length>24||id!==who())return false;
+  const key='cc-visits:'+id,items=ccRead(key,[]).filter(o=>o.name!==name);
+  if(!ccWrite(key,[{name,date:Date.now()},...items].slice(0,40)))return false;
+  list();return true;
+ }
+ function stop(){
+  receiver='';peer?.destroy();peer=null;$('ccListen').textContent='Besuche empfangen';$('ccListenNote').textContent='';
+ }
+ function channel(id){
+  const pref=ccPersonalPrefs(id);if(/^[a-f0-9]{32}$/.test(pref.channel))return pref.channel;
+  const c=randomRoomToken();return save({channel:c})?c:'';
+ }
+ window.ccVisitChannel=()=>receiver&&peer?.open?receiver:'';
+ $('ccListen').onclick=async()=>{
+  if(peer){stop();return;}
+  const id=who(),target=channel(id),out=$('ccListenNote');
+  if(!id||!target)return;
+  out.textContent='Verbinde …';
+  if(!await loadPeerLibrary()||id!==who()){out.textContent='Online-Dienst nicht verfügbar.';return;}
+  if(peer)return;
+  const host=peer=new Peer('cc-visit-'+target);
+  host.on('open',()=>{if(host!==peer)return;receiver=target;$('ccListen').textContent='Empfang beenden';out.textContent='Aktiv · Teile jetzt deinen neuen Profil-QR-Code und lass die App geöffnet.';});
+  host.on('error',e=>{if(host!==peer||e.type==='webrtc')return;stop();out.textContent='Empfang nicht verfügbar. Bitte erneut versuchen.';});
+  host.on('disconnected',()=>{if(host===peer){stop();out.textContent='Empfang getrennt.';}});
+  host.on('connection',conn=>{
+   let done=false;const timer=setTimeout(()=>conn.close(),14000);
+   conn.on('data',v=>{if(done||peer!==host||v?.kind!=='visit')return;done=true;clearTimeout(timer);conn.send({ok:log(id,v.name)});setTimeout(()=>conn.close(),800);});
+  });
+ };
+ window.ccVisitOffer=target=>{
+  const btn=$('ccVisitSend'),p=getProfiles().find(p=>p.id===who());
+  btn.hidden=!p||typeof target!=='string'||!/^[a-f0-9]{32}$/.test(target)||ccPersonalPrefs(p?.id).channel===target;
+  if(btn.hidden)return;
+  btn.disabled=false;btn.textContent='Besuch als '+p.name+' melden';
+  btn.onclick=async()=>{
+   btn.disabled=true;btn.textContent='Sende …';
+   if(getProfiles().some(q=>ccPersonalPrefs(q.id).channel===target)){
+    const q=getProfiles().find(q=>ccPersonalPrefs(q.id).channel===target);
+    const key='cc-visits:'+q.id;
+    btn.textContent=ccWrite(key,[{name:p.name,date:Date.now()},...ccRead(key,[]).filter(v=>v.name!==p.name)].slice(0,40))?'✓ Besuch eingetragen':'Speichern fehlgeschlagen';return;
+   }
+   if(!await loadPeerLibrary()){btn.disabled=false;btn.textContent='Erneut melden';return;}
+   const client=new Peer();let done=false;
+   const finish=ok=>{if(done)return;done=true;client.destroy();btn.disabled=ok;btn.textContent=ok?'✓ Besuch gemeldet':'Nicht erreichbar · erneut melden';};
+   setTimeout(()=>finish(false),17000);client.on('error',()=>finish(false));
+   client.on('open',()=>{const conn=client.connect('cc-visit-'+target,{reliable:true});conn.on('open',()=>conn.send({kind:'visit',name:p.name}));conn.on('data',x=>finish(x?.ok===true));});
+  };
+ };
+ choices();
+}
+
+function ccSkinShelf(){
+ const choose=$('ccSkinList'),name=$('ccSkinName'),note=$('ccWorkshopStatus'),key='cc-skin-shelf-v1';
+ const skins=ccRead(key,[]);
+ function fill(){
+  choose.replaceChildren(new Option('Gespeicherten Skin auswählen',''));
+  skins.forEach((s,i)=>choose.add(new Option(s.name,String(i))));
+ }
+ fill();
+ $('ccSkinSave').onclick=()=>{
+  const text=name.value.trim();if(!text){note.textContent='Gib deinem Skin einen Namen.';name.focus();return;}
+  if(skins.some(s=>s.name.toLowerCase()===text.toLowerCase())){note.textContent='Dieser Name ist bereits vergeben.';return;}
+  ccWorkshopApply();skins.push({name:text,config:ccWorkshopValidate(appearance.workshop)});
+  if(!ccWrite(key,skins)){skins.pop();note.textContent='Speichern nicht möglich.';return;}
+  fill();choose.value=String(skins.length-1);name.value='';note.textContent=text+' gespeichert und aktiviert.';
+ };
+ choose.onchange=()=>{
+  if(choose.value==='')return;
+  const skin=skins[+choose.value];appearance={...appearance,workshop:ccWorkshopValidate(skin.config),theme:'custom-piece'};saveAppearance();note.textContent=skin.name+' aktiv.';
+ };
+ $('ccSkinDelete').onclick=()=>{
+  if(choose.value===''||!confirm('Diesen gespeicherten Skin entfernen?'))return;
+  skins.splice(+choose.value,1);ccWrite(key,skins);fill();note.textContent='Skin aus der Sammlung entfernt.';
+ };
+ const strike=$('ccStrike');strike.value=ccRead('cc-strike','break');
+ strike.onchange=()=>ccWrite('cc-strike',strike.value);
+ $('ccStrikeDemo').onclick=()=>ccStrikeFx($('ccStrikeTile'),{b:['P','n'],t:1},{f:0,t:1});
+ paintPiece($('ccStrikePiece'),'n');
+}
 function ccAnimateLiveMove(board,state){
  const old=ccAnimationSeen,ply=history.length-1,previous=history.at(-2);
  if(old!==state){
   ccAnimationSeen=state;ccAnimationRun=null;
+  if(!preview&&old===previous&&lastMove&&ply>0&&!state.fog)ccStrikeFx(board,previous,lastMove);
   if(ccVisual.smooth&&!ccDragMove&&!preview&&!state.fog&&!state.atomic&&old===previous&&lastMove&&ply>0&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
    const moves=[{f:lastMove.f,t:lastMove.t}];
    if(lastMove.flag==='castle')moves.push({f:lastMove.t>lastMove.f?lastMove.f+3:lastMove.f-4,t:lastMove.t>lastMove.f?lastMove.f+1:lastMove.f-1});
@@ -10672,7 +10875,7 @@ function rcInit(){
  };
 
  const open=(sectionId,name)=>{
-  stopCamera();friend.hidden=true;panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
+  stopCamera();friend.hidden=true;$('ccVisitSend').hidden=true;panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
   for(const id of ['rcForm','rcCrop','rcView','rcGroup','rcScan','rcExportPanel'])$(id).hidden=id!==sectionId;
   if(!d.open)d.showModal();d.scrollTop=0;
  };
@@ -10775,7 +10978,7 @@ function rcInit(){
  }
  function share(){
   if(!view)return;
-  const data=snapshot(view,$('rcInclude').checked);if(room||view.country)data.push(room);if(view.country)data.push(view.country);paint(data);
+  const data=snapshot(view,$('rcInclude').checked);const channel=window.ccVisitChannel?.();if(room||view.country||channel)data.push(room);if(view.country||channel)data.push(view.country||'');if(channel)data.push(channel);paint(data);
   const bytes=new TextEncoder().encode(JSON.stringify(data));
   const url=location.origin+location.pathname+'#cc-card='+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   $('rcUrl').value=url;
@@ -10800,9 +11003,9 @@ function rcInit(){
    const token=hash.slice(9);
    if(token.length>2200||!/^[a-zA-Z0-9_-]+$/.test(token))throw Error();
    const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
-   if(!Array.isArray(data)||![6,7,8].includes(data.length)||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
+   if(!Array.isArray(data)||![6,7,8,9].includes(data.length)||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
    $('rcRotate').hidden=false;$('rcSend').hidden=true;
-   open('rcView','Geteilte Spielerkarte');paint(data);showFriend(data[0]);msg.textContent='Geteilte Momentaufnahme · Angaben des Spielers';
+   open('rcView','Geteilte Spielerkarte');paint(data);showFriend(data[0]);window.ccVisitOffer?.(data[8]);msg.textContent='Geteilte Momentaufnahme · Angaben des Spielers';
    if(typeof data[6]==='string'&&/^[A-Z0-9]{6,10}$/.test(data[6])){
     target=data[6];panel.hidden=false;invite.hidden=true;join.hidden=false;
     $('rcTitle').textContent='Einladung zum Duell';
@@ -12249,7 +12452,7 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  $('ccHomeAvatar').textContent=avatar.icon;$('ccHomeName').textContent=player?player.name:'Willkommen in der Arena';
  $('ccHomeLeague').textContent=player?stats.league+' · '+stats.blitz.toLocaleString('de-DE')+' Blitz-Elo':'Erstelle dein Profil einmal und spiele sofort los';
  $('ccHeaderAvatar').textContent=avatar.icon;$('ccHeaderName').textContent=player?.name||'Profil';
- rcRefresh(player,stats);for(const field of ['ccHeaderName','ccPlayerName','ccHomeName'])rcAddFlag($(field),player?.country);
+ rcRefresh(player,stats);window.ccPersonalUpdate?.();for(const field of ['ccHeaderName','ccPlayerName','ccHomeName'])rcAddFlag($(field),player?.country);
  $('ccNewProfileForm').hidden=count>0&&!ccNewProfileOpen;
  $('ccNewProfileToggle').textContent=count?'＋ Neues Profil':'＋ Erstes Profil';
  ccMakeAvatarGrid('ccNewAvatarChoices',ccSelectedAvatar,chosen=>{ccSelectedAvatar=chosen;ccRenderProfileHub();});
@@ -16201,11 +16404,63 @@ showMenuPage=function(page,...args){const out=ccExtendedMenuPage(page,...args);i
   select.replaceChildren();for(const year of [...years].sort((a,b)=>b-a))selectOption(select,year,year);
   select.value=String(years.has(previous)?previous:current);renderRecap();
  }
+ function drawSeason(id,year,d){
+  const months=Array.from({length:12},()=>new Map()),seen=new Set();
+  for(const m of getProfileMatches()){
+   if(!id||!m||![0,1,-1].includes(m.winner)||![m.whiteId,m.blackId].includes(id)||m.id&&seen.has(m.id))continue;
+   const dt=matchDate(m);if(!dt||dt.getFullYear()!==year)continue;
+   if(m.id)seen.add(m.id);
+   const bucket=months[dt.getMonth()],day=dt.getDate();
+   if(!bucket.has(day))bucket.set(day,[]);
+   bucket.get(day).push(m);
+  }
+  const names=months.map((_,i)=>new Date(year,i,1).toLocaleString('de',{month:'long'}));
+  const totals=months.map(m=>Array.from(m.values()).reduce((a,v)=>a+v.length,0)),top=totals.indexOf(Math.max(...totals));
+  const now=new Date(),last=totals.findLastIndex?totals.findLastIndex(n=>n>0):top;
+  let month=last>=0?last:now.getFullYear()===year?now.getMonth():0;
+  const story=el('ccYearSlides'),slides=[
+   [year+' · Dein Schachjahr',d.total+' Partien',d.days+' aktive Tage · '+d.wins+' Siege'],
+   ['Dein stärkster Lauf',d.bestStreak+' Siege in Folge',d.winrate+' % Siegquote über das Jahr'],
+   ['Dein aktivster Monat',names[top],totals[top]+' Partien an '+months[top].size+' Tagen'],
+   ['Deine Lieblingseröffnung',d.opening?.[0]||'Noch offen',d.opening?d.opening[1]+' Partien mit dieser Eröffnung':'Noch keine Eröffnung gespeichert'],
+   ['Dein Spielstil',d.mode?.[0]||'Freies Spiel',d.brilliant+' brillante Züge in analysierten Spielen']
+  ];let slide=0;
+  function flip(by){
+   slide=(slide+by+slides.length)%slides.length;const [k,v,t]=slides[slide];
+   story.dataset.slide=slide;el('ccYearK').textContent=(slide+1)+' / 5 · '+k;el('ccYearV').textContent=v;el('ccYearT').textContent=t;
+  }
+  story.hidden=!d.total;flip(0);el('ccYearPrev').onclick=()=>flip(-1);el('ccYearNext').onclick=()=>flip(1);
+  const grid=el('ccDays'),choice=el('ccMonth'),details=el('ccDayInfo');
+  choice.replaceChildren();names.forEach((v,i)=>choice.add(new Option(v+' · '+totals[i],i)));
+  function draw(){
+   choice.value=month;grid.replaceChildren();details.replaceChildren();
+   const days=new Date(year,month+1,0).getDate(),offset=(new Date(year,month,1).getDay()+6)%7;
+   for(const w of ['Mo','Di','Mi','Do','Fr','Sa','So'])grid.append(node('small',w));
+   for(let day=1;day<=days;day++){
+    const games=months[month].get(day)||[],b=node('button',String(day)),date=day+'. '+names[month]+' '+year;
+    b.type='button';b.dataset.level=Math.min(3,games.length);b.title=date+' · '+games.length+' Partien';b.setAttribute('aria-label',b.title);
+    if(day===1)b.style.gridColumnStart=offset+1;
+    b.onclick=()=>{
+     for(const other of grid.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
+     details.replaceChildren(node('strong',date+' · '+(games.length===1?'1 Partie':games.length+' Partien')));
+     for(const m of games){
+      const white=m.whiteId===id,opponent=white?m.black:m.white,score=m.winner===0?'Remis':m.winner===(white?1:-1)?'Sieg':'Niederlage';
+      details.append(node('div',score+' gegen '+(opponent||'Gast')+' · '+(m.gameMode||'Schach')));
+     }
+    };
+    grid.append(b);
+   }
+   const selected=Math.max(0,...months[month].keys())||(now.getFullYear()===year&&month===now.getMonth()?now.getDate():1);
+   grid.querySelectorAll('button')[selected-1].click();
+  }
+  choice.onchange=()=>{month=+choice.value;draw();};
+  el('ccMonthPrev').onclick=()=>{month=(month+11)%12;draw();};el('ccMonthNext').onclick=()=>{month=(month+1)%12;draw();};draw();
+ }
  function renderRecap(){
   const id=el('ccRecapProfile').value,year=Number(el('ccRecapYear').value),name=getProfiles().find(p=>p.id===id)?.name;
   const grid=el('ccRecapStats'),breakdown=el('ccRecapBreakdown');grid.replaceChildren();breakdown.replaceChildren();el('ccRecapStatus').textContent='';
   el('ccRecapHeadline').textContent=name?name+' · '+year:'Dein erstes Schachjahr';
-  const d=recapOf(getProfileMatches(),id,year);
+  const d=recapOf(getProfileMatches(),id,year);drawSeason(id,year,d);
   el('ccRecapIntro').textContent=!name?'Erstelle ein Profil und spiele deine erste Partie.':d.total?'Deine Highlights aus '+fmt(d.total)+' gespeicherten Partien.':'Für dieses Jahr sind noch keine abgeschlossenen Profilpartien gespeichert.';
   el('ccRecapShare').disabled=!name||!d.total;recapText='';if(!name||!d.total)return;
   const fav=v=>v?v[0]+' ('+v[1]+'×)':'Noch keine Daten';
@@ -16745,7 +17000,9 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  let playing='',bus=null,timer,unlocked=false;
  function sync(){
   $('ccMixText').textContent=mix.value+' %';
-  const next=track.value,menu=$('start').getClientRects().length&&$('menuTwin').hidden&&!document.hidden;
+  const id=localId(),profile=!$('menuProfiles').hidden&&id,own=profile?ccPersonalPrefs(id).tune:'';
+  const next=own==='file'||own==='off'?'':own&&Object.hasOwn(songs,own)?own:track.value,menu=$('start').getClientRects().length&&$('menuTwin').hidden&&!document.hidden;
+  window.ccLocalSong?.(own==='file'&&menu&&sound&&unlocked&&+mix.value?id:'',+mix.value);
   $('ccSongHint').textContent=!sound?'Aktiviere den Sound, um Musik zu hören.':next&&!unlocked?'Zum Starten ins Menü tippen.':'Die Musik pausiert während der Partie.';
   const key=menu&&sound&&unlocked&&+mix.value?next:'';
   if(key===playing){if(bus)bus.gain.setTargetAtTime(+mix.value/400,bus.context.currentTime,.04);return}
@@ -16773,7 +17030,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
  function change(){unlocked=true;save('music',{track:track.value,volume:mix.value});sync()}
  track.onchange=mix.oninput=change;
  for(const ev of ['click','keydown'])document.addEventListener(ev,()=>{if(!unlocked){unlocked=true;sync()}},true);
- const obs=new MutationObserver(sync);for(const id of ['start','menuTwin','settingsSound'])obs.observe($(id),{attributes:true,attributeFilter:['class','style','hidden','aria-pressed']});
+ window.ccProfileSync=sync;const obs=new MutationObserver(sync);for(const id of ['start','menuTwin','menuProfiles','settingsSound'])obs.observe($(id),{attributes:true,attributeFilter:['class','style','hidden','aria-pressed']});
  document.addEventListener('visibilitychange',sync);sync();
 })();
 </script>
@@ -16954,7 +17211,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <section id="rcGroup" hidden><h3 id="rcGroupName"></h3><p>Alle scannen denselben Code und wählen „Beitreten“. Lass die Lobby geöffnet. Wer den Code hat, kann bis zum Turnierstart einen freien Platz belegen.</p>
 <canvas id="rcGroupCode" aria-label="QR-Code zum Turnier"></canvas><div class="rcRow"><a class="btn" id="rcGroupSave" download="Chess-Clash-Turnier.png">QR speichern</a><button type="button" class="btn" id="rcGroupCopy">Link kopieren</button></div><input id="rcGroupLink" readonly aria-label="Turnierlink"></section>
 <section id="rcView" hidden><button type="button" class="btn cyan" id="rcFriend" hidden></button>
-<div id="rcDuel" hidden>
+<button class="btn" type="button" id="ccVisitSend" hidden></button><div id="rcDuel" hidden>
 <button type="button" class="btn primary" id="rcInvite">♟ Zum Duell einladen</button>
 <button type="button" class="btn primary" id="rcJoin" hidden>Jetzt mitspielen</button>
 <p id="rcDuelNote" role="status"></p></div>
@@ -16968,5 +17225,5 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <input id="rcUrl" aria-label="Freigabelink" readonly></div></section>
 <div id="rcMsg" role="status"></div>
 </dialog>
-<script>window.addEventListener("load",()=>rcInit(),{once:true});</script>
+<script>window.addEventListener("load",()=>{ccPersonalSetup();ccSkinShelf();rcInit();},{once:true});</script>
 </body></html>
