@@ -2257,6 +2257,11 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 #rcImage,#rcFace{touch-action:none;cursor:grab;user-select:none}
 #rcImage{border-radius:16px;outline:2px solid #9dedff}
 #rcMsg,#rcSaved:not(:empty){margin-top:10px;color:#ffdd91}
+#rcDuel{margin:8px 0;padding:12px;background:#0b2142;border:1px solid #528db8;border-radius:16px;text-align:center}
+#rcDuel .btn{width:100%;font-size:16px;min-height:44px}
+#rcDuelNote{font-size:14px;color:#dcf4ff;margin:10px 0 0;overflow-wrap:anywhere}
+#rcDialog.rcLive #rcScene,#rcDialog.rcLive #rcSend>p,#rcDialog.rcLive #rcSend>label{display:none}
+#rcDialog.rcLive #rcCode{width:min(100%,360px)}
 #rcScene{perspective:1050px;padding:18px 10px}
 #rcFace{position:relative;background:radial-gradient(circle at var(--light,25%) 0%,#3a8ba9aa,transparent 58%),linear-gradient(135deg,#18275b,#131937);box-shadow:0 10px 0 #071129,0 22px 30px #0006;transform-style:preserve-3d;border:2px solid var(--rank,#f4c578);padding:22px 12px;border-radius:22px;text-align:center;overflow-wrap:anywhere}
 #rcFace>*{transform:translateZ(13px)}
@@ -10396,14 +10401,83 @@ function rcNode(tag,txt,cls=''){const e=document.createElement(tag);e.className=
 function rcInit(){
  const d=$('rcDialog'),face=$('rcFace'),msg=$('rcMsg');
  let owner='',source=null,view=null;
+ const invite=$('rcInvite'),join=$('rcJoin'),note=$('rcDuelNote'),panel=$('rcDuel');
+ let duel=null,room='',target='';
+ const hint='Nur Profil aktiv. Für eine Partie zuerst ein Duell öffnen. Beide spielen mit 10 Minuten.';
+ function resetDuel(){
+  const current=duel;duel=null;room='';
+  d.classList.remove('rcLive');
+  if(current){
+   clearInterval(current.timer);
+   if(current.session===onlineSession&&!onlineGameId&&onlineRoomCode===current.code)leaveOnline();
+   if(!onlineGameId&&!onlinePeer){
+    $('onlineNickname').value=current.name;
+    $('timeMode').value=current.time;$('bestOfThree').checked=current.series;
+    selectOpponent(current.opponent);selectPlayVariant(current.variant);
+   }
+  }
+  invite.disabled=join.disabled=false;
+  invite.textContent='♟ Zum Duell einladen';join.textContent='Jetzt mitspielen';
+ }
+ function ended(reason){
+  const host=duel?.host;resetDuel();
+  if(host&&view){$('rcSend').hidden=false;share();$('rcTitle').textContent='QR-Code teilen';}
+  note.textContent=reason;
+ }
+ function watch(){
+  const x=duel;if(!x)return;
+  if(!d.open){resetDuel();return;}
+  if(onlineGameId&&onlineRoomCode===x.code){resetDuel();d.close();return;}
+  if(x.session!==onlineSession||onlineRoomCode!==x.code||(!onlineConnecting&&!onlinePeer)){
+   ended($('onlineStatus').textContent+' Bitte erneut versuchen.');return;
+  }
+  if(!x.host){
+   if(onlineSeat>0)note.textContent='Verbunden. Das Spiel startet gleich …';
+   if(Date.now()-x.since>40000)ended('Keine Antwort. Lass dir einen neuen Duellcode zeigen.');
+   return;
+  }
+  if(!onlineConnecting&&onlinePeer?.open&&onlineHost&&onlineSeats[0]){
+   if(!room){
+    room=x.code;$('rcSend').hidden=false;d.classList.add('rcLive');$('rcTitle').textContent='Duell · 10 Minuten';
+    invite.disabled=false;invite.textContent='Einladung beenden';
+    share();d.scrollTop=0;
+    note.textContent='Raum '+room+' · Jetzt scannen und „Jetzt mitspielen“ wählen. Lass dieses Fenster offen. Die erste Person startet das Spiel.';
+   }
+   if(onlineRoomFull()&&!onlineGameId&&onlineVariant==='classic'){
+    startOnlineGame();if(onlineGameId){resetDuel();d.close();}
+   }
+  }else if(room||Date.now()-x.since>35000)ended('Raum nicht mehr erreichbar. Bitte erneut einladen.');
+ }
+ function connect(host){
+  if(duel){if(host&&room)ended(hint);return;}
+  if(onlinePeer||onlineConnecting||onlineGameId||$('start').classList.contains('hidden')){
+   note.textContent='Du bist schon in einer Partie oder einem Raum. Verlasse sie zuerst.';return;
+  }
+  if(!host&&!target)return;
+  const saved=ccReadStoredOnline();
+  if(saved?.gameId&&saved.code!==target&&!confirm('Eine gespeicherte Online-Partie ist noch offen. Wirklich durch das neue Duell ersetzen?'))return;
+  const code=host?onlineNewId():target;
+  const x=duel={host,code,since:Date.now(),opponent:playOpponent,variant:playVariant,time:$('timeMode').value,series:$('bestOfThree').checked,name:$('onlineNickname').value};
+  invite.disabled=join.disabled=true;
+  note.textContent=host?'Duell wird vorbereitet. Warte auf den neuen QR-Code …':'Verbindung wird aufgebaut …';
+  if(host){$('rcSend').hidden=true;}
+  selectOpponent('online');selectPlayVariant('classic');
+  $('timeMode').value='600';$('bestOfThree').checked=false;
+  $('onlineNickname').value=active()?.name||'Gast';
+  const task=openOnlineRoom(host,code);
+  x.session=onlineSession;
+  x.timer=setInterval(watch,200);
+  task.catch(()=>{if(duel===x)ended('Verbindung fehlgeschlagen. Prüfe deine Internetverbindung.');});
+ }
+ invite.onclick=()=>connect(true);join.onclick=()=>connect(false);
  const active=()=>getProfiles().find(p=>p.id===$('profileSelect').value);
  const open=(panel,name)=>{
-  owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
+  panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
   for(const id of ['rcForm','rcCrop','rcView'])$(id).hidden=id!==panel;
   if(!d.open)d.showModal();d.scrollTop=0;
  };
  $('rcClose').onclick=()=>d.close();
- d.onclose=()=>{source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
+ d.onclose=()=>{resetDuel();source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();d.close();}});
  async function commit(change,btn){
   const p=active();if(!p||p.id!==owner)return;
@@ -10499,7 +10573,7 @@ function rcInit(){
  }
  function share(){
   if(!view)return;
-  const data=snapshot(view,$('rcInclude').checked);paint(data);
+  const data=snapshot(view,$('rcInclude').checked);if(room)data.push(room);paint(data);
   const bytes=new TextEncoder().encode(JSON.stringify(data));
   const url=location.origin+location.pathname+'#cc-card='+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   $('rcUrl').value=url;
@@ -10515,18 +10589,23 @@ function rcInit(){
   view=active();if(!view)return;
   $('rcRotate').hidden=qr;$('rcSend').hidden=!qr;$('rcInclude').checked=false;
   open('rcView',qr?'QR-Code teilen':'3D-Spielerkarte');
-  if(qr)share();else{paint(snapshot(view,true),view.photo);face.focus({preventScroll:true});}
+  if(qr){panel.hidden=false;invite.hidden=false;join.hidden=true;note.textContent=hint;share();}else{paint(snapshot(view,true),view.photo);face.focus({preventScroll:true});}
  }
  $('rcShare').onclick=()=>preview(true);$('rc3d').onclick=()=>preview(false);
  function read(){
-  if(!location.hash.startsWith('#cc-card='))return;
+  if(!location.hash.startsWith('#cc-card=')||duel)return;
   try{
    const token=location.hash.slice(9);
    if(token.length>2200||!/^[a-zA-Z0-9_-]+$/.test(token))throw Error();
    const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
-   if(!Array.isArray(data)||data.length!==6||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
+   if(!Array.isArray(data)||![6,7].includes(data.length)||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
    $('rcRotate').hidden=false;$('rcSend').hidden=true;
    open('rcView','Geteilte Spielerkarte');paint(data);msg.textContent='Geteilte Momentaufnahme · Angaben des Spielers';
+   if(typeof data[6]==='string'&&/^[A-Z0-9]{6,10}$/.test(data[6])){
+    target=data[6];panel.hidden=false;invite.hidden=true;join.hidden=false;
+    $('rcTitle').textContent='Einladung zum Duell';
+    note.textContent='Gegen '+data[0]+' · 10 Minuten pro Person. Du spielst als '+(active()?.name||'Gast')+'. Die Partie startet beim Beitritt.';
+   }
   }catch{open('rcView','Spielerkarte');$('rcRotate').hidden=$('rcSend').hidden=true;face.replaceChildren();msg.textContent='Dieser Kartenlink ist ungültig.';}
  }
  window.addEventListener('hashchange',read);read();
@@ -16661,6 +16740,10 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <label>Vertikal<input id="rcY" type="range" min="-100" max="100" value="0"></label>
 <button type="button" class="btn primary" id="rcUse">Ausschnitt übernehmen</button></section>
 <section id="rcView" hidden>
+<div id="rcDuel" hidden>
+<button type="button" class="btn primary" id="rcInvite">♟ Zum Duell einladen</button>
+<button type="button" class="btn primary" id="rcJoin" hidden>Jetzt mitspielen</button>
+<p id="rcDuelNote" role="status"></p></div>
 <div id="rcScene"><article id="rcFace" tabindex="0" aria-label="Spielerkarte"></article></div>
 <div id="rcRotate" hidden><p>Mit der Maus oder dem Finger ziehen. Mit den Pfeiltasten drehen.</p><button class="btn" type="button" id="rcReset">Gerade ausrichten</button></div>
 <div id="rcSend" hidden>
