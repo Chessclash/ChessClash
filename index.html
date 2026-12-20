@@ -2197,7 +2197,23 @@ body.cc-sunlit #start .cc-organized-menu .cc-menu-category-actions .btn:hover,bo
 body.cc-sunlit #menuBlunder .arena-card{background:#155785!important;color:#effaff;border:1px solid #64bade;box-shadow:0 5px 16px #15396119}
 body.cc-sunlit #menuBlunder .arena-card :is(h3,p,small,b,#ccBScore){color:#fff4cc!important;text-shadow:none}
 body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){box-shadow:0 6px 20px #14345824}
-</style></head><body>
+</style><style>
+#ccFormCard{position:relative;margin:16px 0;padding:16px;border:1px solid #78cfff59;border-radius:18px;background:linear-gradient(110deg,#0e294aec,#101830ee);color:#f3f9ff;text-align:left;font:500 14px/1.5 system-ui}
+#ccFormCard[hidden]{display:none}
+#ccFormCard .ccFormRow,#ccFormSides,#ccFormRecent{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#ccFormCard .ccFormRow{justify-content:space-between;font-size:17px}
+#ccFormCard button{width:auto;min-width:0;min-height:38px;margin:0;padding:6px 11px;background:#1a3557;border:1px solid #57789d;border-radius:11px;color:#edf6ff;font:700 14px system-ui;cursor:pointer;text-transform:none;letter-spacing:normal}
+#ccFormSides button[aria-pressed=true]{background:#8cdefc;color:#082848}
+#ccFormSummary{margin-top:10px;color:#e4eeff}
+#ccFormRecent:not(:empty){margin:12px 0}
+#ccFormRecent button{flex:1;max-width:100px;padding:5px 0;font-size:16px;color:var(--tone);border-color:var(--tone);background:#102640}
+#ccFormRecent button[aria-pressed=true]{background:var(--tone);color:#091829}
+#ccFormCard button:focus-visible,#ccFormCard button:hover{outline:2px solid #ffdc86;outline-offset:2px}
+#ccFormInfo{color:#c6def9;overflow-wrap:anywhere}
+#ccFormRun:not(:empty){border-top:1px solid #ffffff24;padding-top:10px;margin-top:10px;color:#ffdd91;font-weight:700}
+@media(max-width:480px){#ccFormCard{padding:11px}#ccFormSides button{padding:5px 8px;font-size:13px}}
+</style>
+</head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2473,6 +2489,15 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
       <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div></div>
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
+      <section id="ccFormCard" hidden aria-label="Meine Form">
+        <div class="ccFormRow"><strong>Meine Form</strong><div role="group" aria-label="Figurenfarbe" id="ccFormSides">
+          <button type="button" data-side="0">Alle</button><button type="button" data-side="1">♔ Weiß</button><button type="button" data-side="-1">♚ Schwarz</button>
+        </div></div>
+        <div id="ccFormSummary" aria-live="polite"></div>
+        <div id="ccFormRecent" role="group" aria-label="Letzte fünf Ergebnisse, neueste Partie zuerst"></div>
+        <div id="ccFormInfo" aria-live="polite"></div>
+        <div id="ccFormRun"></div>
+      </section>
       <div class="cc-player-card-actions"><button class="btn primary" type="button" data-menu-link="play">♟️ Jetzt spielen</button><button class="btn" type="button" data-menu-link="scores">📊 Alle Statistiken</button><button class="btn" type="button" data-menu-link="home">← Hauptmenü</button><button class="btn cc-danger-button" id="ccDeleteCurrentProfile" type="button">🗑️ Profil löschen</button></div>
     </section>
     <section class="cc-profile-surface" id="ccAtlas">
@@ -10276,6 +10301,52 @@ function ccPersonalRender(id,stats){
  for(const [name,i] of phases){let sum=0,n=0;for(const m of matches){const v=m.personalPhases?.[m.whiteId===id?'1':'-1']?.[i];if(v&&Number.isFinite(v.sum)&&v.n>0){sum+=v.sum;n+=v.n;}}const p=document.createElement('p');p.textContent=name+': '+(n?Math.round(sum/n)+' % geschätzte Genauigkeit · '+n+' bewertete Züge':'Noch keine Analyse')+(n>=10?(sum/n>=85?' · Stärke':sum/n<65?' · Trainingsbedarf':''):'');strength.append(p);}
 }
 
+function ccFormStats(matches,id,side){
+ // The match log stores the newest result first.
+ const games=[];
+ let run=0,best=0,current=0,wins=0,draws=0;
+ for(const m of matches){
+  const color=m.whiteId===id?1:m.blackId===id?-1:0;
+  if(!color||(side&&side!==color)||![1,0,-1].includes(m.winner))continue;
+  const result=m.winner*color;
+  games.push({m,color,result});
+  if(result===1){wins++;run++;best=Math.max(best,run);if(run===games.length)current=run;}
+  else{run=0;if(!result)draws++;}
+ }
+ return {games,wins,draws,current,best};
+}
+function ccRenderForm(id){
+ const box=$('ccFormCard');
+ box.hidden=!id;
+ if(!id){box.removeAttribute('data-profile');return;}
+ const sides=$('ccFormSides').querySelectorAll('button');
+ const initial=box.dataset.profile===id?Number(box.dataset.side):0;
+ box.dataset.profile=id;
+ const matches=getProfileMatches();
+ function show(side){
+  box.dataset.side=String(side);
+  for(const b of sides)b.setAttribute('aria-pressed',String(Number(b.dataset.side)===side));
+  const {games,wins,draws,current,best}=ccFormStats(matches,id,side);
+  const n=games.length,loss=n-wins-draws;
+  const recent=$('ccFormRecent'),info=$('ccFormInfo');
+  recent.replaceChildren();info.textContent='';
+  $('ccFormSummary').textContent=n?wins+(wins===1?' Sieg · ':' Siege · ')+draws+' Remis · '+loss+(loss===1?' Niederlage · ':' Niederlagen · ')+Math.round(wins*100/n)+' % gewonnen':side?'Noch keine Partie mit dieser Farbe.':'Nach deiner ersten Partie siehst du hier deine Ergebnisse.';
+  $('ccFormRun').textContent=n?'🔥 Siegesserie · Aktuell '+current+' · Rekord '+best:'';
+  games.slice(0,5).forEach(({m,color,result},i)=>{
+   const label=result===1?'Sieg':result===-1?'Niederlage':'Remis';
+   const description=[label+' mit '+(color===1?'Weiß':'Schwarz')+' gegen '+((color===1?m.black:m.white)||'Unbekannt'),m.gameMode,m.date,m.opening].filter(Boolean).join(' · ');
+   const b=document.createElement('button');b.type='button';b.textContent=label[0];
+   b.style.setProperty('--tone',result===1?'#73ebc2':result===-1?'#ffa299':'#b0c9f8');
+   b.setAttribute('aria-label',(i===0?'Letzte Partie':(i+1)+'. letzte Partie')+' · '+description);
+   b.setAttribute('aria-pressed','false');
+   b.onclick=()=>{for(const t of recent.children)t.setAttribute('aria-pressed',String(t===b));info.textContent=(i===0?'Zuletzt · ':'')+description;};
+   recent.append(b);
+  });
+  recent.firstElementChild?.onclick();
+ }
+ for(const b of sides)b.onclick=()=>show(Number(b.dataset.side));
+ show(initial);
+}
 function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  const id=$('profileSelect')?.value||'',player=getProfiles().find(p=>p.id===id),stats=ccPlayerSummary(id),avatar=ccAvatarInfo(player?.avatar);
  const count=getProfiles().length;
@@ -10293,6 +10364,7 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  const start=tiers[idx],max=next||highest,progress=next?Math.max(0,Math.min(1,(highest-start)/(next-start))):1;
  $('ccPlayerProgressText').textContent=player?(next?highest.toLocaleString('de-DE')+' / '+next.toLocaleString('de-DE')+' Elo':'Diamant'):'1.000 Start-Elo';
  $('ccPlayerProgressFill').style.width=(player?progress*100:0).toFixed(1)+'%';
+ ccRenderForm(player?.id);
  ccPersonalRender(id,stats);
  $('ccChangeAvatar').disabled=!player;
  $('ccDeleteCurrentProfile').disabled=!player;
