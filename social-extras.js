@@ -4,7 +4,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retur
 let data=read();const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const id=()=>{if(!data.id){data.id='CC-'+(crypto.randomUUID?crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase():Math.random().toString(36).slice(2,12).toUpperCase());save()}return data.id};
 const css=document.createElement('style');css.textContent=`
-#ccSocialOpen{position:fixed;right:15px;bottom:15px;z-index:1100;border:1px solid #ffffff55;background:#202c52;color:white;border-radius:20px;padding:12px 17px;font-weight:800;box-shadow:0 6px 22px #0008}
+#ccSocialOpen{min-width:0}
 #ccSocialPanel{position:fixed;inset:0;z-index:1200;background:#050914e8;overflow:auto;padding:20px;color:#f5f7ff;font:16px system-ui}
 #ccSocialPanel[hidden]{display:none}#ccSocialPanel .ccWrap{max-width:780px;margin:20px auto;background:#151c33;border:1px solid #ffffff33;border-radius:22px;padding:20px}
 #ccSocialPanel button,#ccSocialPanel input,#ccSocialPanel select{font:inherit;border-radius:10px;padding:10px;border:1px solid #ffffff44}
@@ -33,3 +33,4 @@ $('#ccSocialStart').onclick=()=>{const names=[...(data.friends||[])].slice(0,7);
 $('#ccSocialAdvance').onclick=()=>{const rounds=data.rounds||[];if(!rounds.length){$('#ccSocialMessage').textContent='Erstelle zuerst ein Turnier.';return}const last=rounds[rounds.length-1];if(last.length===1)return;const next=[];for(let i=0;i<last.length;i+=2)next.push(last[i+Math.floor(Math.random()*2)]);rounds.push(next);save();render()};
 render();
 })();
+;(()=>{const b=document.getElementById("ccSocialOpen"),grid=document.querySelector('#menuHome .cc-quick-actions');if(!b)return;if(!grid){b.hidden=true;return;}b.classList.add('cc-quick-action','cc-extra-home-tile');const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent="♛";const title=document.createElement('strong');title.textContent="Spieler-Hub";const sub=document.createElement('small');sub.textContent="Freunde & Turniere";b.replaceChildren(icon,title,sub);grid.insertBefore(b,grid.querySelector('.cc-extra-home-tile'));})();
