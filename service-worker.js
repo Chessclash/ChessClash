@@ -1,8 +1,8 @@
 /* Chess Clash PWA - cache the local game shell, never intercept live PeerJS/Firebase traffic. */
-const VERSION='chess-clash-shell-v72-future-20261220';
+const VERSION='chess-clash-shell-v73-play-options-20261220';
 // The Firebase configuration changes independently of app releases. Never cache it:
 // a stale null config otherwise disables online features after the owner sets Firebase up.
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./training-extras.js','./mastery-tools.js','./advanced-review.js','./match-extras.js?v=67','./TwemojiCountryFlags.woff2','./language-ui.js?v=62','./icon-192.png','./icon-512.png','./social-extras.js?v=1','./player-studio.js?v=1','./arena-3d.js?v=1','./experience-2.js?v=1','./championship.js?v=71'];
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./menu-ui.css','./menu-ui.js','./training-extras.js','./mastery-tools.js','./advanced-review.js','./match-extras.js?v=67','./TwemojiCountryFlags.woff2','./language-ui.js?v=62','./icon-192.png','./icon-512.png','./social-extras.js?v=1','./player-studio.js?v=1','./arena-3d.js?v=1','./experience-2.js?v=1','./championship.js?v=71','./play-options.js?v=73'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(APP_FILES.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
