@@ -30,3 +30,5 @@ function weather(){const layer=$('ccWeatherLayer');layer.querySelectorAll('.ccWe
 $('ccExpWeather').value=data.weather;$('ccExpWeather').onchange=e=>{data.weather=e.target.value;save();weather()};missions();comments();weather();window.ChessClashExperience={open:()=>$('ccExpPanel').classList.add('open'),refreshSpectator:mirror};
 })();
 ;(()=>{const b=document.getElementById("ccExpOpen"),grid=document.querySelector('#menuHome .cc-quick-actions');if(!b)return;if(!grid){b.hidden=true;return;}b.classList.add('cc-quick-action','cc-extra-home-tile');const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent="🧠";const title=document.createElement('strong');title.textContent="Trainer & Live";const sub=document.createElement('small');sub.textContent="Training & Zuschauer";b.replaceChildren(icon,title,sub);grid.insertBefore(b,grid.querySelector('.cc-extra-home-tile'));})();
+
+;(()=>{const script=document.createElement('script');script.src='./championship.js?v=71';document.head.append(script)})();
