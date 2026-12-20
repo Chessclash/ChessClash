@@ -8,7 +8,7 @@ const titles=[['Taktik-König',3],['Blitz-Legende',7],['Brilliant Master',12]];
 const frames=[['standard',1],['silver',3],['gold',7],['royal',12]];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}};
 const style=document.createElement('style');style.textContent=`
-#ccStudioOpen{position:fixed;right:14px;bottom:76px;z-index:1100;border:1px solid #a3ff61;border-radius:22px;background:#15233d;color:#fff;padding:11px 15px;box-shadow:0 6px 25px #0009;font-weight:800}
+#ccStudioOpen{min-width:0}
 #ccStudio{position:fixed;inset:0;z-index:1200;background:#050914d9;display:none;place-items:center;padding:15px}
 #ccStudio[aria-hidden="false"]{display:grid}
 #ccStudioPanel{width:min(720px,100%);max-height:90vh;overflow:auto;background:#111b34;color:#fff;border:1px solid #53688a;border-radius:20px;padding:20px;box-shadow:0 25px 90px #000a}
@@ -84,3 +84,4 @@ $('ccStudioAnalyze').onclick=()=>{
 window.ChessClashStudio={addXP,open,getLevel:level,applyPieces};
 render();
 })();
+;(()=>{const b=document.getElementById("ccStudioOpen"),grid=document.querySelector('#menuHome .cc-quick-actions');if(!b)return;if(!grid){b.hidden=true;return;}b.classList.add('cc-quick-action','cc-extra-home-tile');const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent="♛";const title=document.createElement('strong');title.textContent="Spieler-Studio";const sub=document.createElement('small');sub.textContent="Profil & Spielstil";b.replaceChildren(icon,title,sub);grid.insertBefore(b,grid.querySelector('.cc-extra-home-tile'));})();
