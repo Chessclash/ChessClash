@@ -10471,9 +10471,9 @@ function rcInit(){
  }
  invite.onclick=()=>connect(true);join.onclick=()=>connect(false);
  const active=()=>getProfiles().find(p=>p.id===$('profileSelect').value);
- const open=(panel,name)=>{
+ const open=(sectionId,name)=>{
   panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
-  for(const id of ['rcForm','rcCrop','rcView'])$(id).hidden=id!==panel;
+  for(const id of ['rcForm','rcCrop','rcView'])$(id).hidden=id!==sectionId;
   if(!d.open)d.showModal();d.scrollTop=0;
  };
  $('rcClose').onclick=()=>d.close();
