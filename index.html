@@ -2276,6 +2276,18 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 #rcDialog #rcUrl{font-size:12px}
 .cc-profile-hero .cc-player-number-grid{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
 @media(max-width:500px){#rcDialog{padding:0 12px 14px}#rcFields{grid-template-columns:1fr}.cc-profile-hero .cc-player-number-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#rcTools .btn{flex:1 1 auto}}
+</style><style>
+#rcVideo,#rcCoverPreview,#rcGroupCode{display:block;max-width:100%;margin:12px auto;border-radius:14px}
+#rcVideo{width:100%;max-height:48dvh;background:#061b32}
+#rcCoverPreview{width:100%;height:140px;object-fit:cover}
+#rcGroupCode{width:min(340px,100%);height:auto;image-rendering:pixelated;border-radius:0}
+#rcDialog #rcFriend{width:100%;white-space:normal;overflow-wrap:anywhere}
+#rcNation,#rcNation option{font-family:ClashFlags,system-ui!important}
+#rcDialog [hidden]{display:none!important}
+.cc-cup-room-top .cc-cup-join-controls{display:flex;flex-wrap:wrap}
+.cc-cup-room-top .cc-cup-join-controls button{flex:1 1 124px;white-space:normal}
+#rcDialog #rcGroupLink{font-size:12px}
+.cc-profile-head-actions{flex-wrap:wrap}
 </style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
@@ -2546,13 +2558,13 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
  <section class="cc-new-card"><div class="cc-feature-actions"><input id="ccCollectionName" maxlength="32" placeholder="Neue Sammlung, z. B. Beste Siege" aria-label="Sammlungsname"><button id="ccCollectionCreate" class="btn primary" type="button">＋ Sammlung erstellen</button></div><p class="cc-feature-note">Die Sammlungen werden pro lokalem Spielerprofil gespeichert.</p><div id="ccCollectionGroups" class="cc-feature-list"></div></section>
 </section>
   <section id="menuProfiles" data-menu-panel="profiles" class="menu-content cc-profile-page" aria-labelledby="menuProfilesTitle" hidden>
-    <div class="cc-profile-page-head"><div><small>CHESS CLASH · PLAYER HUB</small><h2 id="menuProfilesTitle" tabindex="-1">👑 Deine Spielerprofile</h2><p>Einmal erstellen, danach direkt auswählen. Dein Profil, deine Elo und deine Ergebnisse bleiben auf diesem Browser gespeichert.</p></div><div class="cc-profile-head-actions"><button class="btn cc-back-home" type="button" data-menu-link="home">← Zurück zum Hauptmenü</button><button class="btn primary" type="button" id="ccNewProfileToggle">＋ Neues Profil</button></div></div>
+    <div class="cc-profile-page-head"><div><small>CHESS CLASH · PLAYER HUB</small><h2 id="menuProfilesTitle" tabindex="-1">👑 Deine Spielerprofile</h2><p>Einmal erstellen, danach direkt auswählen. Dein Profil, deine Elo und deine Ergebnisse bleiben auf diesem Browser gespeichert.</p></div><div class="cc-profile-head-actions"><button class="btn cyan" type="button" data-rc-scan>▣ QR-Code scannen</button><button class="btn cc-back-home" type="button" data-menu-link="home">← Zurück zum Hauptmenü</button><button class="btn primary" type="button" id="ccNewProfileToggle">＋ Neues Profil</button></div></div>
     <section class="cc-profile-hero" aria-label="Aktive Spielerkarte">
       <div class="cc-player-card-top"><span>♛ ROYAL PLAYER CARD</span><span id="ccPlayerMember">DEIN SPIELERPROFIL</span></div>
       <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" aria-haspopup="dialog" aria-controls="ccAvatarEditor" aria-expanded="false" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
  <div id="rcTools" hidden>
 <div id="rcByline"><b id="rcRank"></b><span id="rcStatus"></span></div><p id="rcBio"></p>
-<div class="rcRow"><button class="btn" type="button" id="rcEdit">✎ Karte gestalten</button><button class="btn" id="rc3d" type="button">◇ 3D-Ansicht</button><button class="btn" id="rcShare" type="button">▦ QR-Code teilen</button></div><div role="status" id="rcSaved"></div>
+<div class="rcRow"><button class="btn" type="button" id="rcEdit">✎ Karte gestalten</button><button class="btn" id="rc3d" type="button">◇ 3D-Ansicht</button><button class="btn" id="rcShare" type="button">▦ QR-Code teilen</button><button type="button" class="btn" id="rcPng">↓ Karte als PNG</button></div><div role="status" id="rcSaved"></div>
 </div>
 <dialog aria-labelledby="ccAvatarTitle" id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3 id="ccAvatarTitle">🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="rcUpload"><label for="rcFile" class="btn" tabindex="0" role="button">＋ Eigenes Foto</label><input id="rcFile" hidden type="file" accept="image/png,image/jpeg,image/webp"><span> JPG, PNG oder WebP · bis 12 MB</span></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip" id="ccAvatarFeedback" role="status">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></dialog>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div><div><strong id="rcBest"></strong><small>Elo-Rekord</small></div><div><strong id="rcWins"></strong><small>Siege</small></div></div>
@@ -2644,7 +2656,7 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
       <div class="cc-inline"><label><input id="ccFriendTypeLocal" type="radio" name="ccFriendType" value="local" checked> Profil auf diesem Gerät</label><label><input id="ccFriendTypeRemote" type="radio" name="ccFriendType" value="online"> Online-Name</label></div>
       <div id="ccLocalFriendForm"><label for="ccFriendProfile">Profil auswählen</label><select id="ccFriendProfile"></select></div>
       <div id="ccOnlineFriendForm" class="hidden"><label for="ccFriendName">Online-Spielername</label><input id="ccFriendName" type="text" placeholder="Name deines Freundes" maxlength="24"></div>
-      <button id="ccAddFriend" class="btn primary" type="button">＋ Zur Freundesliste</button>
+      <button id="ccAddFriend" class="btn primary" type="button">＋ Zur Freundesliste</button><button class="btn cyan" type="button" data-rc-scan>▣ QR-Code scannen</button>
       <p id="ccFriendStatus" class="cc-mini-note" role="status" aria-live="polite"></p>
     </section>
     <section class="cc-feature-card"><h3>💌 Meine Freundesliste</h3><div id="ccFriendsList" class="cc-friend-list"></div></section>
@@ -2695,11 +2707,11 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
        <div><label for="ccCupSize">Plätze</label><select id="ccCupSize"><option value="4">4 Spieler</option><option value="8">8 Spieler</option><option value="16">16 Spieler</option></select></div>
        <div><label for="ccCupTime">Spielzeit je Spieler</label><select id="ccCupTime"><option value="600">10 Minuten</option><option value="300">5 Minuten</option><option value="180">3 Minuten</option><option value="60">1 Minute</option><option value="0">Ohne Uhr</option></select></div><div><label for="ccCupVariant">Spielregeln</label><select id="ccCupVariant"><option value="classic">Klassisch</option><option value="atomic">Atomschach</option><option value="dice">Würfelschach</option><option value="swap">Figurentausch</option></select></div><div><label for="ccCupSeed">Paarungen</label><select id="ccCupSeed"><option value="random">Zufällige Auslosung</option><option value="join">Reihenfolge der Anmeldung</option></select></div><p class="cc-mini-note">Privat per Code · K.-o.-System · Remis wird wiederholt.</p>
      </div>
-     <button id="ccCupHostButton" class="btn primary" type="button">🏆 Online-Turnier erstellen</button>
+     <button id="ccCupHostButton" class="btn primary" type="button">🏆 Online-Turnier erstellen</button><button class="btn cyan" type="button" data-rc-scan>▣ QR-Code scannen</button>
      <div class="cc-cup-join cc-inline"><label for="ccCupJoinCode">Oder einem Turnier beitreten</label><div class="cc-cup-join-controls"><input id="ccCupJoinCode" maxlength="10" placeholder="Turniercode" autocomplete="off" autocapitalize="characters"><button id="ccCupJoinButton" type="button" class="btn cyan">🔗 Beitreten</button></div></div>
      <p id="ccCupStatus" class="cc-mini-note" role="status" aria-live="polite">Noch kein Online-Turnier verbunden.</p>
      <div id="ccCupLobby" class="cc-cup-lobby hidden">
-       <div class="cc-cup-room-top"><div><small>DEIN TURNIERCODE</small><strong id="ccCupCode">—</strong></div><div class="cc-cup-join-controls"><button class="btn" id="ccCupCopyCode" type="button">📋 Code kopieren</button><button class="btn cyan" id="ccCupCopyLink" type="button">💌 Link kopieren</button></div></div>
+       <div class="cc-cup-room-top"><div><small>DEIN TURNIERCODE</small><strong id="ccCupCode">—</strong></div><div class="cc-cup-join-controls"><button class="btn" id="ccCupCopyCode" type="button">📋 Code kopieren</button><button class="btn cyan" id="ccCupCopyLink" type="button">💌 Link kopieren</button><button type="button" class="btn primary" id="rcCupQR">▦ Gruppen-QR-Code</button></div></div>
        <p id="ccCupRosterStatus" class="cc-mini-note"></p><p id="ccCupRuleSummary" class="cc-mini-note"></p>
        <div id="ccCupRoster" class="cc-cup-roster"></div>
        <div class="cc-cup-join-controls"><button class="btn primary" id="ccCupStartButton" type="button">⚔️ Turnier starten</button><button class="btn" id="ccCupLeaveButton" type="button">← Turnierraum verlassen</button></div>
@@ -10349,9 +10361,65 @@ function showMenuPage(page,moveFocus=false){
   target?.focus({preventScroll:true});
  }
 }
+function rcShowCup(code){
+ showMenuPage('tournaments',false);
+ if(ccCupPeer){ccCupMessage('Du bist schon in einer Turnierlobby.');return;}
+ $('ccCupJoinCode').value=code.toUpperCase();
+ if(!$('ccCupNick').value&&localId())$('ccCupNick').value=profileName(localId());
+ ccCupMessage('Einladung erkannt. Prüfe deinen Namen und klicke auf „Beitreten“.');
+ requestAnimationFrame(()=>$('ccCupJoinButton').scrollIntoView({block:'center'}));
+}
+function rcDrawQR(url,canvas){
+ const matrix=ccCardQr(url),size=7;
+ canvas.width=canvas.height=(matrix.length+8)*size;
+ const c=canvas.getContext('2d');c.fillStyle='white';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#061331';
+ matrix.forEach((row,y)=>row.forEach((cell,x)=>{if(cell)c.fillRect((x+4)*size,(y+4)*size,size,size);}));
+}
+function rcFlag(code){
+ return typeof code==='string'&&/^[A-Z]{2}$/.test(code)?String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0))):'';
+}
+function rcAddFlag(el,c){
+ if(!rcFlag(c))return;
+ const flag=rcNode('span',' '+rcFlag(c),'cc-national');flag.title=new Intl.DisplayNames(['de'],{type:'region'}).of(c)||c;el.append(flag);
+}
+function rcBackdrop(el,img){
+ if(img){el.style.backgroundImage='linear-gradient(125deg,#061531aa,#061531cf),url("'+img+'")';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+ else if(el.id==='rcFace'){el.style.removeProperty('background-image');el.style.removeProperty('background-position');el.style.removeProperty('background-size');}
+}
+async function rcExport(p,data){
+ const [name,avatar,title,status,bio,stats]=data,t=rcTitles()[title],canvas=document.createElement('canvas'),c=canvas.getContext('2d');
+ await document.fonts.ready;
+ function lines(str,width){
+  const out=[];let line='';for(const ch of str){if(ch==='\n'||c.measureText(line+ch).width>width){out.push(line);line='';}if(ch!=='\n')line+=ch;}
+  if(line)out.push(line);return out;
+ }
+ c.font='500 33px system-ui';const text=[...lines(status,950),...lines(bio,950)];
+ const shown=stats.map((v,i)=>[v,i]).filter(([v])=>v!==null);
+ canvas.width=1080;canvas.height=600+text.length*48+Math.ceil(shown.length/2)*126;
+ const h=canvas.height;
+ function box(x,y,w,h,r,color){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill();}
+ async function cover(src,x,y,w,h){
+  const img=new Image();img.src=src;await img.decode();let ratio=Math.max(w/img.width,h/img.height);
+  c.save();c.beginPath();c.roundRect(x,y,w,h,26);c.clip();c.drawImage(img,x+(w-img.width*ratio)/2,y+(h-img.height*ratio)/2,img.width*ratio,img.height*ratio);c.restore();
+ }
+ const g=c.createLinearGradient(0,0,1080,h);g.addColorStop(0,'#21588c');g.addColorStop(1,'#0e1333');box(0,0,1080,h,32,g);
+ if(p.cover){await cover(p.cover,0,0,1080,h);box(0,0,1080,h,26,'#091830b0');}
+ c.strokeStyle=t[2];c.lineWidth=6;c.beginPath();c.roundRect(10,10,1060,h-20,28);c.stroke();
+ function write(str,y,sz,color='#fff',weight=750,max=955){c.fillStyle=color;c.textAlign='center';c.font=weight+' '+sz+'px system-ui, ClashFlags, "Noto Color Emoji"';c.fillText(str,540,y,max);}
+ write('♛   C H E S S   C L A S H',82,32,'#ffde90');box(436,117,208,208,31,t[2]);box(442,123,196,196,26,'#102446');
+ if(p.photo)await cover(p.photo,442,123,196,196);else write(ccAvatarInfo(avatar).icon,262,118);
+ write(name+(rcFlag(p.country)?' '+rcFlag(p.country):''),405,61);
+ write(t[0]+'  ·  '+t[1],466,35,t[2]);
+ text.forEach((l,i)=>write(l,530+i*48,33,'#f1f8ff',500));
+ shown.forEach(([val,i],j)=>{
+  const y=520+text.length*48+Math.floor(j/2)*126,x=j%2?551:55;
+  box(x,y,474,110,19,'#06162bd9');c.save();c.translate(x+237-540,0);write(String(val)+(i===1?' %':''),y+49,37,'white',750,439);write(rcLabels()[i],y+87,25,'#a4d5fb',600);c.restore();
+ });
+ const a=document.createElement('a');a.download='Chess-Clash-Spielerkarte.png';a.href=canvas.toDataURL('image/png');a.click();
+}
 function rcClean(row){
  const str=(s,n)=>typeof s==='string'?s.slice(0,n).trim():'';
- return {status:str(row.status,50),bio:str(row.bio,160),badge:str(row.badge,30),fields:Array.isArray(row.fields)?row.fields.filter(x=>Number.isInteger(x)&&x>=0&&x<8).slice(0,8):[0,1,2,3,4,6,7],
+ return {country:rcFlag(row.country)?row.country:'',cover:typeof row.cover==='string'&&row.cover.length<=460000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(row.cover)?row.cover:'',status:str(row.status,50),bio:str(row.bio,160),badge:str(row.badge,30),fields:Array.isArray(row.fields)?row.fields.filter(x=>Number.isInteger(x)&&x>=0&&x<8).slice(0,8):[0,1,2,3,4,6,7],
  photo:typeof row.photo==='string'&&row.photo.length<150000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(row.photo)?row.photo:''};
 }
 function rcLabels(){return ['Blitz-Elo','Siegquote','Partien','Standard-Elo','Elo-Rekord','Siege','Ligafortschritt','Meine Form'];}
@@ -10471,13 +10539,141 @@ function rcInit(){
  }
  invite.onclick=()=>connect(true);join.onclick=()=>connect(false);
  const active=()=>getProfiles().find(p=>p.id===$('profileSelect').value);
+ const video=$('rcVideo'),scanNote=$('rcScanNote'),friend=$('rcFriend');
+ let stream=null,revision=0,scanTimer=0,reader=null,loader=null;
+ function stopCamera(){
+  revision++;clearTimeout(scanTimer);stream?.getTracks().forEach(t=>t.stop());stream=null;
+  video.srcObject=null;video.hidden=true;$('rcCamera').disabled=false;
+ }
+ window.addEventListener('pagehide',stopCamera);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream){stopCamera();scanNote.textContent='Kamera pausiert. Zum Fortsetzen Kamera starten.';}});
+ async function decoder(){
+  if(reader)return reader;
+  if(window.BarcodeDetector){
+   try{const native=new BarcodeDetector({formats:['qr_code']});if((await BarcodeDetector.getSupportedFormats()).includes('qr_code'))return reader=async input=>(await native.detect(input))[0]?.rawValue;}catch{}
+  }
+  if(!window.jsQR){
+   if(!loader)loader=new Promise((resolve,reject)=>{
+    const el=document.createElement('script');el.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+    el.onload=()=>window.jsQR?resolve():reject(Error());el.onerror=()=>reject(Error());document.head.append(el);
+   }).catch(e=>{loader=null;throw e;});
+   await loader;
+  }
+  const cvs=document.createElement('canvas'),ctx=cvs.getContext('2d',{willReadFrequently:true});
+  return reader=async input=>{
+   const w=input.videoWidth||input.width,h=input.videoHeight||input.height,k=Math.min(1,1100/Math.max(w,h));
+   cvs.width=Math.max(1,Math.round(w*k));cvs.height=Math.max(1,Math.round(h*k));
+   ctx.drawImage(input,0,0,cvs.width,cvs.height);
+   const img=ctx.getImageData(0,0,cvs.width,cvs.height);
+   return window.jsQR(img.data,img.width,img.height)?.data;
+  };
+ }
+ function accept(text){
+  let u;try{u=new URL(text);}catch{}
+  if(u&&u.origin===location.origin&&u.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'')===location.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'')){
+   if(/^#cc-card=[A-Za-z0-9_-]{1,2200}$/.test(u.hash)){stopCamera();read(u.hash);return;}
+   const cup=u.searchParams.get('cup');
+   if(cup&&/^[A-Z0-9]{6,10}$/i.test(cup)){
+    stopCamera();d.close();rcShowCup(cup);return;
+   }
+   const code=u.searchParams.get('room');
+   if(code&&/^[A-Z0-9]{6,10}$/i.test(code)&&!onlinePeer&&!onlineConnecting){
+    stopCamera();d.close();selectOpponent('online');showMenuPage('play',false);$('onlineJoinCode').value=code.toUpperCase();$('onlineJoinBtn').scrollIntoView({block:'center'});return;
+   }
+  }
+  scanNote.textContent='Kein passender Chess-Clash-Code. Bitte Spielerkarte, Duell oder Turnier scannen.';
+ }
+ async function startCamera(){
+  stopCamera();const rev=revision;
+  if(!navigator.mediaDevices?.getUserMedia){scanNote.textContent='Keine Kamera verfügbar. Wähle ein QR-Bild aus.';return;}
+  $('rcCamera').disabled=true;scanNote.textContent='Kamerazugriff erlauben und den ganzen QR-Code ins Bild halten.';
+  try{
+   const camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false});
+   if(rev!==revision||!d.open||document.hidden){camera.getTracks().forEach(t=>t.stop());return;}
+   stream=camera;video.srcObject=stream;video.hidden=false;await video.play();
+   const detect=await decoder();
+   async function tick(){
+    if(rev!==revision)return;
+    try{if(video.readyState>=2){const raw=await detect(video);if(rev===revision&&raw)accept(raw);}}
+    catch{if(rev===revision)scanNote.textContent='Bild nicht lesbar. Versuche ein QR-Bild.';}
+    if(rev===revision)scanTimer=setTimeout(tick,220);
+   }
+   tick();
+  }catch(e){if(rev===revision){stopCamera();scanNote.textContent=e.name==='NotAllowedError'?'Kamera nicht freigegeben. Du kannst ein Bild auswählen.':'Kamera oder QR-Leser nicht verfügbar. Prüfe Verbindung und Kamerazugriff.';}}
+ }
+ $('rcCamera').onclick=startCamera;
+ document.querySelectorAll('[data-rc-scan]').forEach(btn=>btn.onclick=()=>{open('rcScan','QR-Code scannen');startCamera();});
+ $('rcPick').onclick=()=>{stopCamera();$('rcScanFile').click();};
+ $('rcScanFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  stopCamera();const rev=revision;let img;scanNote.textContent='Lese QR-Code …';
+  try{
+   if(file.size>15*1024*1024)throw Error();
+   img=await createImageBitmap(file);const detect=await decoder(),raw=await detect(img);
+   if(rev!==revision)return;
+   if(raw)accept(raw);else scanNote.textContent='Kein QR-Code erkannt. Wähle ein schärferes Bild mit vollständigem Code.';
+  }catch{if(rev===revision)scanNote.textContent='QR-Bild konnte nicht gelesen werden. Prüfe Bild und Internetverbindung.';}
+  finally{img?.close?.();}
+ };
+ function showFriend(name){
+  const n=name.trim().replace(/\s+/g,' ');friend.hidden=false;friend.disabled=false;
+  friend.textContent='＋ '+n+' als Freund hinzufügen';
+  friend.onclick=()=>{
+   const owner=ccFriendOwnerId();
+   if(!owner){msg.textContent='Erstelle zuerst ein eigenes Spielerprofil.';return;}
+   const lower=s=>s.toLocaleLowerCase('de');
+   if(n.length<2||n.length>24||/[<>]/.test(n)||lower(n)===lower(profileName(owner))){msg.textContent='Bitte scanne die Karte eines anderen Spielers mit einem gültigen Namen.';return;}
+   const all=ccFriendList(),list=Array.isArray(all[owner])?all[owner]:[];
+   if(list.some(f=>lower(String(f.name))===lower(n))){msg.textContent=n+' ist bereits in deiner Freundesliste.';return;}
+   all[owner]=[...list,{type:'online',id:null,name:n,addedAt:Date.now()}];
+   if(!ccWrite(CC_FRIEND_STORAGE,all)){msg.textContent='Speichern nicht möglich.';return;}
+   ccRenderFriends();friend.disabled=true;friend.textContent='✓ '+n+' hinzugefügt';msg.textContent='In deiner Freundesliste gespeichert.';
+  };
+ }
+ $('rcCupQR').onclick=()=>{
+  if(!ccCupLive||ccCupLive.started||ccCupLive.members.length>=ccCupLive.size){ccCupMessage('Die Lobby ist voll oder das Turnier läuft schon.');return;}
+  const url=ccCupShareLink();if(!url)return;
+  open('rcGroup','Turnier teilen');
+  $('rcGroupName').textContent=ccCupLive.name+' · '+ccCupLive.code;
+  $('rcGroupLink').value=url;rcDrawQR(url,$('rcGroupCode'));$('rcGroupSave').href=$('rcGroupCode').toDataURL();
+ };
+ $('rcGroupCopy').onclick=()=>ccCupCopy($('rcGroupLink').value,'Turnierlink');
+
+ let cover='',coverTick=0;
+ function previewCover(){
+  $('rcCoverPreview').hidden=!cover;$('rcClearCover').hidden=!cover;
+  if(cover)$('rcCoverPreview').src=cover;else $('rcCoverPreview').removeAttribute('src');
+ }
+ $('rcClearCover').onclick=()=>{coverTick++;cover='';previewCover();$('rcForm').querySelector('[type=submit]').disabled=false;};
+ $('rcCover').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const token=++coverTick,btn=$('rcForm').querySelector('[type=submit]');btn.disabled=true;msg.textContent='';
+  try{
+   if(file.size>12582912||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
+   const img=await createImageBitmap(file),c=document.createElement('canvas');c.width=960;c.height=960;
+   const side=Math.min(img.width,img.height);
+   c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,960,960);img.close();
+   if(token!==coverTick)return;
+   let src=c.toDataURL('image/jpeg',.78);
+   if(src.length>460000)src=c.toDataURL('image/jpeg',.48);
+   if(src.length>460000)throw Error();
+   cover=src;previewCover();
+  }catch{msg.textContent='Bitte ein kleineres JPG, PNG oder WebP bis 12 MB wählen.';}
+  finally{if(token===coverTick)btn.disabled=false;}
+ };
+ for(const opt of $('ccRoomLand').options)if(opt.value)$('rcNation').add(new Option(rcFlag(opt.value)+' '+opt.text,opt.value));
+ $('rcPng').onclick=async()=>{
+  const p=active();if(!p)return;
+  try{await rcExport(p,snapshot(p,true));$('rcSaved').textContent='PNG erstellt';}catch{$('rcSaved').textContent='PNG konnte nicht erstellt werden.';}
+ };
+
  const open=(sectionId,name)=>{
-  panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
-  for(const id of ['rcForm','rcCrop','rcView'])$(id).hidden=id!==sectionId;
+  stopCamera();friend.hidden=true;panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
+  for(const id of ['rcForm','rcCrop','rcView','rcGroup','rcScan'])$(id).hidden=id!==sectionId;
   if(!d.open)d.showModal();d.scrollTop=0;
  };
  $('rcClose').onclick=()=>d.close();
- d.onclose=()=>{resetDuel();source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
+ d.onclose=()=>{stopCamera();coverTick++;resetDuel();source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();d.close();}});
  async function commit(change,btn){
   const p=active();if(!p||p.id!==owner)return;
@@ -10504,13 +10700,14 @@ function rcInit(){
   $('rcBadge').value=p.badge===rcTitles()[info.title][0]?p.badge:'';
   $('rcFields').replaceChildren();
   rcLabels().forEach((name,i)=>{const label=rcNode('label',''),input=document.createElement('input');input.type='checkbox';input.value=i;input.checked=p.fields.includes(i);label.append(input,' '+name);$('rcFields').append(label);});
+  cover=p.cover||'';previewCover();$('rcNation').value=p.country||'';$('rcForm').querySelector('[type=submit]').disabled=false;
   open('rcForm','Karte gestalten');
  };
  $('rcForm').onsubmit=e=>{
   e.preventDefault();const name=$('rcName').value.trim().replace(/\s+/g,' ');
   if(name.length<2||name.length>24){msg.textContent='Bitte 2 bis 24 Zeichen eingeben.';return;}
   if(getProfiles().some(p=>p.id!==owner&&p.name.toLocaleLowerCase('de')===name.toLocaleLowerCase('de'))){msg.textContent='Dieser Name ist schon vergeben.';return;}
-  commit({name,status:$('rcLine').value.trim(),bio:$('rcAbout').value.trim(),badge:$('rcBadge').value,fields:Array.from($('rcFields').querySelectorAll('input:checked'),el=>+el.value)},e.currentTarget.querySelector('button'));
+  commit({name,cover,country:$('rcNation').value,status:$('rcLine').value.trim(),bio:$('rcAbout').value.trim(),badge:$('rcBadge').value,fields:Array.from($('rcFields').querySelectorAll('input:checked'),el=>+el.value)},e.currentTarget.querySelector('[type=submit]'));
  };
  const canvas=$('rcImage'),ctx=canvas.getContext('2d');
  function draw(){
@@ -10553,10 +10750,11 @@ function rcInit(){
  drag(face,(x,y)=>turn(x*.42,-y*.42));
  face.onkeydown=e=>{const step={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];if(step){e.preventDefault();e.stopPropagation();turn(...step);}};
  $('rcReset').onclick=()=>turn(-yaw,-pitch);
- function paint([name,avatar,title,status,bio,stats],photo){
+ function paint([name,avatar,title,status,bio,stats,code,country],photo,cover){
+  rcBackdrop(face,cover);
   const t=rcTitles()[title]||rcTitles()[0],ico=rcNode('div',ccAvatarInfo(avatar).icon,'rcIcon');
   if(photo)rcPhoto(ico,{photo});
-  face.replaceChildren(rcNode('small','♛  CHESS CLASH'),ico,rcNode('h3',name));
+  face.replaceChildren(rcNode('small','♛  CHESS CLASH'),ico,rcNode('h3',name));rcAddFlag(face.querySelector('h3'),country);
   const tag=rcNode('b',t[0]+' · '+t[1]);tag.style.color=t[2];face.append(tag);face.style.setProperty('--rank',t[2]);
   for(const line of [status,bio])if(line)face.append(rcNode('p',line));
   const nums=rcNode('div','','rcNums');
@@ -10573,7 +10771,7 @@ function rcInit(){
  }
  function share(){
   if(!view)return;
-  const data=snapshot(view,$('rcInclude').checked);if(room)data.push(room);paint(data);
+  const data=snapshot(view,$('rcInclude').checked);if(room||view.country)data.push(room);if(view.country)data.push(view.country);paint(data);
   const bytes=new TextEncoder().encode(JSON.stringify(data));
   const url=location.origin+location.pathname+'#cc-card='+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   $('rcUrl').value=url;
@@ -10589,18 +10787,18 @@ function rcInit(){
   view=active();if(!view)return;
   $('rcRotate').hidden=qr;$('rcSend').hidden=!qr;$('rcInclude').checked=false;
   open('rcView',qr?'QR-Code teilen':'3D-Spielerkarte');
-  if(qr){panel.hidden=false;invite.hidden=false;join.hidden=true;note.textContent=hint;share();}else{paint(snapshot(view,true),view.photo);face.focus({preventScroll:true});}
+  if(qr){panel.hidden=false;invite.hidden=false;join.hidden=true;note.textContent=hint;share();}else{paint([...snapshot(view,true),'',view.country],view.photo,view.cover);face.focus({preventScroll:true});}
  }
  $('rcShare').onclick=()=>preview(true);$('rc3d').onclick=()=>preview(false);
- function read(){
-  if(!location.hash.startsWith('#cc-card=')||duel)return;
+ function read(hash=location.hash){
+  if(!hash.startsWith('#cc-card=')||duel)return;
   try{
-   const token=location.hash.slice(9);
+   const token=hash.slice(9);
    if(token.length>2200||!/^[a-zA-Z0-9_-]+$/.test(token))throw Error();
    const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
-   if(!Array.isArray(data)||![6,7].includes(data.length)||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
+   if(!Array.isArray(data)||![6,7,8].includes(data.length)||![0,1,3,4].every(i=>typeof data[i]==='string'&&data[i].length<=160)||!Number.isInteger(data[2])||!Array.isArray(data[5]))throw Error();
    $('rcRotate').hidden=false;$('rcSend').hidden=true;
-   open('rcView','Geteilte Spielerkarte');paint(data);msg.textContent='Geteilte Momentaufnahme · Angaben des Spielers';
+   open('rcView','Geteilte Spielerkarte');paint(data);showFriend(data[0]);msg.textContent='Geteilte Momentaufnahme · Angaben des Spielers';
    if(typeof data[6]==='string'&&/^[A-Z0-9]{6,10}$/.test(data[6])){
     target=data[6];panel.hidden=false;invite.hidden=true;join.hidden=false;
     $('rcTitle').textContent='Einladung zum Duell';
@@ -10608,7 +10806,7 @@ function rcInit(){
    }
   }catch{open('rcView','Spielerkarte');$('rcRotate').hidden=$('rcSend').hidden=true;face.replaceChildren();msg.textContent='Dieser Kartenlink ist ungültig.';}
  }
- window.addEventListener('hashchange',read);read();
+ window.addEventListener('hashchange',()=>read());read();
 }
 
 /* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase.
@@ -11938,7 +12136,7 @@ function ccPersonalRender(id,stats){
  for(const [key,field] of [['banner','ccPersonalBanner'],['frame','ccPersonalFrame'],['background','ccPersonalBackground']]){
   const el=$(field);el.value=prefs[key]||'';el.onchange=()=>{prefs[key]=el.value;try{localStorage.setItem('cc-personal-style:'+id,JSON.stringify(prefs));}catch{}ccPersonalRender(id,stats);};
  }
- hero.style.background=backgrounds[prefs.background]||'';hero.style.borderColor=colors[prefs.frame]||'';top.style.color=colors[prefs.banner]||'';
+ hero.style.background=backgrounds[prefs.background]||'';hero.style.borderColor=colors[prefs.frame]||'';top.style.color=colors[prefs.banner]||'';rcBackdrop(hero,getProfiles().find(p=>p.id===id)?.cover);
  if(!id)return;
  const matches=getProfileMatches().filter(m=>m.whiteId===id||m.blackId===id);
  const level=1+Math.floor(stats.matches/5);$('ccPlayerMember').textContent='LEVEL '+level+' · '+stats.league;
@@ -12047,7 +12245,7 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  $('ccHomeAvatar').textContent=avatar.icon;$('ccHomeName').textContent=player?player.name:'Willkommen in der Arena';
  $('ccHomeLeague').textContent=player?stats.league+' · '+stats.blitz.toLocaleString('de-DE')+' Blitz-Elo':'Erstelle dein Profil einmal und spiele sofort los';
  $('ccHeaderAvatar').textContent=avatar.icon;$('ccHeaderName').textContent=player?.name||'Profil';
- rcRefresh(player,stats);
+ rcRefresh(player,stats);for(const field of ['ccHeaderName','ccPlayerName','ccHomeName'])rcAddFlag($(field),player?.country);
  $('ccNewProfileForm').hidden=count>0&&!ccNewProfileOpen;
  $('ccNewProfileToggle').textContent=count?'＋ Neues Profil':'＋ Erstes Profil';
  ccMakeAvatarGrid('ccNewAvatarChoices',ccSelectedAvatar,chosen=>{ccSelectedAvatar=chosen;ccRenderProfileHub();});
@@ -13876,6 +14074,7 @@ function ccCupRender(){
  const cup=ccCupLive,root=$('ccCupLobby');root.classList.toggle('hidden',!cup);
  $('ccCupHostButton').disabled=!!ccCupPeer;$('ccCupJoinButton').disabled=!!ccCupPeer;
  if(!cup)return;
+ $('rcCupQR').disabled=cup.started||cup.members.length>=cup.size;
  $('ccCupCode').textContent=cup.code;$('ccCupRuleSummary').textContent=(ONLINE_VARIANTS[cup.variant||'classic']||'Klassisch')+' · '+(cup.time?cup.time/60+' min':'ohne Uhr')+' · '+(cup.seed==='random'?'Zufallsauslosung':'Anmeldereihenfolge')+' · Remis: Wiederholung';
  $('ccCupRosterStatus').textContent=(cup.started?'⚔️ Turnier läuft · ':'⏳ Warteraum · ')+cup.members.length+' / '+cup.size+' Teilnehmer';
  const list=$('ccCupRoster');list.replaceChildren();
@@ -13968,8 +14167,7 @@ $('ccCupJoinCode').addEventListener('keydown',e=>{if(e.key==='Enter')ccCupOpen(f
 try{
  const cupCode=new URLSearchParams(location.search).get('cup');
  if(cupCode&&/^[A-Z0-9]{6,10}$/i.test(cupCode)){
-  $('ccCupJoinCode').value=cupCode.toUpperCase();showMenuPage('tournaments',false);
-  ccCupMessage('Einladung erkannt: Gib deinen Spielernamen ein und klicke auf „Beitreten“.');
+  rcShowCup(cupCode);
  }
 }catch{}
 ccCupRender();
@@ -16724,6 +16922,11 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <div class="rcRow rcHead"><h2 id="rcTitle">Spielerkarte</h2><button class="btn" id="rcClose" type="button" aria-label="Fenster schließen">✕</button></div>
 <form id="rcForm" hidden>
 <label>Spielername<input required minlength="2" maxlength="24" id="rcName"></label>
+<label>Nationalflagge<select id="rcNation"><option value="">Keine Flagge</option></select></label>
+<details><summary>Eigenes Hintergrundbild</summary>
+<label>JPG, PNG oder WebP bis 12 MB<input id="rcCover" type="file" accept="image/png,image/webp,image/jpeg"></label>
+<img id="rcCoverPreview" hidden alt="Ausschnitt des Hintergrundbildes"><button type="button" class="btn" id="rcClearCover" hidden>Bild entfernen</button>
+<small>Der mittlere Ausschnitt bleibt auf diesem Gerät und erscheint im PNG. Dein QR-Code enthält nur die gewählte Flagge und die freigegebenen Profilangaben.</small></details>
 <label>Status<input id="rcLine" maxlength="50" placeholder="Bereit für eine Blitzpartie"></label>
 <label>Steckbrief<textarea rows="2" maxlength="160" id="rcAbout" placeholder="Was spielst du am liebsten?"></textarea></label>
 <label>Titel und Seltenheit<select id="rcBadge"></select></label>
@@ -16739,7 +16942,13 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <label>Horizontal<input id="rcX" type="range" min="-100" max="100" value="0"></label>
 <label>Vertikal<input id="rcY" type="range" min="-100" max="100" value="0"></label>
 <button type="button" class="btn primary" id="rcUse">Ausschnitt übernehmen</button></section>
-<section id="rcView" hidden>
+<section id="rcScan" hidden>
+<video id="rcVideo" muted autoplay playsinline hidden></video><p id="rcScanNote" role="status"></p>
+<div class="rcRow"><button class="btn" id="rcCamera" type="button">Kamera starten</button><button class="btn cyan" type="button" id="rcPick">QR-Bild auswählen</button></div>
+<input type="file" id="rcScanFile" accept="image/*" hidden><small>Für Chess-Clash-Spielerkarten, Duelle, Räume und Turniere. Die Bilder werden auf deinem Gerät gelesen.</small></section>
+<section id="rcGroup" hidden><h3 id="rcGroupName"></h3><p>Alle scannen denselben Code und wählen „Beitreten“. Lass die Lobby geöffnet. Wer den Code hat, kann bis zum Turnierstart einen freien Platz belegen.</p>
+<canvas id="rcGroupCode" aria-label="QR-Code zum Turnier"></canvas><div class="rcRow"><a class="btn" id="rcGroupSave" download="Chess-Clash-Turnier.png">QR speichern</a><button type="button" class="btn" id="rcGroupCopy">Link kopieren</button></div><input id="rcGroupLink" readonly aria-label="Turnierlink"></section>
+<section id="rcView" hidden><button type="button" class="btn cyan" id="rcFriend" hidden></button>
 <div id="rcDuel" hidden>
 <button type="button" class="btn primary" id="rcInvite">♟ Zum Duell einladen</button>
 <button type="button" class="btn primary" id="rcJoin" hidden>Jetzt mitspielen</button>
