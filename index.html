@@ -2213,7 +2213,14 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 #ccFormRun:not(:empty){border-top:1px solid #ffffff24;padding-top:10px;margin-top:10px;color:#ffdd91;font-weight:700}
 @media(max-width:480px){#ccFormCard{padding:11px}#ccFormSides button{padding:5px 8px;font-size:13px}}
 </style>
-</head><body>
+<style>
+#ccAvatarEditor[hidden]{display:none!important}
+#ccAvatarEditor{position:relative;margin:12px 0;scroll-margin-top:100px;padding:clamp(10px,2vw,18px)}
+#ccAvatarEditor .cc-profile-subhead{flex-wrap:wrap;gap:8px}
+#ccAvatarEditor .cc-avatars{grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr))}
+#ccAvatarFeedback{color:#bcf5ec;margin:10px 0 0}
+#ccAvatarChoices button[aria-pressed=true]{border-color:#ffe19b;background:#394368}
+</style></head><body>
 <div id="ccStartupIndicator" role="status" aria-live="polite" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483647;pointer-events:none;padding:14px 16px;border:2px solid #ffd36b;border-radius:14px;box-shadow:0 10px 24px #000b;background:#222b4c;color:#fff4d2;font:bold 14px/1.45 system-ui,Arial,sans-serif;text-align:center">⚠️ Chess Clash konnte die Spielsteuerung noch nicht starten. Wenn diese Meldung stehen bleibt und die Buttons nicht reagieren, wird JavaScript in dieser Vorschau nicht ausgeführt. Öffne die veröffentlichte Website direkt in Safari oder Chrome (nicht nur die HTML-Vorschau in ChatGPT oder „Dateien“).</div>
 
 <div id="ccNetworkBanner" class="cc-online-notice hidden" role="status" aria-live="polite"><span class="cc-online-label"><span id="ccNetworkIcon">⚠️</span><span id="ccNetworkText">Online-Verbindung unterbrochen</span></span><button type="button" id="ccNetworkRetry">↻ Wieder verbinden</button></div>
@@ -2486,7 +2493,8 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
     <div class="cc-profile-page-head"><div><small>CHESS CLASH · PLAYER HUB</small><h2 id="menuProfilesTitle" tabindex="-1">👑 Deine Spielerprofile</h2><p>Einmal erstellen, danach direkt auswählen. Dein Profil, deine Elo und deine Ergebnisse bleiben auf diesem Browser gespeichert.</p></div><div class="cc-profile-head-actions"><button class="btn cc-back-home" type="button" data-menu-link="home">← Zurück zum Hauptmenü</button><button class="btn primary" type="button" id="ccNewProfileToggle">＋ Neues Profil</button></div></div>
     <section class="cc-profile-hero" aria-label="Aktive Spielerkarte">
       <div class="cc-player-card-top"><span>♛ ROYAL PLAYER CARD</span><span id="ccPlayerMember">DEIN SPIELERPROFIL</span></div>
-      <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
+      <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" aria-controls="ccAvatarEditor" aria-expanded="false" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
+ <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip" id="ccAvatarFeedback" role="status">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div></div>
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
       <section id="ccFormCard" hidden aria-label="Meine Form">
@@ -2515,7 +2523,6 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 <label>Gegnerland<select id="ccAtlasLand"><option value="">Unbekannt</option></select></label>
 <button class="btn cyan" id="ccAtlasSave" type="button">Lokal speichern</button></details>
 <p class="profile-tip">Die Karte zeigt deine gespeicherten Online-Einzelpartien mit Länderangabe. Du kannst ein Land selbst ergänzen. Ortsdaten werden nicht abgefragt. Kartendaten von Natural Earth (gemeinfrei). <a href="./flag-license.txt" style="color:#9ce7ff" target="_blank" rel="noopener">Flaggen · Twemoji, CC BY 4.0</a></p></section><section class="cc-profile-surface" id="ccPersonalExtras"><h3>🎨 Profilgestaltung</h3><div class="tactics-actions"><label>Banner<select id="ccPersonalBanner"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Eis</option></select></label><label>Rahmen<select id="ccPersonalFrame"><option value="">Original</option><option value="gold">Gold</option><option value="ice">Türkis</option></select></label><label>Hintergrund<select id="ccPersonalBackground"><option value="">Original</option><option value="night">Mitternacht</option><option value="royal">Royal</option></select></label></div><p id="ccPersonalAchievements"></p><h3>💎 Brilliant-Sammlung</h3><div id="ccPersonalBrilliants"></div><h3>💎 Brilliant Radar</h3><p class="profile-tip">Mögliche verpasste Figurenopfer aus der Partieanalyse – keine garantierte Brillanz.</p><div id="ccRadarList"></div><h3>🏛️ Clash Museum</h3><p class="profile-tip">Deine besten gespeicherten Schachmomente. Wiederholungen sind verfügbar, solange das Partien-Kino sie gespeichert hat.</p><div id="ccMuseumList"></div><h3>📊 Stärken und Schwächen</h3><div id="ccPersonalStrengths"></div></section>
- <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
     <section class="cc-profile-surface" aria-label="Gespeicherte Spielerkarten"><div class="cc-profile-subhead"><h3>👥 Profile auf diesem Gerät</h3><span id="ccProfileCount">0 Profile</span></div><div id="ccProfileGallery" class="cc-profile-gallery"></div><p class="profile-tip">Klicke auf eine Spielerkarte, um das Profil zu wechseln. Die lokale Freundesliste, Elo-Punkte und Partien bleiben jeweils dem richtigen Spieler zugeordnet.</p></section>
     <section id="ccNewProfileForm" class="cc-profile-surface cc-new-profile" hidden><h3>✨ Neues Spielerprofil</h3><label for="profileName">Wie möchtest du heißen?</label><div class="profile-row"><input autocomplete="off" id="profileName" maxlength="24" placeholder="Dein Spielername"/><button class="btn primary" id="createProfile" type="button">Profil erstellen</button></div><h4>Dein Avatar</h4><div id="ccNewAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar für neues Profil"></div><p id="profileError" aria-live="polite"></p></section>
     <section id="ccDeleteProfileDialog" class="cc-delete-overlay" role="dialog" aria-modal="true" aria-labelledby="ccDeleteTitle" hidden>
@@ -10396,15 +10403,28 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  $('ccNewProfileForm').hidden=count>0&&!ccNewProfileOpen;
  $('ccNewProfileToggle').textContent=count?'＋ Neues Profil':'＋ Erstes Profil';
  ccMakeAvatarGrid('ccNewAvatarChoices',ccSelectedAvatar,chosen=>{ccSelectedAvatar=chosen;ccRenderProfileHub();});
- if(!player){$('ccAvatarEditor').hidden=true;}
+ const editor=$('ccAvatarEditor');
+ if(!player||editor.dataset.owner!==id)editor.hidden=true;
+ $('ccChangeAvatar').setAttribute('aria-expanded',String(!editor.hidden));
+ if(!player){editor.hidden=true;}
  else if(!$('ccAvatarEditor').hidden)ccMakeAvatarGrid('ccAvatarChoices',player.avatar,chosen=>void ccSaveAvatar(chosen));
 }
 let ccNewProfileOpen=false;
 async function ccSaveAvatar(avatar){
  const id=$('profileSelect').value,profiles=getProfiles();if(!id||!CC_PROFILE_AVATARS.some(a=>a.id===avatar))return;
  const updated=profiles.map(p=>p.id===id?{...p,avatar}:p);ccProfileRevision++;
- if(!await ccCommitProfileList(updated,id)){$('profileError').textContent='Avatar konnte nicht gespeichert werden.';return;}
- refreshProfiles(id);ccRenderProfileHub();
+ const grid=$('ccAvatarChoices'),feedback=$('ccAvatarFeedback');
+ if(grid.getAttribute('aria-busy')==='true')return;
+ grid.setAttribute('aria-busy','true');
+ feedback.textContent='Avatar wird gespeichert …';
+ try{
+  if(!await ccCommitProfileList(updated,id))throw Error();
+  if($('profileSelect').value!==id)return;
+  refreshProfiles(id);ccRenderProfileHub();
+  feedback.textContent='✓ '+ccAvatarInfo(avatar).label+' gespeichert';
+  if(!$('ccAvatarEditor').hidden)grid.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+ }catch{feedback.textContent='Avatar konnte nicht gespeichert werden. Bitte versuche es erneut.';}
+ finally{grid.removeAttribute('aria-busy');}
 }
 function renderMenuProfile(){
  const profile=$('profileSelect');
@@ -10634,8 +10654,20 @@ botSelect.addEventListener("change",()=>{
  try{localStorage.setItem("chess-clash-preferred-bot-v1",botSelect.value);}catch(e){}
 });
 $('ccNewProfileToggle').onclick=()=>{ccNewProfileOpen=true;ccRenderProfileHub();$('ccNewProfileForm').scrollIntoView({behavior:'smooth',block:'center'});$('profileName').focus();};
-$('ccChangeAvatar').onclick=()=>{$('ccAvatarEditor').hidden=!$('ccAvatarEditor').hidden;ccRenderProfileHub();};
-$('ccAvatarEditorClose').onclick=()=>{$('ccAvatarEditor').hidden=true;};
+function ccToggleAvatar(open){
+ const editor=$('ccAvatarEditor'),button=$('ccChangeAvatar');
+ editor.dataset.owner=$('profileSelect').value;
+ editor.hidden=!open;
+ button.setAttribute('aria-expanded',String(open));
+ if(!open){button.focus();return;}
+ $('ccAvatarFeedback').textContent='Wähle einen Avatar. Deine Auswahl wird automatisch gespeichert.';
+ ccRenderProfileHub();
+ editor.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+ editor.scrollIntoView({block:'nearest'});
+}
+$('ccChangeAvatar').onclick=()=>ccToggleAvatar($('ccAvatarEditor').hidden);
+$('ccAvatarEditorClose').onclick=()=>ccToggleAvatar(false);
+$('ccAvatarEditor').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ccToggleAvatar(false);}});
 $('createProfile').onclick=createProfile;$('eloTabBlitz').onclick=()=>{eloRankingTab='blitz';renderElo();};$('eloTabStandard').onclick=()=>{eloRankingTab='standard';renderElo();};
 $('profileName').addEventListener('keydown',e=>{if(e.key==='Enter')createProfile();});
 $('ccProfileExport').onclick=ccDownloadProfileBackup;
