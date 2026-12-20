@@ -229,7 +229,130 @@ for(const s of selects)s.onchange=()=>{
 };
 el('ccCompareDetails').addEventListener('toggle',()=>{if(el('ccCompareDetails').open)prepareCompare(analysisPly);else{compareToken++;compareBusy=false;}});
 el('ccCompareRun').onclick=runCompare;el('ccCompareStep').oninput=drawCompare;
+// A branch owns its moves and positions. The original game stays read-only.
+const future=mk('details',undefined,'cc-review-extra');
+future.id='ccFuture';
+future.innerHTML=`<summary>🔮 Alternative Zukunft</summary>
+<p class="cc-mini-note" role="status"></p>
+<div class="future-tools"></div><div class="cc-compare-results"></div>
+<style>
+#ccFuture .future-tools,#ccFuture .future-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#ccFuture select{flex:1;min-width:100px;max-width:100%;padding:9px;color:white;background:#20395d;border-radius:8px}
+#ccFuture button{white-space:normal;height:auto;min-height:36px}
+#ccFuture .cc-compare-board{max-width:355px;justify-self:center}
+#ccFuture .cc-compare-results{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+#ccFuture input{width:100%;accent-color:#7ee6c4}
+</style>`;
+el('ccCompareDetails').before(future);
+const notice=future.querySelector('p'),tools=future.querySelector('.future-tools'),panels=future.querySelector('.cc-compare-results');
+const controls=mk('div',undefined,'future-buttons');
+future.append(controls);
+let branch=null,clock=null;
+function pauseBranch(){
+ clearTimeout(clock);clock=null;
+}
+function clearBranch(){
+ pauseBranch();branch=null;
+ tools.replaceChildren();panels.replaceChildren();controls.replaceChildren();notice.textContent='';
+}
+function action(parent,label,fn,disabled=false,primary=false){
+ const b=mk('button',label,primary?'btn primary':'btn');
+ b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b;
+}
+function picker(parent,state,moves,label,preferred){
+ const box=mk('select');box.setAttribute('aria-label',label);
+ for(const m of moves){
+  const option=mk('option',notation(state,m)+' · '+sq(m.f)+'–'+sq(m.t));
+  option.value=uci(m);box.append(option);
+ }
+ if(moves.some(m=>uci(m)===preferred))box.value=preferred;
+ parent.append(box);return box;
+}
+function prepareFuture(ply){
+ clearBranch();
+ if(!future.open)return;
+ if(!available()){notice.textContent='Warte, bis die Partieanalyse abgeschlossen ist.';return}
+ const start=history[ply-1],actual=records[ply-1];
+ if(!start||!actual){notice.textContent='Wähle in der Zugliste einen gespielten Zug aus.';return}
+ if(!ccReviewStandard(start)||start.chaos){
+  notice.textContent='Diese Vorschau ist für Partien mit klassischen Schachregeln verfügbar.';return
+ }
+ const choices=legal(start).filter(m=>uci(m)!==actual.uci);
+ if(!choices.length){notice.textContent='Hier war nur der gespielte Zug legal.';return}
+ const suggestion=analysisData[ply-1]?.alternatives?.map(r=>r.moves?.[0]).find(m=>m&&uci(m)!==actual.uci);
+ const title=colorText(start.t)+' · '+start.full+(start.t===1?'. ':'… ')+actual.san+' wurde gespielt. Wähle einen anderen Zug.';
+ notice.textContent=title;
+ const choice=picker(tools,start,choices,'Alternativer Zug',suggestion&&uci(suggestion));
+ const begin=()=>{
+  pauseBranch();
+  const first=choices.find(m=>uci(m)===choice.value);
+  if(!available()||history[ply-1]!==start||!first)return prepareFuture(analysisPly);
+  branch={ply,start,states:[start],moves:[],step:0};
+  addBranchMove(first);autoBranch(9);
+ };
+ action(tools,'Zukunft berechnen',begin,false,true);
+ choice.onchange=()=>{pauseBranch();branch=null;controls.replaceChildren();panels.replaceChildren();notice.textContent=title};
+}
+function addBranchMove(move){
+ const b=branch;
+ b.states.length=b.step+1;b.moves.length=b.step;
+ b.states.push(apply(b.states[b.step],move));b.moves.push(move);b.step++;
+}
+function branchEnd(b){
+ return statusOf([...history.slice(0,b.ply-1),...b.states.slice(0,b.step+1)]);
+}
+function autoBranch(left){
+ pauseBranch();
+ const b=branch;
+ if(!left||branchEnd(b).over)return renderBranch();
+ clock=setTimeout(()=>{
+  clock=null;
+  if(!future.open||branch!==b)return;
+  if(analysisPly!==b.ply||history[b.ply-1]!==b.start||!available()||el('analysisPanel').classList.contains('hidden'))return prepareFuture(analysisPly);
+  const state=b.states[b.step],move=reviewSearch(state,2).pv[0];
+  if(!move){renderBranch();return}
+  addBranchMove(move);autoBranch(left-1);
+ },260);
+ renderBranch();
+}
+function renderBranch(){
+ const b=branch,n=b.step,k=b.ply-1,original=Math.min(n,history.length-1-k),flip=b.start.t===-1;
+ const state=b.states[n],status=branchEnd(b);
+ panels.replaceChildren();controls.replaceChildren();
+ notice.textContent=(clock!==null?'Berechne … ':'')+'Lokale Schätzung aus Sicht von Weiß. Positive Werte sprechen für Weiß, negative für Schwarz. Die KI sucht zwei Halbzüge tief.';
+ function card(title,s,last,line,note,simulated){
+  const panel=mk('article',undefined,'cc-compare-card'+(simulated?' best':''));
+  panel.append(mk('h4',title),mk('small',note),analysisBoard(s,flip,last),mk('strong',reviewScoreText(reviewScore(s))+' · '+colorText(s.t)+' am Zug'),mk('p',line||'Ausgangsstellung'));
+  panels.append(panel);
+ }
+ const real=records.slice(k,k+original),code=real.at(-1)?.uci;
+ const last=code?{f:index(code.slice(0,2)),t:index(code.slice(2,4))}:null;
+ card('Originalpartie',history[k+original],last,real.map(r=>r.number+(r.player===1?'. ':'… ')+r.san).join('  '),original<n?'Partie bereits beendet · Endstellung':'Tatsächlich gespielt',false);
+ card('Alternative Zukunft',state,b.moves[n-1],reviewLine(b.start,b.moves.slice(0,n)),status.over?status.text:'Möglicher Verlauf',true);
+ function jump(to){pauseBranch();b.step=to;renderBranch()}
+ const slider=mk('input');slider.type='range';slider.min='0';slider.max=String(b.moves.length);slider.value=String(n);
+ slider.setAttribute('aria-label','Halbzug der Variante');
+ slider.onchange=()=>jump(Number(slider.value));slider.onpointerdown=()=>pauseBranch();slider.onpointerup=()=>setTimeout(()=>{if(controls.contains(slider))jump(Number(slider.value))},0);
+ controls.append(slider);
+ action(controls,'◀ Zurück',()=>jump(n-1),!n);
+ controls.append(mk('span',n+' / '+b.moves.length));
+ action(controls,'Weiter ▶',()=>jump(n+1),n===b.moves.length);
+ if(clock!==null)action(controls,'Pause',()=>jump(n));
+ else if(!status.over&&n===b.moves.length)action(controls,'KI +6 Halbzüge',()=>autoBranch(6));
+ action(controls,'Zur Originalpartie',()=>{clearBranch();future.open=false;showAnalysisPly(b.ply);el('reviewPosition').scrollIntoView({block:'center'})});
+ if(clock===null&&!status.over&&n){
+  const moves=legal(state);
+  const own=picker(controls,state,moves,'Selbst weiterspielen');
+  action(controls,n<b.moves.length?'Ab hier neu spielen':'Zug spielen',()=>{
+   const move=moves.find(m=>uci(m)===own.value);
+   if(move){addBranchMove(move);renderBranch()}
+  },false,true);
+ }
+}
+future.addEventListener('toggle',()=>prepareFuture(analysisPly));
+
 function showPly(ply){
+ if(future.open)prepareFuture(ply);
  timeCurrent('ccTimeCurrent',records,ply);
  if(el('ccTimeDetails').open){
   if(!analysisRunning&&!el('ccSfStart').disabled)refreshTime();else selectTimeRow('ccTime',ply);
@@ -237,6 +360,7 @@ function showPly(ply){
  if(el('ccCompareDetails').open)prepareCompare(ply);
 }
 function reset(){
+ clearBranch();future.open=false;
  compareToken++;compareBusy=false;compareBefore=null;comparePly=-1;compareMoveSet=[];clearResults();el('ccCompareDetails').open=false;
  el('ccTimeDetails').open=false;el('ccTimeCurrent').hidden=true;el('ccTimeRows').replaceChildren();el('ccTimeStats').replaceChildren();
  el('ccCompareRun').disabled=true;
