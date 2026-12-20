@@ -2215,7 +2215,14 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
 </style>
 <style>
 #ccAvatarEditor[hidden]{display:none!important}
-#ccAvatarEditor{position:relative;margin:12px 0;scroll-margin-top:100px;padding:clamp(10px,2vw,18px)}
+#ccAvatarEditor{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(510px,94vw);max-width:94vw;height:fit-content;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:#fff;padding:clamp(12px,3vw,22px);background:linear-gradient(145deg,#193769,#101f40);border:1px solid #72cef5;border-radius:20px;box-shadow:0 12px 60px #031022aa}
+#ccAvatarEditor::backdrop{background:#04132cc7}
+#ccAvatarEditor:not([open]){display:none!important}
+#ccAvatarEditor[open]{display:block}
+#ccAvatarEditor #ccAvatarChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ccAvatarEditor button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:410px){#ccAvatarEditor #ccAvatarChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ccChangeAvatar{touch-action:manipulation;cursor:pointer}
 #ccAvatarEditor .cc-profile-subhead{flex-wrap:wrap;gap:8px}
 #ccAvatarEditor .cc-avatars{grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr))}
 #ccAvatarFeedback{color:#bcf5ec;margin:10px 0 0}
@@ -2493,8 +2500,8 @@ body.cc-sunlit :is(.arena-board-rim,.arena-game-panel,.arena-nav,.arena-card){bo
     <div class="cc-profile-page-head"><div><small>CHESS CLASH · PLAYER HUB</small><h2 id="menuProfilesTitle" tabindex="-1">👑 Deine Spielerprofile</h2><p>Einmal erstellen, danach direkt auswählen. Dein Profil, deine Elo und deine Ergebnisse bleiben auf diesem Browser gespeichert.</p></div><div class="cc-profile-head-actions"><button class="btn cc-back-home" type="button" data-menu-link="home">← Zurück zum Hauptmenü</button><button class="btn primary" type="button" id="ccNewProfileToggle">＋ Neues Profil</button></div></div>
     <section class="cc-profile-hero" aria-label="Aktive Spielerkarte">
       <div class="cc-player-card-top"><span>♛ ROYAL PLAYER CARD</span><span id="ccPlayerMember">DEIN SPIELERPROFIL</span></div>
-      <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" aria-controls="ccAvatarEditor" aria-expanded="false" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
- <section id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3>🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip" id="ccAvatarFeedback" role="status">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></section>
+      <div class="cc-player-identity"><div id="ccPlayerAvatar" class="cc-player-avatar" aria-hidden="true">♛</div><div class="cc-player-identity-text"><h3 id="ccPlayerName">Noch kein Profil</h3><span id="ccPlayerLeague">🥈 Silber-Liga</span><p id="ccPlayerHint">Erstelle ein Profil und wähle deinen Avatar.</p></div><button id="ccChangeAvatar" aria-haspopup="dialog" aria-controls="ccAvatarEditor" aria-expanded="false" class="btn cc-avatar-edit" type="button" title="Avatar bearbeiten">🎨 Avatar ändern</button></div>
+ <dialog aria-labelledby="ccAvatarTitle" id="ccAvatarEditor" class="cc-profile-surface" hidden><div class="cc-profile-subhead"><h3 id="ccAvatarTitle">🎨 Avatar auswählen</h3><button class="btn" type="button" id="ccAvatarEditorClose">Fertig ✓</button></div><div id="ccAvatarChoices" class="cc-avatars" role="group" aria-label="Avatar auswählen"></div><p class="profile-tip" id="ccAvatarFeedback" role="status">Dein Avatar wird automatisch zusammen mit deinem Profil gespeichert.</p></dialog>
       <div class="cc-player-number-grid"><div><strong id="ccPlayerElo">1.000</strong><small>Blitz-Elo</small></div><div><strong id="ccPlayerWinrate">0 %</strong><small>Siegquote</small></div><div><strong id="ccPlayerGames">0</strong><small>Partien</small></div><div><strong id="ccPlayerStandard">1.000</strong><small>Standard-Elo</small></div></div>
       <div class="cc-player-progress"><div><span id="ccPlayerNextLeague">Aufstieg zur Gold-Liga</span><strong id="ccPlayerProgressText">0 / 300</strong></div><div class="cc-player-progress-track"><div id="ccPlayerProgressFill"></div></div></div>
       <section id="ccFormCard" hidden aria-label="Meine Form">
@@ -10373,7 +10380,7 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  $('ccPlayerProgressFill').style.width=(player?progress*100:0).toFixed(1)+'%';
  ccRenderForm(player?.id);
  ccPersonalRender(id,stats);
- $('ccChangeAvatar').disabled=!player;
+ $('ccChangeAvatar').disabled=false;
  $('ccDeleteCurrentProfile').disabled=!player;
  // Dieselben gespeicherten Profile sind auch ÜBER der Statistik anklickbar.
  // Beide Ansichten wählen exakt dasselbe Profil (keine doppelten Profildaten).
@@ -10404,10 +10411,8 @@ function ccRenderProfileHub(){window.ccAtlasRefresh?.();
  $('ccNewProfileToggle').textContent=count?'＋ Neues Profil':'＋ Erstes Profil';
  ccMakeAvatarGrid('ccNewAvatarChoices',ccSelectedAvatar,chosen=>{ccSelectedAvatar=chosen;ccRenderProfileHub();});
  const editor=$('ccAvatarEditor');
- if(!player||editor.dataset.owner!==id)editor.hidden=true;
- $('ccChangeAvatar').setAttribute('aria-expanded',String(!editor.hidden));
- if(!player){editor.hidden=true;}
- else if(!$('ccAvatarEditor').hidden)ccMakeAvatarGrid('ccAvatarChoices',player.avatar,chosen=>void ccSaveAvatar(chosen));
+ if(editor.open&&editor.dataset.owner!==id)ccToggleAvatar(false);
+ if(editor.open&&player)ccMakeAvatarGrid('ccAvatarChoices',player.avatar,chosen=>void ccSaveAvatar(chosen));
 }
 let ccNewProfileOpen=false;
 async function ccSaveAvatar(avatar){
@@ -10656,18 +10661,43 @@ botSelect.addEventListener("change",()=>{
 $('ccNewProfileToggle').onclick=()=>{ccNewProfileOpen=true;ccRenderProfileHub();$('ccNewProfileForm').scrollIntoView({behavior:'smooth',block:'center'});$('profileName').focus();};
 function ccToggleAvatar(open){
  const editor=$('ccAvatarEditor'),button=$('ccChangeAvatar');
- editor.dataset.owner=$('profileSelect').value;
- editor.hidden=!open;
- button.setAttribute('aria-expanded',String(open));
- if(!open){button.focus();return;}
- $('ccAvatarFeedback').textContent='Wähle einen Avatar. Deine Auswahl wird automatisch gespeichert.';
- ccRenderProfileHub();
+ if(!open){
+  if(editor.open)editor.close();
+  editor.hidden=true;
+  button.setAttribute('aria-expanded','false');
+  button.focus({preventScroll:true});
+  return;
+ }
+ const profile=getProfiles().find(p=>p.id===$('profileSelect').value);
+ editor.dataset.owner=profile?.id||'';
+ const feedback=$('ccAvatarFeedback');
+ feedback.textContent=profile?'Wähle einen Avatar. Er wird automatisch gespeichert.':'Du hast noch kein aktives Profil. Wähle einen Avatar und gib danach deinen Spielernamen ein.';
+ $('ccAvatarEditorClose').textContent=profile?'Fertig ✓':'Zum Profil';
+ function draft(chosen){
+  ccSelectedAvatar=chosen;
+  ccMakeAvatarGrid('ccAvatarChoices',chosen,draft);
+  feedback.textContent=ccAvatarInfo(chosen).label+' ausgewählt. Zum Speichern bitte ein Profil erstellen.';
+ }
+ ccMakeAvatarGrid('ccAvatarChoices',profile?profile.avatar:ccSelectedAvatar,profile?chosen=>void ccSaveAvatar(chosen):draft);
+ editor.hidden=false;
+ if(!editor.open)editor.showModal();
+ button.setAttribute('aria-expanded','true');
+ editor.scrollTop=0;
  editor.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
- editor.scrollIntoView({block:'nearest'});
 }
-$('ccChangeAvatar').onclick=()=>ccToggleAvatar($('ccAvatarEditor').hidden);
-$('ccAvatarEditorClose').onclick=()=>ccToggleAvatar(false);
-$('ccAvatarEditor').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ccToggleAvatar(false);}});
+$('ccChangeAvatar').onclick=()=>ccToggleAvatar(true);
+$('ccAvatarEditorClose').onclick=()=>{
+ const guest=!$('ccAvatarEditor').dataset.owner;
+ ccToggleAvatar(false);
+ if(guest)$('ccNewProfileToggle').click();
+};
+$('ccAvatarEditor').addEventListener('cancel',e=>{e.preventDefault();ccToggleAvatar(false);});
+$('ccAvatarEditor').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ccToggleAvatar(false);}});
+$('ccAvatarEditor').addEventListener('click',e=>{
+ if(e.target!==e.currentTarget)return;
+ const r=e.currentTarget.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)ccToggleAvatar(false);
+});
 $('createProfile').onclick=createProfile;$('eloTabBlitz').onclick=()=>{eloRankingTab='blitz';renderElo();};$('eloTabStandard').onclick=()=>{eloRankingTab='standard';renderElo();};
 $('profileName').addEventListener('keydown',e=>{if(e.key==='Enter')createProfile();});
 $('ccProfileExport').onclick=ccDownloadProfileBackup;
