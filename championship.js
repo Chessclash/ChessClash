@@ -283,3 +283,10 @@ function draw(){
  },page===2?1550:570);
 }
 })();
+
+// Load after cinema hooks are installed, so timed replays can adjust playback.
+;(()=>{
+ const script=document.createElement('script');
+ script.src='./play-options.js?v=73';
+ document.head.append(script);
+})();
