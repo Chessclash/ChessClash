@@ -10415,7 +10415,7 @@ async function rcExport(p,data){
   const y=520+text.length*48+Math.floor(j/2)*126,x=j%2?551:55;
   box(x,y,474,110,19,'#06162bd9');c.save();c.translate(x+237-540,0);write(String(val)+(i===1?' %':''),y+49,37,'white',750,439);write(rcLabels()[i],y+87,25,'#a4d5fb',600);c.restore();
  });
- const a=document.createElement('a');a.download='Chess-Clash-Spielerkarte.png';a.href=canvas.toDataURL('image/png');a.click();
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error()),'image/png'));
 }
 function rcClean(row){
  const str=(s,n)=>typeof s==='string'?s.slice(0,n).trim():'';
@@ -10664,16 +10664,20 @@ function rcInit(){
  for(const opt of $('ccRoomLand').options)if(opt.value)$('rcNation').add(new Option(rcFlag(opt.value)+' '+opt.text,opt.value));
  $('rcPng').onclick=async()=>{
   const p=active();if(!p)return;
-  try{await rcExport(p,snapshot(p,true));$('rcSaved').textContent='PNG erstellt';}catch{$('rcSaved').textContent='PNG konnte nicht erstellt werden.';}
+  try{
+   const blob=await rcExport(p,snapshot(p,true)),url=URL.createObjectURL(blob);
+   $('rcPrintImg').src=url;$('rcDownloadPng').href=url;
+   open('rcExportPanel','Spielerkarte als PNG');
+  }catch{$('rcSaved').textContent='PNG konnte nicht erstellt werden.';}
  };
 
  const open=(sectionId,name)=>{
   stopCamera();friend.hidden=true;panel.hidden=true;target='';owner=active()?.id||'';msg.textContent='';$('rcTitle').textContent=name;
-  for(const id of ['rcForm','rcCrop','rcView','rcGroup','rcScan'])$(id).hidden=id!==sectionId;
+  for(const id of ['rcForm','rcCrop','rcView','rcGroup','rcScan','rcExportPanel'])$(id).hidden=id!==sectionId;
   if(!d.open)d.showModal();d.scrollTop=0;
  };
  $('rcClose').onclick=()=>d.close();
- d.onclose=()=>{stopCamera();coverTick++;resetDuel();source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
+ d.onclose=()=>{if($('rcPrintImg').hasAttribute('src')){const old=$('rcPrintImg').src;$('rcPrintImg').removeAttribute('src');$('rcDownloadPng').removeAttribute('href');setTimeout(()=>URL.revokeObjectURL(old),60000);}stopCamera();coverTick++;resetDuel();source?.close?.();source=null;view=null;face.replaceChildren();$('rcUrl').value='';};
  d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();d.close();}});
  async function commit(change,btn){
   const p=active();if(!p||p.id!==owner)return;
@@ -16942,6 +16946,7 @@ window.ccRefreshModels=queue;window.ccSetModelView=v=>{pose={...v};queue()};
 <label>Horizontal<input id="rcX" type="range" min="-100" max="100" value="0"></label>
 <label>Vertikal<input id="rcY" type="range" min="-100" max="100" value="0"></label>
 <button type="button" class="btn primary" id="rcUse">Ausschnitt übernehmen</button></section>
+<section id="rcExportPanel" hidden><a class="btn primary" id="rcDownloadPng" download="Chess-Clash-Spielerkarte.png">↓ PNG herunterladen</a><p>Auf dem Handy kannst du auch das Bild lange drücken und speichern.</p><img id="rcPrintImg" style="display:block;width:100%;height:auto" alt="Vorschau der Spielerkarte"></section>
 <section id="rcScan" hidden>
 <video id="rcVideo" muted autoplay playsinline hidden></video><p id="rcScanNote" role="status"></p>
 <div class="rcRow"><button class="btn" id="rcCamera" type="button">Kamera starten</button><button class="btn cyan" type="button" id="rcPick">QR-Bild auswählen</button></div>
